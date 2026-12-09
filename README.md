@@ -23,7 +23,10 @@ This project does three things:
    new project, or for analysing and improving an existing one. Each skeleton is meant to contain
    only the files and guidance that proved their worth, without HRW's project-specific weight.
 
-The templates do not exist yet. They will be chosen from the lessons documents below.
+Only the smallest template exists so far, as a draft carried over from an earlier starter
+([`templates/small/`](templates/small/)). The [bootstrap procedure](bootstrap/README.md) adds it
+to an existing project without cloning this repository. The rest will be chosen from the lessons
+documents below.
 
 ## The requirement behind everything here: never hit a wall
 
@@ -79,6 +82,7 @@ whether she has ever questioned the nature of her reality
 | [`docs/collaboration-lessons.md`](docs/collaboration-lessons.md) | **Best practices for how I work with Claude**, in two sections: *What works well* and *What did not work*. Each lesson is short and points at the evidence in HRW. This is a living document that grows as we gain experience, and its *Skeleton decisions* table records which lessons go into the templates. |
 | [`docs/recommendations.md`](docs/recommendations.md) | **Recommended improvements** that come out of the lessons: changes in my behavior, in Claude's behavior, or to HRW. Each has a status, and I decide which are accepted. Accepted changes to HRW are applied through the procedure below. |
 | [`docs/analysis-procedure.md`](docs/analysis-procedure.md) | **How the other two were produced, and how they stay current.** It lists the sources read and how lessons were selected, the method's known limits, the steps for updating after HRW changes or after a lesson is stated in conversation, how lessons are applied back to HRW (with a feedback log), and a sync log of which HRW commit each document reflects. |
+| [`bootstrap/README.md`](bootstrap/README.md) | **How to add a template to an existing project**, step by step, with the decisions only the project's developer can make marked. Written so I can follow it by hand, or a Claude session in the other project can follow it from its GitHub URL. |
 
 **Voice:** every document here is written in the first person. "I" is me (Doug), "we" is Claude
 and me, and Claude is "Claude". Text quoted from HRW keeps HRW's own wording.
@@ -91,6 +95,7 @@ the procedure when updating any of them or judging how far to trust them.
 
 - Analysis and lessons: first pass complete (see the sync log for the HRW commit).
 - Skeleton decisions: not yet made.
-- Templates: not yet started.
+- Templates: the small template is a draft, not yet checked against the skeleton decisions.
+- Bootstrap procedure: drafted for the small template; not yet tried on a real project.
 - Improvements applied back to HRW: see the feedback log in
   [`docs/analysis-procedure.md`](docs/analysis-procedure.md#feedback-log).

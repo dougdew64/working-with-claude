@@ -1,0 +1,140 @@
+# Bootstrap: adopting the small template in an existing project
+
+This procedure adds the small template ([`templates/small/`](../templates/small/)) to a project
+that already has some code, tests and a README. It works without cloning this repository: every
+file is downloaded from GitHub.
+
+Either Claude or I can run it. The steps are written so I can carry them out by hand, and so a
+fresh Claude session can follow them with no other context. In the steps, **the developer** is the
+person who owns the project being bootstrapped.
+
+**Status:** draft, not yet tried on a real project. Only the small template exists so far.
+
+## Starting it
+
+**With Claude:** start a Claude Code session in the root of the project and say:
+
+> Fetch https://raw.githubusercontent.com/dougdew64/working-with-claude/main/bootstrap/README.md
+> with curl and follow it.
+
+**By hand:** work through the steps below in a shell at the root of the project.
+
+## What it needs
+
+- `git` and `curl`.
+- The project is a git repository with no uncommitted changes, so the bootstrap is one reviewable
+  change.
+- The project's tests can be run.
+
+## Steps
+
+Steps marked **(the developer decides)** need answers only the developer can give.
+
+### 1. Pin the version
+
+Everything is downloaded from one commit of this repository, so the procedure and the templates
+match even if this repository changes during the bootstrap.
+
+```sh
+SHA=$(git ls-remote https://github.com/dougdew64/working-with-claude refs/heads/main | cut -f1)
+BASE=https://raw.githubusercontent.com/dougdew64/working-with-claude/$SHA
+echo "$SHA"
+```
+
+Keep the commit id: step 10 records it.
+
+### 2. Check the project is ready
+
+```sh
+git status --short                           # must print nothing
+git rev-parse --short HEAD                   # the project's starting commit, for step 4
+ls CLAUDE.md FEATURES.md TECH-DEBT.md 2>&1   # each must say "No such file"
+```
+
+If any of the three files already exists, stop. Merging an existing file is not covered yet:
+**(the developer decides)** how to proceed.
+
+### 3. Copy the templates
+
+```sh
+for f in CLAUDE.md FEATURES.md TECH-DEBT.md; do
+  curl -fsSL "$BASE/templates/small/$f" -o "$f" || echo "FAILED: $f"
+done
+```
+
+The files are copied unchanged. Steps 4 to 10 fill them in.
+
+### 4. Establish the baseline
+
+Find how to install, build and test the project, from its README, its build files and its CI
+configuration. **Run each command** to confirm it works; a command that has not been run is not
+recorded.
+
+- Write the confirmed commands under **Commands** in `CLAUDE.md`.
+- Write the result under **Baseline:** in `FEATURES.md`: the starting commit from step 2, how many
+  tests there are, how many pass, and the name of each test that fails. For example:
+  `commit abc1234: 41 tests, 38 pass; failing: test_parse_empty, test_unicode_names, test_timeout.`
+
+### 5. Rule on each failing test (the developer decides)
+
+`CLAUDE.md` freezes the tests, so each test that fails now needs a ruling first. For each one, the
+developer decides:
+
+- **The test is right and the code is wrong:** the test stays frozen, and fixing the code becomes an
+  entry in **Ranked** (step 7).
+- **The test is wrong:** it is corrected now, once, and then frozen with the rest.
+
+Record each ruling as one line under **Decisions** in `FEATURES.md`, with its reason.
+
+### 6. Say what "enough" means (the developer decides)
+
+Draft **Enough means:** in `FEATURES.md` from the README: the point at which the project does what
+it is for. The developer corrects the draft. It is one or two sentences, not a feature list.
+
+### 7. Rank what is left (the developer decides)
+
+Collect candidates for **Ranked** in `FEATURES.md`:
+
+- TODOs and roadmap items in the README;
+- the code fixes from step 5;
+- TODO and FIXME comments in the code (`git grep -n -E 'TODO|FIXME'`).
+
+The developer chooses which go in and ranks them, most important first.
+
+### 8. Give each fact one home (the developer decides)
+
+If the README already holds a roadmap or TODO list, two copies would drift apart. Either:
+
+- move it into `FEATURES.md` and leave a pointer in the README; or
+- leave it in the README and point to it from `FEATURES.md`.
+
+### 9. First debt sweep (the developer decides)
+
+List problems noticed while reading the code in `TECH-DEBT.md`, under **Deferred**. **Fix
+none of them.** The developer gives each a disposition (for example: fix after item 3 of
+Ranked, or accept). Keep the list short: what a later session needs to know, not everything
+noticed.
+
+### 10. Record the adoption
+
+Add a line under **Decisions** in `FEATURES.md`:
+
+```
+Adopted the working-with-claude small template at <SHA from step 1> on <date>: to keep the project workable as it grows.
+```
+
+### 11. Review and commit (the developer decides)
+
+The developer reviews the change (`git diff`, plus `git status` for the new files) and commits it
+as one commit. Pushing is up to the developer.
+
+## Notes for Claude
+
+- **Download every file with `curl`, never with the web-fetch tool.** Web fetch passes pages
+  through a model and can paraphrase them; templates must arrive exactly.
+- If this file was fetched from `main`, fetch it again from `$BASE/bootstrap/README.md` after
+  step 1, and follow that copy.
+- At each step marked **(the developer decides)**, stop and ask. Do not guess an answer and
+  carry on. Put the step's questions together in one message, each answerable on its own.
+- Change no code and no tests, except tests the developer ruled wrong in step 5.
+- Do not commit or push unless the developer asks.
