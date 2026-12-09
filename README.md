@@ -28,9 +28,50 @@ This project does three things:
    only the files and guidance that proved their worth, without HRW's project-specific weight.
 
 Only the smallest template exists so far, as a draft carried over from an earlier starter
-([`templates/small/`](templates/small/)). The [bootstrap procedure](bootstrap/README.md) adds it
-to an existing project without cloning this repository. The rest will be chosen from the lessons
-documents below.
+([`templates/small/`](templates/small/)). The rest will be chosen from the lessons documents below.
+
+## Bootstrapping an existing project
+
+The bootstrap adds the small template to a project that already has code, tests and a README,
+without cloning this repository. Why I use it:
+
+- **It brings my lessons from HRW to any project.** The practices that kept HRW workable at more
+  than 100,000 lines arrive on day one, not after the project has grown into the problems they
+  solve.
+- **It speeds my ramp-up on a project.** Claude reads the code, runs the tests and comes back with
+  what works, what is broken and what is left. Within one session I am making decisions about the
+  project instead of still reading my way into it.
+- **It puts the project's knowledge in the repository.** The baseline, my rulings and the
+  priorities are written where every later session, on any machine, will read them, not left in my
+  head or in one conversation.
+- **It asks me, up front, the questions only I can answer.** Otherwise Claude would answer them
+  itself, and its guesses would quietly become the project's direction (see
+  [below](#keeping-claudes-decision-making-aligned-with-my-goals)).
+
+In a Claude Code session at the root of that project, I say:
+
+> Fetch https://raw.githubusercontent.com/dougdew64/working-with-claude/main/bootstrap/README.md
+> with curl and follow it.
+
+Claude downloads the template files from GitHub at one pinned commit, finds and runs the project's
+commands, and records the test results as a baseline. Then it asks me the questions only I can
+answer:
+
+- for each failing test, whether the test or the code is wrong;
+- what "enough" means for the project;
+- what is left to do, and in what order;
+- what to do about each problem it found.
+
+It fills in the files from my answers, changes no code and no tests, and leaves the commit to me.
+The [procedure](bootstrap/README.md) lists every step, with the commands to run it by hand.
+
+![The end of a bootstrap in VS Code: Claude's questions, my one-line answer, and Claude's summary of the files it filled in](docs/images/bootstrap-agentic-practice.png)
+
+*The end of a bootstrap of `agentic-practice`, a small task-tracking HTTP API with three tests, one
+of them passing. At the top are Claude's questions for steps 5 to 9: two failing tests, both judged
+test right and code wrong; a draft of what "enough" means; six candidates to rank; where the
+README's notes should live; and four debt items. Below them are my answers, in one line, and
+Claude's summary of what it filled in. Nothing was committed, and no code or tests were changed.*
 
 ## The requirement behind everything here: never hit a wall
 
@@ -100,6 +141,7 @@ the procedure when updating any of them or judging how far to trust them.
 - Analysis and lessons: first pass complete (see the sync log for the HRW commit).
 - Skeleton decisions: not yet made.
 - Templates: the small template is a draft, not yet checked against the skeleton decisions.
-- Bootstrap procedure: drafted for the small template; not yet tried on a real project.
+- Bootstrap procedure: drafted for the small template; tried once, on a small test project
+  ([screenshot](#bootstrapping-an-existing-project)).
 - Improvements applied back to HRW: see the feedback log in
   [`docs/analysis-procedure.md`](docs/analysis-procedure.md#feedback-log).
