@@ -47,6 +47,9 @@ HRW's particular subject don't.
 | [`docs/collaboration-lessons.md`](docs/collaboration-lessons.md) | **Best practices for how I work with Claude**, in two sections: *What works well* and *What did not work*. Each lesson is short and points at the evidence in HRW. This is a living document that grows as we gain experience, and its *Skeleton decisions* table records which lessons go into the templates. |
 | [`docs/analysis-procedure.md`](docs/analysis-procedure.md) | **How the other two were produced, and how they stay current.** It lists the sources read and how lessons were selected, the method's known limits, the steps for updating after HRW changes or after a lesson is stated in conversation, how lessons are applied back to HRW (with a feedback log), and a sync log of which HRW commit each document reflects. |
 
+**Voice:** every document here is written in the first person. "I" is me (Doug), "we" is Claude
+and me, and Claude is "Claude". Text quoted from HRW keeps HRW's own wording.
+
 **Reading order:** start with the lessons, which hold the conclusions. Then read the analysis
 for the structure behind them, and the procedure when updating either one or judging how far to
 trust them.

@@ -15,24 +15,23 @@ About 70 documents in `hrw/docs/`.
 
 ## 1. The governing structure: four documents, routed by *who authored it*
 
-The core idea is charter **Decision 11**, in Doug's words: *"your decisions in the charter, my
+The core idea is charter **Decision 11**, in my words: *"your decisions in the charter, my
 craft in CLAUDE.md, procedure in running-things.md, history in DECISIONS.md."*
 
 | document | holds | authored by | binds? |
 |---|---|---|---|
-| `CHARTER.md` | purpose, scope, the user's standing **decisions** (numbered, versioned) | the principal (user) | yes; amended deliberately, never drifted from |
+| `CHARTER.md` | purpose, scope, my standing **decisions** (numbered, versioned) | me, the principal | yes; amended deliberately, never drifted from |
 | `CLAUDE.md` | the working **craft** Claude learned from defects, plus *current work* | Claude | yes |
 | `running-things.md` | **procedure**: commands, gates, diagnostic tells | either | follow it step by step |
 | `DECISIONS.md` | **history**: what was ruled, when, why | either | **no.** It is a record |
 
-**The routing test is "did the user decide it, or did Claude learn it?"** That keeps the user's
-rulings out of a file Claude edits routinely, where ordinary maintenance could compress or
+**The routing test is "did I decide it, or did Claude learn it?"** That keeps my rulings out of a file Claude edits routinely, where ordinary maintenance could compress or
 quietly supersede them.
 
 Four supporting rules decide what is allowed to bind:
 
 - **Decision 10: conclusions are not rules.** A conclusion from one conversation is a *ruling
-  about one case*. It goes to `DECISIONS.md` (non-binding), not into a rules file. Doug's reason:
+  about one case*. It goes to `DECISIONS.md` (non-binding), not into a rules file. My reason:
   *"I'm an inconsistent human being. If you record as a rule every conclusion… you will have
   propagated my inconsistencies to you."* When uncertain, **ask for a ruling, don't write a rule.**
 - **Decision 13: constitutional content is timeless.** Name a *property* when the property is
@@ -77,7 +76,7 @@ the top-level priority, then routes to `hrw/CLAUDE.md`. Upstream's `AGENTS.md` u
 ## 2. `CLAUDE.md`, "the one file to read at session start"
 
 **Shape (in order):** header → the priority hierarchy (*education → accuracy → low friction*) →
-a short "who the user is" digest pointing at `working-with-doug.md` → **The rules** (craft) →
+a short "who I am" digest pointing at `working-with-doug.md` → **The rules** (craft) →
 **Current work** (in flight only) → **Running things** (the cost rules, then a pointer to
 procedure) → **Where things live** → architecture/debugging/specimen craft.
 
@@ -156,7 +155,7 @@ Header: *authority* for when a sweep fires and what it prioritises; *record* for
 
 **A priority order that outranks severity:**
 
-0. Anything that shows the user something **false**. "A gap is recoverable and a fiction is
+0. Anything that shows me something **false**. "A gap is recoverable and a fiction is
    not." Does not wait for a sweep.
 1. Anything that forces Claude to **guess instead of verify**.
 2. Anything that makes the tool **unavailable**.
@@ -165,7 +164,7 @@ Header: *authority* for when a sweep fires and what it prioritises; *record* for
    mechanically.
 4. Ordinary debt.
 
-Plus "fixes are **pre-emptive**: fix while there is slack", because the user's deadlines arrive
+Plus "fixes are **pre-emptive**: fix while there is slack", because my deadlines arrive
 when the hours aren't available. There is also a "who caught it?" ledger, a sweep-history table
 (scope → what was fixed), and a per-sweep **open items** table (`# | item | evidence | size`),
 with each finding verified before fixing.
@@ -183,12 +182,12 @@ are buried among records.
   binds; this records the smaller calls made in-session.
 - **History is not rewritten when vocabulary changes.** A header note says entries before
   2026-09-01 say "tour", deliberately, because rewriting them "would have Doug deciding something
-  he did not." **Link targets are the exception**: a quotation claims what was said, a link claims
-  where a file is *now*.
+  he did not" (HRW's wording, quoted). **Link targets are the exception**: a quotation claims
+  what was said, a link claims where a file is *now*.
 - **Supersession is explicit**: "This supersedes the 2026-12-04 (later) entry's…".
 - **It is where closed arcs land** when they leave `CLAUDE.md`, and every deletion is verified
   against its target first.
-- Commits that implement a user ruling carry `(Doug)` in the subject.
+- Commits that implement one of my rulings carry `(Doug)` in the subject.
 
 **What went wrong:** entries grew from five lines to multi-section essays (`###` subsections,
 tables, "what would prove this wrong"). At 6,600 lines it is no longer something a session can
@@ -199,11 +198,11 @@ tables, "what would prove this wrong"). At 6,600 lines it is no longer something
 ## 6. Cross-cutting lessons (the ones most worth carrying into every skeleton)
 
 1. **The repository is the system of record; memory is a cache.** Claude's memory store is keyed
-   to the filesystem path, so a new machine *or a different clone path* loses it. Doug lost
+   to the filesystem path, so a new machine *or a different clone path* loses it. I lost
    everything on a Linux→Windows move: 39 memory files, 9 with facts the repo lacked. **This
    deliberately overrides the default memory discipline** ("don't save what the repo records").
    The standing check is: *when writing a memory, name where it belongs in the repo.* A
-   `working-with-<user>.md` carries who the user is and how they learn, which nothing else in a
+   `working-with-<user>.md` carries who I am and how I learn, which nothing else in a
    repo would.
 2. **Mechanisms over prose.** HRW's strongest guards are tests over its own documents:
    every markdown link in a governing document resolves; qualified code citations resolve;
@@ -225,11 +224,11 @@ tables, "what would prove this wrong"). At 6,600 lines it is no longer something
    "is it verified?".
 8. **Unattended work: the safety model is "never push"** (and nothing else that leaves the
    machine). Gitignored state is the hole in that model. The contract is *said in the
-   conversation*, because the user never reads the doc.
+   conversation*, because I never read the doc.
 9. **Edit with the Edit/Write tools, never generate source through a shell.** Three silent
    corruptions in one day. This is a category-3 rule (Claude's habit, silent failure, recorded
    instance).
-10. **Supporting records with clear jobs**: a *question ledger* (the user's questions verbatim and
+10. **Supporting records with clear jobs**: a *question ledger* (my questions verbatim and
     what made each click; scan before answering in a familiar area), an *upstream-issues* file
     (Claude adds entries and never files them), an *unattended-run log* split from the rules
     document once it outgrew them.
@@ -268,7 +267,7 @@ correctness says what its verification does not establish.**
 | backlogs and logs over 5,000 lines | records held whole investigations | entry templates with a size norm; long material goes in its own doc, the entry links it |
 | rules contradicting each other | copies drifting; conclusions promoted to rules | one home per fact; rulings go to the log, not to rules |
 | budgets became a toll | ratchets set at the achieved value | ceilings derived from context cost, never re-tightened |
-| process pestering the user (walk-tracking, ceremony) | bookkeeping without a consumer | cost rules: ceremony is opt-in and reserved for real defects |
+| process pestering me (walk-tracking, ceremony) | bookkeeping without a consumer | cost rules: ceremony is opt-in and reserved for real defects |
 | a charter clause false in silence | perishable names in binding text | Decision 13's test; perishables go in ideas |
 
 ---
@@ -296,4 +295,4 @@ inventory existing docs and memory, route each fact by the who-authored-it test,
 living only in memory into the repo, seed the debt backlog from a first sweep using the three
 triggers, and record the adoption in `DECISIONS.md`.
 
-Open questions for the user are listed in the conversation that produced this file.
+Open questions for me are listed in the conversation that produced this file.

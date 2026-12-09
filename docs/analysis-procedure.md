@@ -18,8 +18,8 @@ It is not vendored into this repo.
 |---|---|---|
 | root `CLAUDE.md`, `AGENTS.md`, `.claude/settings.json` | top-level routing, hooks | in full |
 | `hrw/CLAUDE.md` | rules, current work, craft | in full |
-| `hrw/docs/CHARTER.md` | user decisions | amendment log; Decisions 10, 11, 12, 13, 16 in full |
-| `hrw/docs/working-with-doug.md` | the user, and the working agreements | sections on learning, unprompted work, standing rules, and limits, in full |
+| `hrw/docs/CHARTER.md` | my decisions | amendment log; Decisions 10, 11, 12, 13, 16 in full |
+| `hrw/docs/working-with-doug.md` | who I am, and our working agreements | sections on learning, unprompted work, standing rules, and limits, in full |
 | `hrw/docs/README.md`, `hrw/docs/reading-budgets.txt` | index, status vocabulary, size limits | in full |
 | `hrw/DECISIONS.md` (~6,600 lines) | history | head, heading outline, tail, and the entries cited by other docs |
 | `hrw/docs/ideas.md` (~7,300 lines) | ideas backlog | head, heading outline, *Delivered and closed*, one declined item (#50) |
@@ -34,7 +34,7 @@ documents in `hrw/docs/`; source code beyond the hook and checker names.
 ## 2. How lessons were selected
 
 1. **Collect candidates** from places where HRW records a correction. These are rules with a
-   dated incident, DECISIONS entries quoting Doug, charter amendments, tech-debt's "who caught
+   dated incident, DECISIONS entries quoting me, charter amendments, tech-debt's "who caught
    it?" material, and the "what this does NOT forbid" passages.
 2. **Keep only candidates that are about working together**: decisions, communication,
    verification, autonomy, pace, documents, and Claude's habits. Product-specific design (HRW's
@@ -45,16 +45,16 @@ documents in `hrw/docs/`; source code beyond the hook and checker names.
    It goes in *What did not work* if it was abandoned, reversed or corrected. Many lessons are a
    pair (the failure, then the fix), and the pair is split across the two sections.
 5. **Condense.** Each entry gets one lesson sentence, one to three sentences of why, and an
-   evidence pointer, with the quotation kept only where Doug's words carry the reason.
+   evidence pointer, with the quotation kept only where my words carry the reason.
 6. **Tag** each entry [general] or [HRW-shaped]. This is Claude's assessment. Whether an entry
-   goes into a skeleton is Doug's decision.
+   goes into a skeleton is my decision.
 
 ## 3. Known limits of this method
 
 - **The evidence is HRW's own account, written mostly by Claude.** Lessons nobody wrote down
-  are invisible, and the record reflects what Claude judged worth recording. Doug's view enters
-  through quotations and corrections, not as an independent source. **Lessons Doug states
-  directly outrank anything derived from the record.**
+  are invisible, and the record reflects what Claude judged worth recording. My view enters
+  through quotations and corrections, not as an independent source. **Lessons I state directly
+  outrank anything derived from the record.**
 - **Partial reading of the big records.** Lessons that live only deep inside `DECISIONS.md`,
   `ideas.md` or `tech-debt.md` may be missed.
 - **Dates are when something was recorded,** which may be later than when it happened.
@@ -64,9 +64,9 @@ documents in `hrw/docs/`; source code beyond the hook and checker names.
 
 ### When
 
-- Doug says HRW has changed, or asks for an update.
-- Doug states a lesson directly in conversation, in any project.
-- Before Doug makes skeleton decisions, if the last sync is more than a few weeks old.
+- I say HRW has changed, or ask for an update.
+- I state a lesson directly in conversation, in any project.
+- Before I make skeleton decisions, if the last sync is more than a few weeks old.
 - When we gain experience in **this** project or a project started from a skeleton. Those are
   lessons too, and they test the [general] tags.
 
@@ -77,7 +77,7 @@ documents in `hrw/docs/`; source code beyond the hook and checker names.
 2. **List what changed** since that commit:
    `git log --oneline <last>..HEAD -- hrw/CLAUDE.md hrw/DECISIONS.md hrw/docs/ hrw/README.md CLAUDE.md`,
    then read the diffs. `DECISIONS.md` and the ledgers are append-mostly, so the new tail is
-   usually the substance. Commits whose subject includes `(Doug)` record his rulings and get
+   usually the substance. Commits whose subject includes `(Doug)` record my rulings and get
    read first.
 3. **Classify each change** as one of:
    - **refines** an existing lesson: edit the entry in place and add the date;
@@ -96,24 +96,24 @@ documents in `hrw/docs/`; source code beyond the hook and checker names.
 ### Steps for a lesson stated in conversation
 
 Add or edit the entry, with evidence `<date>, conversation`, and record the change in the
-revision log. If it conflicts with a lesson derived from the HRW record, Doug's statement wins.
+revision log. If it conflicts with a lesson derived from the HRW record, my statement wins.
 Note the conflict rather than silently dropping the old entry.
 
 ### Who decides what
 
-Claude maintains these three documents and reports each change in the conversation. Doug's
+Claude maintains these three documents and reports each change in the conversation. My
 decisions live in the *Skeleton decisions* table in `collaboration-lessons.md`, and Claude does
-not edit that table except to record a decision Doug has stated.
+not edit that table except to record a decision I have stated.
 
 ## 5. Applying lessons back to HRW
 
-Learning flows both ways (Doug, 2026-12-09). When this repo learns something HRW would benefit
+Learning flows both ways (my ruling, 2026-12-09). When this repo learns something HRW would benefit
 from, the improvement is made in HRW too.
 
 ### When
 
 - A lesson here is absent from HRW, or HRW states it differently or less completely. For
-  example, a lesson Doug stated in conversation that HRW never recorded.
+  example, a lesson I stated in conversation that HRW never recorded.
 - The analysis finds a structural problem in HRW worth fixing, such as an oversized document.
 
 ### Steps
@@ -121,16 +121,17 @@ from, the improvement is made in HRW too.
 1. **Check that HRW does not already carry it.** Search HRW's governing documents and read the
    hits. If HRW already has it, note that and stop. (For example, the explicit priority hierarchy
    is already charter Decision 9.)
-2. **Route it by HRW's own filing rule** (charter Decision 11): a decision of Doug's goes to
+2. **Route it by HRW's own filing rule** (charter Decision 11): a decision of mine goes to
    `CHARTER.md` as an amendment; Claude's craft goes to `hrw/CLAUDE.md`; procedure goes to
    `docs/running-things.md`; history goes to `DECISIONS.md`.
-3. **Draft it in HRW's conventions**: Doug's words quoted, scope stated including what it does
-   not forbid, one home per fact (pointers elsewhere, not copies).
-4. **Get Doug's ratification before writing a charter amendment.** Only Doug amends the charter.
-   Claude drafts and shows the text in the conversation.
-5. **Edit Doug's working copy** (`~/dev/rumoca`, on the live HRW branch). Commit **only the
-   document paths changed**, never his in-progress work, and never mix `crates/` with `hrw/`.
-   **Push only with Doug's go-ahead**, because the repository is public.
+3. **Draft it in HRW's conventions**: my words quoted, scope stated including what it does not
+   forbid, one home per fact (pointers elsewhere, not copies). HRW's documents are written in the
+   third person ("Doug"), so text drafted for HRW keeps HRW's voice, not this repo's.
+4. **Get my ratification before writing a charter amendment.** Only I amend the charter. Claude
+   drafts and shows the text in the conversation.
+5. **Edit my working copy** (`~/dev/rumoca`, on the live HRW branch). Commit **only the
+   document paths changed**, never my in-progress work, and never mix `crates/` with `hrw/`.
+   **Push only with my go-ahead**, because the repository is public.
 6. **Record it** in the *Feedback log* below. At the next sync (§4), changes listed there are
    HRW echoing this repo, not new lessons, so they are not re-imported.
 
@@ -140,7 +141,7 @@ from, the improvement is made in HRW too.
 
 | date | lesson | HRW change | HRW commit | status |
 |---|---|---|---|---|
-| 2026-12-09 | A ruling overrides anything; conflicts announced first; repeated conflicts prompt revision | charter Decision 23 (v1.23) | `6dc8b6999` | ratified by Doug; pushed |
+| 2026-12-09 | A ruling overrides anything; conflicts announced first; repeated conflicts prompt revision | charter Decision 23 (v1.23) | `6dc8b6999` | ratified by me; pushed |
 
 ---
 
