@@ -1,6 +1,6 @@
 # agentic-starter
 
-This project does two things:
+This project does three things:
 
 1. **It analyses and learns from how I have used AI to build software**, specifically HRW, built
    with Claude Code in
@@ -11,6 +11,15 @@ This project does two things:
 2. **It provides project starter templates based on those lessons**: skeletons for starting a
    new project, or for analysing and improving an existing one. Each skeleton is meant to contain
    only the files and guidance that proved their worth, without HRW's project-specific weight.
+3. **It improves how Claude and I work together in HRW.** Claude analyses how we have worked
+   together in HRW and reports its observations, and I use them to improve how we work. What we
+   learn is applied back to HRW: rules, decisions and procedures are revised there, not only
+   recorded here.
+
+   The analysis aims at objectivity. It covers both of us, so my habits that cause trouble are
+   named as plainly as Claude's failures. Claude is also a participant, and its evidence is HRW's
+   record, written mostly by Claude. So my own observations about how we work outrank anything
+   derived from that record.
 
 The templates do not exist yet. They will be chosen from the lessons documents below.
 
@@ -59,3 +68,5 @@ trust them.
 - Analysis and lessons: first pass complete (see the sync log for the HRW commit).
 - Skeleton decisions: not yet made.
 - Templates: not yet started.
+- Improvements applied back to HRW: see the feedback log in
+  [`docs/analysis-procedure.md`](docs/analysis-procedure.md#feedback-log).
