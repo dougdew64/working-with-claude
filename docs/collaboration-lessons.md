@@ -180,6 +180,14 @@ plausible principle with no episode behind it is not a lesson yet.
   `app.rs` split paragraph by paragraph, I found that a policy had been misapplied. That turned
   four separately filed corrections into one named failure class: scope error.
   Evidence: 2026-08-21, `DECISIONS.md`, *three rulings from the post-`app.rs` review*.
+- **I interview Claude about its priorities, and the answers show where the hierarchy has
+  drifted.** [general] Asking Claude how it would decide something, and why, tests whether its
+  hierarchy of priorities, rules and precedents still matches my goals. My prompt *"when
+  attempting to make sense of all of these rules, you seem to struggle with conflicts"* led to an
+  audit that found seven contradictions: five stale copies and two dropped scopes. Asking whether
+  our ruling-versus-rule hierarchy was recorded found that it never said which wins, and that gap
+  became charter Decision 23. Evidence: 2026-08-31, `CLAUDE.md`, *one home per fact*, and
+  `docs/working-with-doug.md`; 2026-12-09, conversation.
 - **When I ratify, I sometimes correct the draft, and the correction matters.** [general]
   Claude's draft of Decision 18 read a clause as assigning the lecturer's role away. I corrected
   it on ratification, and I proposed the *lab author* rename that fixed a fossil term the charter
@@ -350,3 +358,4 @@ particular subject do not qualify. See the
 | 2026-12-09 | Added *rulings override anything, conflicts announced first* (my statement in conversation) and *rank priorities explicitly*. |
 | 2026-12-09 | Switched to first person: "I" is Doug. |
 | 2026-12-09 | Analysis pass on my habits: a *My habits* subsection in both sections; two existing entries refined. |
+| 2026-12-09 | Added *I interview Claude about its priorities*. |

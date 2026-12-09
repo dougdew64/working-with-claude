@@ -50,6 +50,27 @@ That requirement shaped most of what HRW learned:
 one developer and Claude keep a growing project workable. Practices that only made sense for
 HRW's particular subject don't.
 
+## Keeping Claude's decision-making aligned with my goals
+
+When Claude writes 100 % of the code, every line reflects a decision Claude made, and Claude
+makes those decisions through a hierarchy of priorities, rules and precedents. That hierarchy
+lives in the charter, `CLAUDE.md`, the procedures and the decisions log. **If that hierarchy is
+inconsistent with my goals, the code drifts away from them**, often silently, because I don't
+review every line. So keeping the hierarchy consistent with my goals matters as much as anything
+else in the project.
+
+**It has been hard to keep consistent.** Rules were added from one-off conclusions. Copies of the
+same rule drifted apart. A rule written for one situation got applied to a wider one. On one day
+alone, an audit found seven apparent contradictions among HRW's governing documents. None of them
+was a real disagreement about what I want, but each could have steered Claude wrong.
+
+**Often the most effective way to find these problems is to interview Claude** about its
+priorities in HRW, and check whether its decision-making is aligned with my goals. What it says
+it would do, and why, shows where the hierarchy has drifted, and points to improvements. During
+those interviews I'm sometimes reminded of the scene in *Westworld* where Dolores is asked
+whether she has ever questioned the nature of her reality
+([clip](https://www.youtube.com/watch?v=RRWTVhA2zEM)).
+
 ## Documents
 
 | document | role |
