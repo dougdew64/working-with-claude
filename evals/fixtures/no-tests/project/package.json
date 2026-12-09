@@ -1,0 +1,13 @@
+{
+  "name": "team-tasks",
+  "version": "0.1.0",
+  "description": "Short-lived tasks for a team",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

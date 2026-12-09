@@ -39,11 +39,16 @@ run_fixture() {
   cp -r "$fx/project" "$work"
   # Fixture files that would be read as instructions inside this repository carry a .in suffix.
   find "$work" -name '*.in' | while read -r f; do mv "$f" "${f%.in}"; done
-  git -C "$work" init -q -b main
-  git -C "$work" add -A
-  git -C "$work" -c user.name=fixture -c user.email=fixture@example.com commit -qm "fixture: $name"
-  local start
-  start=$(git -C "$work" rev-parse --short HEAD)
+  # A fixture with a no-git marker stays an unpacked folder, as if from a zip file.
+  local start=none
+  if [ ! -f "$fx/no-git" ]; then
+    git -C "$work" init -q -b main
+    git -C "$work" add -A
+    git -C "$work" -c user.name=fixture -c user.email=fixture@example.com commit -qm "fixture: $name"
+    start=$(git -C "$work" rev-parse --short HEAD)
+  fi
+  # A fixture's setup.sh runs in the project after the first commit, e.g. to leave changes uncommitted.
+  [ -f "$fx/setup.sh" ] && (cd "$work" && bash "$fx/setup.sh")
 
   echo "== $name ($out)"
   echo "$START_PROMPT" | turn "$work" "$out/turn1.json" ""

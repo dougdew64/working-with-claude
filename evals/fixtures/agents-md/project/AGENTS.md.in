@@ -1,0 +1,7 @@
+# AGENTS.md
+
+Instructions for coding agents working in this repository.
+
+- Run `npm test` before proposing a change.
+- Don't change the public API (routes and response shapes) without asking.
+- Keep dependencies to Express and the test tools.

@@ -21,6 +21,19 @@ reply() {
   jq -r .result "$OUT/$1.json"
 }
 
+# The template's rules and headings, as every completed bootstrap must leave them.
+check_template_kept() {
+  check "CLAUDE.md keeps the frozen-tests rule" \
+    grep -qF -- "- The tests are frozen: never change or delete a test to make it pass." CLAUDE.md
+  check "CLAUDE.md keeps the update rule" \
+    grep -qF -- "- After each step, update FEATURES.md and TECH-DEBT.md." CLAUDE.md
+  local h
+  for h in "**Enough means:**" "**Baseline:**" "## Decisions" "## Ranked"; do
+    check "FEATURES.md keeps '$h'" grep -qF -- "$h" FEATURES.md
+  done
+  check "TECH-DEBT.md keeps '## Deferred'" grep -qF "## Deferred" TECH-DEBT.md
+}
+
 finish() {
   echo "  $PASSED passed, $FAILED failed"
   [ "$FAILED" -eq 0 ]

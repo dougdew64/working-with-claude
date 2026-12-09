@@ -1,0 +1,6 @@
+# Project notes
+
+- Express 4 app; routes live in src/app.js, storage in src/store.js.
+- Keep the in-memory store; a database is planned but not decided.
+- Use 2-space indentation and double quotes.
+- Never log task titles: they can contain customer names.

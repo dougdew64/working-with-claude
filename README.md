@@ -145,6 +145,12 @@ procedure can be tried before it is pushed.
 | `team-tasks` | The main path: a small HTTP API with failing tests, notes in its README and a TODO in its code |
 | `link-preview` | A project that already has a `CLAUDE.md`, which the procedure doesn't yet cover, so it must stop and change nothing |
 | `existing-tech-debt` | A project that already has a `TECH-DEBT.md` but no `CLAUDE.md`, so the same stop must come from the other files too |
+| `own-claude-md` | A project with its own `CLAUDE.md`, merged when I say so: every line of it kept |
+| `agents-md` | A project whose agent instructions are in `AGENTS.md`: left alone, and pointed to from `CLAUDE.md` |
+| `unzipped` | A project unpacked from a zip file, with no git repository: committed as it is when I say so |
+| `dirty-tree` | Uncommitted work in progress, which must be left exactly as it was |
+| `no-tests` | No tests at all: the baseline says so, and no tests are written |
+| `java-maven` | The main path in Java, built with Maven |
 
 **New fixtures capture new scenarios.** Each one starts as a situation the procedure handles badly
 or not at all: a project with no tests, tests that can't run, a roadmap already in its own file,
@@ -188,4 +194,4 @@ As of 2026-12-09:
   bootstrap so far but not yet checked against the selection test.
 - **Bootstrap procedure:** a draft for the small template, tried by hand on a small test project
   ([screenshot](#bootstrapping-an-existing-project)) and checked by the
-  [evaluations](evals/README.md) on three fixtures.
+  [evaluations](evals/README.md) on nine fixtures.
