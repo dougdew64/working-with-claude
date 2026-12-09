@@ -173,11 +173,19 @@ the procedure when updating any of them or judging how far to trust them.
 
 ## Status
 
-- Analysis and lessons: first pass complete (see the sync log for the HRW commit).
-- Skeleton decisions: not yet made.
-- Templates: the small template is a draft, not yet checked against the skeleton decisions.
-- Bootstrap procedure: drafted for the small template; tried by hand on a small test project
-  ([screenshot](#bootstrapping-an-existing-project)), and checked by the
+As of 2026-12-09:
+
+- **Analysis and lessons:** a first pass over HRW's record, then a second pass on my own habits;
+  last synced with HRW commit `6dc8b6999` (see the
+  [sync log](docs/analysis-procedure.md#sync-log)).
+- **Recommendations:** three proposed (R1 to R3), none decided yet.
+- **Improvements applied back to HRW:** one, a charter decision that a ruling overrides anything
+  and that conflicts are announced first (see the
+  [feedback log](docs/analysis-procedure.md#feedback-log)).
+- **Skeleton decisions:** the selection test is decided (a lesson must help one developer, with
+  Claude writing all of the code, keep a growing project workable); no lessons selected yet.
+- **Templates:** the small template, a draft carried over from an earlier starter, used in every
+  bootstrap so far but not yet checked against the selection test.
+- **Bootstrap procedure:** a draft for the small template, tried by hand on a small test project
+  ([screenshot](#bootstrapping-an-existing-project)) and checked by the
   [evaluations](evals/README.md) on three fixtures.
-- Improvements applied back to HRW: see the feedback log in
-  [`docs/analysis-procedure.md`](docs/analysis-procedure.md#feedback-log).
