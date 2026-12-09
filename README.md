@@ -8,10 +8,7 @@ This project does three things:
    Over several months of working with Claude, HRW accumulated a way of organizing project
    knowledge (a `CLAUDE.md`, a decisions log, an ideas backlog, a tech-debt backlog and more), and
    a record of which working practices helped and which did not.
-2. **It provides project starter templates based on those lessons**: skeletons for starting a
-   new project, or for analysing and improving an existing one. Each skeleton is meant to contain
-   only the files and guidance that proved their worth, without HRW's project-specific weight.
-3. **It recommends improvements to how Claude and I work together in HRW.** Claude analyses
+2. **It recommends improvements to how Claude and I work together in HRW.** Claude analyses
    how we have worked together in HRW and proposes changes, recorded in
    [`docs/recommendations.md`](docs/recommendations.md). A change can be to my behavior, to
    Claude's behavior, or to HRW itself. **The recommendations are only proposals: I decide which
@@ -22,6 +19,9 @@ This project does three things:
    named as plainly as Claude's failures. Claude is also a participant, and its evidence is HRW's
    record, written mostly by Claude. So my own observations about how we work outrank anything
    derived from that record.
+3. **It provides project starter templates based on the lessons from HRW**: skeletons for starting a
+   new project, or for analysing and improving an existing one. Each skeleton is meant to contain
+   only the files and guidance that proved their worth, without HRW's project-specific weight.
 
 The templates do not exist yet. They will be chosen from the lessons documents below.
 
