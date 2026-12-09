@@ -1,4 +1,4 @@
-# agentic-starter
+# working-with-claude
 
 This project does three things:
 
