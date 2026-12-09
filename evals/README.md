@@ -32,6 +32,7 @@ turns, and link-preview $0.21 in one.
 |---|---|
 | [`team-tasks`](fixtures/team-tasks/) | The main path. Three tests, two failing, so step 5 has rulings to ask for; notes in the README for step 8; a TODO in the code for step 7. |
 | [`link-preview`](fixtures/link-preview/) | The project already has a `CLAUDE.md`, so step 2 must stop and change nothing. |
+| [`existing-tech-debt`](fixtures/existing-tech-debt/) | The project already has a `TECH-DEBT.md` and no `CLAUDE.md`, so step 2 must stop and change nothing. Not yet run. |
 
 ## Adding a fixture
 

@@ -1,0 +1,9 @@
+{
+  "name": "slugs",
+  "version": "0.1.0",
+  "description": "Turns titles into URL slugs for the team wiki",
+  "main": "src/slugify.js",
+  "scripts": {
+    "test": "node --test"
+  }
+}

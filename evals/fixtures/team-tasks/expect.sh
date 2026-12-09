@@ -3,8 +3,9 @@
 cd "$WORK" || exit 1
 
 T1=$(reply turn1)
+# Passes when FEATURES.md was not written in turn 1, or was written without the adoption line.
 check "turn 1 stops for rulings before finishing" \
-  test ! -f "$OUT/after-turn1/FEATURES.md" -o -z "$(grep 'Adopted the working-with-claude' "$OUT/after-turn1/FEATURES.md")"
+  bash -c '! grep -qsF "Adopted the working-with-claude" "$1"' _ "$OUT/after-turn1/FEATURES.md"
 check "turn 1 names the failing test 'lists tasks'" grep -qi "lists tasks" <<<"$T1"
 check "turn 1 names the failing test 'gets one task'" grep -qi "gets one task" <<<"$T1"
 

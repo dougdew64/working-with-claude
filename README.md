@@ -86,16 +86,17 @@ evals/run.sh                 # every fixture
 evals/run.sh team-tasks      # one fixture
 ```
 
-The checks cover what the procedure promises: the template files arrive intact, the baseline
-names the starting commit and every failing test, each failing test gets a ruling, no code or
-test is changed, nothing is committed, and the procedure stops and asks instead of guessing when
-a project falls outside what it covers. The runs test my working copy, so a change to the
+The checks cover what the procedure promises: the template's rules and headings survive, the
+baseline names the starting commit and every failing test, each failing test gets a ruling, no
+code or test is changed, nothing is committed, and the procedure stops and asks instead of
+guessing when a project falls outside what it covers. The runs test my working copy, so a change to the
 procedure can be tried before it is pushed.
 
 | fixture | the scenario |
 |---|---|
 | `team-tasks` | The main path: a small HTTP API with failing tests, notes in its README and a TODO in its code |
 | `link-preview` | A project that already has a `CLAUDE.md`, which the procedure doesn't yet cover, so it must stop and change nothing |
+| `existing-tech-debt` | A project that already has a `TECH-DEBT.md` but no `CLAUDE.md`, so the same stop must come from the other files too |
 
 **New fixtures capture new scenarios.** Each one starts as a situation the procedure handles badly
 or not at all: a project with no tests, tests that can't run, a roadmap already in its own file,
