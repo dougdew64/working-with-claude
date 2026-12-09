@@ -68,7 +68,8 @@ plausible principle with no episode behind it is not a lesson yet.
   Evidence: `CLAUDE.md`, *a quality bar can become a discouragement*; root `CLAUDE.md`.
 - **Claude drafts, I ratify.** [general] Charter amendments were drafted by Claude and ratified
   (or corrected) by me, often the same day. That keeps me the owner of binding decisions without
-  making me the writer. Evidence: `docs/CHARTER.md` amendment log, v1.13–v1.23.
+  making me the writer. (But see *Ratifying Claude's reasoning as my own* under *What did not
+  work*.) Evidence: `docs/CHARTER.md` amendment log, v1.13–v1.23.
 - **I task Claude with a goal, not a file.** [general] *"Find bugs in the artifact pane"* beats
   *"refactor `app.rs`"*, because how Claude should approach the code depends on the goal.
   Evidence: 2026-08-21, `docs/working-with-doug.md`, *Two modes*.
@@ -76,7 +77,10 @@ plausible principle with no episode behind it is not a lesson yet.
   can't, such as the screen. An autoplay flash was chased through a plausible cause and a wasted
   commit, while my next sentence (*"a different scroll position"*) held the answer. Claude should
   look for the specific thing I named (an offset, a colour, an order) before hypothesising a
-  mechanism. Evidence: 2026-09-04, `CLAUDE.md`, *mine the report for its constraining noun*.
+  mechanism. My volunteered details are not colour: *"the 0-second ticks for all three plots are
+  aligned"* excluded two hypotheses, and half-using it cost two wrong fixes.
+  Evidence: 2026-08-03, `DECISIONS.md`, *what Doug's reports were worth*; 2026-09-04, `CLAUDE.md`,
+  *mine the report for its constraining noun*; 2026-09-25, `docs/tech-debt.md`, x-axis entry.
 - **When I correct an answer, Claude edits the answer.** [general] A chat thread accretes, so the
   wrong original stays on top and I have to reconstruct the truth from several messages. Fixing
   the document in place makes it simply become right.
@@ -157,6 +161,29 @@ plausible principle with no episode behind it is not a lesson yet.
 - **Announce the cost before paying it.** [general] Before any command expected to take more
   than about a minute, Claude says what it is and roughly what it costs, so I can redirect first.
   Evidence: `CLAUDE.md`, *Running things*.
+
+### My habits
+
+- **I ask for evidence, and for a measurement instead of a feeling.** [general] *"Do we have
+  evidence?"* made the data, not Claude, enumerate the sites. *"Are you confident that we will
+  now experience less drift?"* exposed that nobody could know, and produced the "who caught it?"
+  ledger. *"Accuracy is a requirement, verify"* stopped a wrong upstream report before it was
+  filed. Evidence: 2026-08-15 and 2026-08-16, `DECISIONS.md` and `docs/tech-debt.md`, *the "who
+  caught it?" ledger*; 2026-09-02, `CLAUDE.md`.
+- **I diagnose friction accurately and retire what isn't paying for itself.** [general] I said
+  *"we have been spending a lot of time running checkers"*; the checkers cost 6 seconds, and the
+  real cost was the ceremony around them. I retired the size ratchet, the lab-tracking markers,
+  the Play button, the HRW Answer and Lab mode, each once its value failed to show.
+  Evidence: 2026-08-31, `DECISIONS.md`, *the walked:/authored: machinery is retired*; 2026-11-05,
+  2026-11-07 and 2026-12-04, `DECISIONS.md`.
+- **I review a whole arc and name the class, not just the instances.** [general] Reading the
+  `app.rs` split paragraph by paragraph, I found that a policy had been misapplied. That turned
+  four separately filed corrections into one named failure class: scope error.
+  Evidence: 2026-08-21, `DECISIONS.md`, *three rulings from the post-`app.rs` review*.
+- **When I ratify, I sometimes correct the draft, and the correction matters.** [general]
+  Claude's draft of Decision 18 read a clause as assigning the lecturer's role away. I corrected
+  it on ratification, and I proposed the *lab author* rename that fixed a fossil term the charter
+  had shipped. Evidence: 2026-09-25, `docs/CHARTER.md` v1.14 and v1.15.
 
 ---
 
@@ -249,6 +276,55 @@ plausible principle with no episode behind it is not a lesson yet.
   Choosing where to build is a tie-breaker only after deciding what the feature is for.
   Evidence: `docs/working-with-doug.md`, *Everything ships together*.
 
+### My habits
+
+- **Starting features before their goal was settled, or for a goal outside the project's
+  purpose.** [general] The Play button was built so labs could be screen-recorded for LinkedIn,
+  and was removed three months later. In my words, *"a LinkedIn-motivated feature was always kind
+  of suspect."* Before it went, it had spawned an authoring rule constraining Claude's answers.
+  The `authored:` markers protected a goal I had named once in passing; they were never used, and
+  I withdrew the goal. The HRW Answer was built under my 2026-09-02 ruling to *"answer through
+  HRW"*, against our founding thin-emitter agreement, and was removed when I restated that
+  agreement. Lab mode *"never really worked all that well."* Experiments are cheap; the cost is
+  the rules, documents and ceremony each one accrued before it was removed.
+  Evidence: 2026-08-03 and 2026-11-05, 2026-08-31, 2026-11-07, `DECISIONS.md`; 2026-12-04,
+  `docs/architecture.md`, *Lab mode — removed*.
+- **Deciding quickly, then reversing.** [general] On 2026-12-03 I chose to move HRW's views into
+  VS Code pages and remove the Question Bar. The entry was superseded the same day because the
+  choice *"rested on a misunderstanding"*. The record doesn't say whose. The rule for when to
+  rebase on upstream was restated four times between 11-06 and 11-28. The charter, our most
+  binding document, was amended 23 times in five months, seven times on 2026-09-01 alone. Several
+  amendments corrected an earlier one (v1.15, v1.16, v1.19, v1.21), despite the charter's own
+  standard of *"amended deliberately, never drifted from."* Fast reversal is sometimes the right
+  call; the cost is churn in documents meant to be stable.
+  Evidence: 2026-12-03, `DECISIONS.md`; `CLAUDE.md`, *when to rebase again*; `docs/CHARTER.md`
+  amendment log.
+- **Ratifying Claude's reasoning as my own.** [general] I ratified the text of a Decision 2
+  clause whose rationale was Claude's inference, not my stated reasoning, so the record had to
+  warn later sessions not to cite it as my position. Decision 2's candidate list of robot kits,
+  also ratified, was falsified within seven weeks. When ratifying, I should say whether I agree
+  only with the text or also with its reasoning.
+  Evidence: 2026-09-19, `DECISIONS.md`, *two v1.13 items accepted PROVISIONALLY*; 2026-09-01,
+  `docs/CHARTER.md` Decision 13.
+- **Approving numbers that had no derivation.** [general] The reading-budget targets (1,900 and
+  250 lines) were *"approved by Doug, never derived from anything"*, and became a toll of fifteen
+  raises in one day. A 30 GB memory ceiling I proposed could never have fired on a machine with
+  31.7 GB total and 7.8 GB free. The question to ask before approving a number is "what is it
+  derived from?" Evidence: 2026-08-31, `docs/reading-budgets.txt`; `docs/architecture.md`, *guard
+  on free RAM*.
+- **Stating important background late.** [general] Two months in, I mentioned that I had built
+  DAE export and a generated C solver at Caterpillar, and that the goal was a career in VVUQ. Until
+  then Claude had pitched half the material as introductions when it was reminders for me, and
+  nothing in the repo said why any of it was being learned. A short intake at the start of a
+  project would have carried both. Evidence: 2026-09-19, `docs/working-with-doug.md`, *He has
+  built the back half of a Modelica compiler*.
+- **Requesting UI layout changes that only I could verify.** [HRW-shaped, probably general] The
+  divider and transport-bar arc was the largest cluster of rework in the project: eight commits,
+  *"second theory dead"*. Layout is the one surface Claude's tests cannot check. I concluded on
+  my own that I should *"minimize or even entirely avoid"* layout changes.
+  Evidence: 2026-08-12 to 2026-08-23, `docs/tech-debt.md`, *the surface Doug's column keeps
+  landing on is UI layout*.
+
 ---
 
 ## Skeleton decisions
@@ -273,3 +349,4 @@ particular subject do not qualify. See the
 | 2026-12-09 | Added the skeleton selection test (never hit a wall). |
 | 2026-12-09 | Added *rulings override anything, conflicts announced first* (my statement in conversation) and *rank priorities explicitly*. |
 | 2026-12-09 | Switched to first person: "I" is Doug. |
+| 2026-12-09 | Analysis pass on my habits: a *My habits* subsection in both sections; two existing entries refined. |

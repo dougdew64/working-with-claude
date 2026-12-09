@@ -110,6 +110,9 @@ not edit that table except to record a decision I have stated.
 Learning flows both ways (my ruling, 2026-12-09). When this repo learns something HRW would benefit
 from, the improvement is made in HRW too.
 
+Changes usually start as entries in [`recommendations.md`](recommendations.md). A
+recommendation I accept that touches HRW is applied with the steps below.
+
 ### When
 
 - A lesson here is absent from HRW, or HRW states it differently or less completely. For
@@ -151,3 +154,4 @@ from, the improvement is made in HRW too.
 |---|---|---|---|
 | 2026-12-09 | `49168ae` | `hrw-analysis.md` | first pass, sources as in §1 |
 | 2026-12-09 | `d3eb2e4` | `hrw-analysis.md` (README section), `collaboration-lessons.md` (created) | `hrw/README.md` re-read; `working-with-doug.md` sections read in full |
+| 2026-12-09 | `6dc8b6999` | `collaboration-lessons.md` (*My habits*) | pass on my habits: `DECISIONS.md` entries 08-03, 08-15/16, 08-21, 08-31, 09-19, 11-05, 11-07, 12-03; `tech-debt.md` "who caught it?" ledger; charter amendment log; `reading-budgets.txt`; `architecture.md` (memory guard, Lab mode) |

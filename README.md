@@ -11,10 +11,12 @@ This project does three things:
 2. **It provides project starter templates based on those lessons**: skeletons for starting a
    new project, or for analysing and improving an existing one. Each skeleton is meant to contain
    only the files and guidance that proved their worth, without HRW's project-specific weight.
-3. **It improves how Claude and I work together in HRW.** Claude analyses how we have worked
-   together in HRW and reports its observations, and I use them to improve how we work. What we
-   learn is applied back to HRW: rules, decisions and procedures are revised there, not only
-   recorded here.
+3. **It recommends improvements to how Claude and I work together in HRW.** Claude analyses
+   how we have worked together in HRW and proposes changes, recorded in
+   [`docs/recommendations.md`](docs/recommendations.md). A change can be to my behavior, to
+   Claude's behavior, or to HRW itself. **The recommendations are only proposals: I decide which
+   improvements are actually made.** Those I accept are applied back to HRW, so its rules,
+   decisions and procedures are revised there, not only recorded here.
 
    The analysis aims at objectivity. It covers both of us, so my habits that cause trouble are
    named as plainly as Claude's failures. Claude is also a participant, and its evidence is HRW's
@@ -54,14 +56,15 @@ HRW's particular subject don't.
 |---|---|
 | [`docs/hrw-analysis.md`](docs/hrw-analysis.md) | **What HRW's documents are and how they fit together.** Covers the roles of `CLAUDE.md`, the charter, the decisions log, the ideas and tech-debt backlogs, and the README, along with the rules that keep them consistent and the ways they grew too large. It describes the *structure* the templates may borrow. |
 | [`docs/collaboration-lessons.md`](docs/collaboration-lessons.md) | **Best practices for how I work with Claude**, in two sections: *What works well* and *What did not work*. Each lesson is short and points at the evidence in HRW. This is a living document that grows as we gain experience, and its *Skeleton decisions* table records which lessons go into the templates. |
+| [`docs/recommendations.md`](docs/recommendations.md) | **Recommended improvements** that come out of the lessons: changes in my behavior, in Claude's behavior, or to HRW. Each has a status, and I decide which are accepted. Accepted changes to HRW are applied through the procedure below. |
 | [`docs/analysis-procedure.md`](docs/analysis-procedure.md) | **How the other two were produced, and how they stay current.** It lists the sources read and how lessons were selected, the method's known limits, the steps for updating after HRW changes or after a lesson is stated in conversation, how lessons are applied back to HRW (with a feedback log), and a sync log of which HRW commit each document reflects. |
 
 **Voice:** every document here is written in the first person. "I" is me (Doug), "we" is Claude
 and me, and Claude is "Claude". Text quoted from HRW keeps HRW's own wording.
 
-**Reading order:** start with the lessons, which hold the conclusions. Then read the analysis
-for the structure behind them, and the procedure when updating either one or judging how far to
-trust them.
+**Reading order:** start with the lessons, which hold the conclusions, then the
+recommendations, which say what to change. Read the analysis for the structure behind them, and
+the procedure when updating any of them or judging how far to trust them.
 
 ## Status
 
