@@ -31,6 +31,52 @@ This project does three things:
    still a draft ([`templates/small/`](templates/small/)), and what goes into it will be chosen
    from the lessons documents below.
 
+## The requirement behind everything here: never hit a wall
+
+**HRW was built by a single developer, me, working with Claude, and Claude generates 100 % of
+the code.** HRW is more than 100,000 lines of Rust. A key requirement throughout has been that
+the project must **never hit a wall as it grows**: a point where the code, the documents, or
+the accumulated rules exceed what Claude can reliably hold, reason about and maintain, so that
+progress stalls or quality silently degrades with no team to fall back on.
+
+That requirement shaped most of what HRW learned:
+
+- **Code is structured for Claude's comprehension**, because Claude is its author and primary
+  maintainer. It is refactored when that improves Claude's ability to understand, maintain or
+  test it, never to satisfy a line count.
+- **Project knowledge lives in the repository, not in Claude's memory or in old
+  conversations**, so a fresh session on any machine starts with everything it needs.
+- **The documents a session must read first are kept small**, because the wall first appeared in
+  the documents rather than in the code. `CLAUDE.md` grew from 154 to 2,320 lines in a month
+  before that was brought under control.
+- **Checks that fail by name are preferred over written rules**, because a single developer
+  cannot review everything, and Claude cannot reliably detect its own mistakes from the inside.
+
+**The templates inherit this requirement.** A practice earns its place in a template by helping
+one developer and Claude keep a growing project workable. Practices that only made sense for
+HRW's particular subject don't.
+
+## Keeping Claude's decision-making aligned with my goals
+
+When Claude writes 100 % of the code, every line reflects a decision Claude made, and Claude
+makes those decisions through a hierarchy of priorities, rules and precedents. That hierarchy
+lives in the charter, `CLAUDE.md`, the procedures and the decisions log. **If that hierarchy is
+inconsistent with my goals, the code drifts away from them**, often silently, because I don't
+review every line. So keeping the hierarchy consistent with my goals matters as much as anything
+else in the project.
+
+**It has been hard to keep consistent.** Rules were added from one-off conclusions. Copies of the
+same rule drifted apart. A rule written for one situation got applied to a wider one. On one day
+alone, an audit found seven apparent contradictions among HRW's governing documents. None of them
+was a real disagreement about what I want, but each could have steered Claude wrong.
+
+**Often the most effective way to find these problems is to interview Claude** about its
+priorities in HRW, and check whether its decision-making is aligned with my goals. What it says
+it would do, and why, shows where the hierarchy has drifted, and points to improvements. During
+those interviews I'm sometimes reminded of the scene in *Westworld* where Dolores is asked
+whether she has ever questioned the nature of her reality
+([clip](https://www.youtube.com/watch?v=RRWTVhA2zEM)).
+
 ## Bootstrapping an existing project
 
 The bootstrap adds the small template to a project that already has code, tests and a README,
@@ -47,7 +93,7 @@ without cloning this repository. Why I use it:
   head or in one conversation.
 - **It asks me, up front, the questions only I can answer.** Otherwise Claude would answer them
   itself, and its guesses would quietly become the project's direction (see
-  [below](#keeping-claudes-decision-making-aligned-with-my-goals)).
+  [above](#keeping-claudes-decision-making-aligned-with-my-goals)).
 
 In a Claude Code session at the root of that project, I say:
 
@@ -105,52 +151,6 @@ a monorepo, a language other than JavaScript. The fixture reproduces it, its che
 should happen, and the procedure is improved until they pass. Over time the fixtures become the
 procedure's specification: the scenarios it is known to handle, each with a check that would
 catch a regression. How to add one is in [`evals/README.md`](evals/README.md#adding-a-fixture).
-
-## The requirement behind everything here: never hit a wall
-
-**HRW was built by a single developer, me, working with Claude, and Claude generates 100 % of
-the code.** HRW is more than 100,000 lines of Rust. A key requirement throughout has been that
-the project must **never hit a wall as it grows**: a point where the code, the documents, or
-the accumulated rules exceed what Claude can reliably hold, reason about and maintain, so that
-progress stalls or quality silently degrades with no team to fall back on.
-
-That requirement shaped most of what HRW learned:
-
-- **Code is structured for Claude's comprehension**, because Claude is its author and primary
-  maintainer. It is refactored when that improves Claude's ability to understand, maintain or
-  test it, never to satisfy a line count.
-- **Project knowledge lives in the repository, not in Claude's memory or in old
-  conversations**, so a fresh session on any machine starts with everything it needs.
-- **The documents a session must read first are kept small**, because the wall first appeared in
-  the documents rather than in the code. `CLAUDE.md` grew from 154 to 2,320 lines in a month
-  before that was brought under control.
-- **Checks that fail by name are preferred over written rules**, because a single developer
-  cannot review everything, and Claude cannot reliably detect its own mistakes from the inside.
-
-**The templates inherit this requirement.** A practice earns its place in a template by helping
-one developer and Claude keep a growing project workable. Practices that only made sense for
-HRW's particular subject don't.
-
-## Keeping Claude's decision-making aligned with my goals
-
-When Claude writes 100 % of the code, every line reflects a decision Claude made, and Claude
-makes those decisions through a hierarchy of priorities, rules and precedents. That hierarchy
-lives in the charter, `CLAUDE.md`, the procedures and the decisions log. **If that hierarchy is
-inconsistent with my goals, the code drifts away from them**, often silently, because I don't
-review every line. So keeping the hierarchy consistent with my goals matters as much as anything
-else in the project.
-
-**It has been hard to keep consistent.** Rules were added from one-off conclusions. Copies of the
-same rule drifted apart. A rule written for one situation got applied to a wider one. On one day
-alone, an audit found seven apparent contradictions among HRW's governing documents. None of them
-was a real disagreement about what I want, but each could have steered Claude wrong.
-
-**Often the most effective way to find these problems is to interview Claude** about its
-priorities in HRW, and check whether its decision-making is aligned with my goals. What it says
-it would do, and why, shows where the hierarchy has drifted, and points to improvements. During
-those interviews I'm sometimes reminded of the scene in *Westworld* where Dolores is asked
-whether she has ever questioned the nature of her reality
-([clip](https://www.youtube.com/watch?v=RRWTVhA2zEM)).
 
 ## Documents
 
