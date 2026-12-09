@@ -46,6 +46,20 @@ plausible principle with no episode behind it is not a lesson yet.
   binds one case. A rule costs reading time in every future session and binds cases nobody
   considered. *"What we really need is a better feedback loop, not more rules."*
   Evidence: 2026-09-01, `docs/CHARTER.md` Decisions 10 and 16.
+- **A ruling is a one-off that can override anything; a conflict is announced before acting.**
+  [general] Doug's ruling in the moment outranks every standing source: charter decisions,
+  `CLAUDE.md` rules, procedure, and precedent in `DECISIONS.md`. Below the ruling, the order is
+  charter, then rules, then procedure, with `DECISIONS.md` as non-binding history. When a ruling
+  conflicts with a rule or precedent, **Claude names the conflict to Doug before acting on the
+  ruling**. When **several rulings** conflict with the same rule or precedent, that is the signal
+  to **consider revising the rule**, rather than leaving it standing while it keeps being
+  overridden. Evidence: 2026-12-09, conversation. It completes Decisions 10 and 16, which
+  distinguished rulings from rules but never said which wins.
+- **Rank the project's priorities explicitly.** [general] A ranked list (in HRW: education, then
+  accuracy, then low friction, with accuracy outranking everything else) decides conflicts in
+  advance. HRW stated it *"because they are sometimes mistaken for peers."* The ranking is
+  project-specific; the practice of writing it down is general.
+  Evidence: 2026-08-05, `docs/CHARTER.md` Decisions 7 and 9.
 - **Doug prices a trade-off out loud, and it unblocks the work.** [general] A quality bar on
   upstream changes made the right fix feel illegitimate for weeks. Doug said it was *"much better
   to defend a rumoca api change to the repo maintainers than to defend replays"*, and the work
@@ -256,3 +270,4 @@ subject do not qualify. See the [README](../README.md#the-requirement-behind-eve
 |---|---|
 | 2026-12-09 | Created from the HRW snapshot at `d3eb2e4`. |
 | 2026-12-09 | Added the skeleton selection test (never hit a wall). |
+| 2026-12-09 | Added *rulings override anything, conflicts announced first* (Doug, conversation) and *rank priorities explicitly*. |

@@ -3,8 +3,8 @@
 This project does two things:
 
 1. **It analyses and learns from how I have used AI to build software**, specifically HRW, built
-   with Claude Code in my fork of Rumoca
-   ([`dougdew64/rumoca`, branch `hrw-rebase-0.11.0`](https://github.com/dougdew64/rumoca/tree/hrw-rebase-0.11.0)).
+   with Claude Code in
+   [my fork of Rumoca, on the hrw-rebase-0.11.0 branch](https://github.com/dougdew64/rumoca/tree/hrw-rebase-0.11.0).
    Over several months of working with Claude, HRW accumulated a way of organizing project
    knowledge (a `CLAUDE.md`, a decisions log, an ideas backlog, a tech-debt backlog and more), and
    a record of which working practices helped and which did not.
