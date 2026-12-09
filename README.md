@@ -112,13 +112,14 @@ answer:
 It fills in the files from my answers, changes no code and no tests, and leaves the commit to me.
 The [procedure](bootstrap/README.md) lists every step, with the commands to run it by hand.
 
-![The end of a bootstrap in VS Code: Claude's questions, my one-line answer, and Claude's summary of the files it filled in](docs/images/bootstrap-agentic-practice.png)
+![A bootstrap in VS Code, stopped at the questions only I can answer](docs/images/bootstrap-team-tasks.png)
 
-*The end of a bootstrap of `agentic-practice`, a small task-tracking HTTP API with three tests, one
-of them passing. At the top are Claude's questions for steps 5 to 9: two failing tests, both judged
-test right and code wrong; a draft of what "enough" means; six candidates to rank; where the
-README's notes should live; and four debt items. Below them are my answers, in one line, and
-Claude's summary of what it filled in. Nothing was committed, and no code or tests were changed.*
+*A bootstrap of `team-tasks`, a small task-tracking HTTP API, stopped where it needs me. Claude
+pinned the procedure to one commit, copied the template, ran `npm install`, `npm start` and
+`npm test`, and recorded the baseline: three tests, one passing, the two failures named. It
+changed no code. Below that are its questions for steps 5 to 9: a ruling on each failing test, a
+draft of what "enough" means, six candidates to rank, where the README's notes should live, and
+seven problems it noticed, each waiting for my disposition.*
 
 ## Testing the bootstrap procedure
 
@@ -175,7 +176,7 @@ the procedure when updating any of them or judging how far to trust them.
 - Analysis and lessons: first pass complete (see the sync log for the HRW commit).
 - Skeleton decisions: not yet made.
 - Templates: the small template is a draft, not yet checked against the skeleton decisions.
-- Bootstrap procedure: drafted for the small template; tried once, on a small test project
+- Bootstrap procedure: drafted for the small template; tried by hand on a small test project
   ([screenshot](#bootstrapping-an-existing-project)), and checked by the
   [evaluations](evals/README.md) on three fixtures.
 - Improvements applied back to HRW: see the feedback log in
