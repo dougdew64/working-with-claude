@@ -73,6 +73,37 @@ test right and code wrong; a draft of what "enough" means; six candidates to ran
 README's notes should live; and four debt items. Below them are my answers, in one line, and
 Claude's summary of what it filled in. Nothing was committed, and no code or tests were changed.*
 
+## Testing the bootstrap procedure
+
+The bootstrap procedure is tested the way HRW is: by checks that fail by name, not by reading it
+and hoping. [`evals/`](evals/README.md) holds small **fixture projects**, each built to exercise a
+particular path through the procedure. One command runs the procedure on each fixture in a
+headless Claude Code session, answers the questions only I can answer from the fixture's scripted
+answers, and then checks the result:
+
+```sh
+evals/run.sh                 # every fixture
+evals/run.sh team-tasks      # one fixture
+```
+
+The checks cover what the procedure promises: the template files arrive intact, the baseline
+names the starting commit and every failing test, each failing test gets a ruling, no code or
+test is changed, nothing is committed, and the procedure stops and asks instead of guessing when
+a project falls outside what it covers. The runs test my working copy, so a change to the
+procedure can be tried before it is pushed.
+
+| fixture | the scenario |
+|---|---|
+| `team-tasks` | The main path: a small HTTP API with failing tests, notes in its README and a TODO in its code |
+| `link-preview` | A project that already has a `CLAUDE.md`, which the procedure doesn't yet cover, so it must stop and change nothing |
+
+**New fixtures capture new scenarios.** Each one starts as a situation the procedure handles badly
+or not at all: a project with no tests, tests that can't run, a roadmap already in its own file,
+a monorepo, a language other than JavaScript. The fixture reproduces it, its checks state what
+should happen, and the procedure is improved until they pass. Over time the fixtures become the
+procedure's specification: the scenarios it is known to handle, each with a check that would
+catch a regression. How to add one is in [`evals/README.md`](evals/README.md#adding-a-fixture).
+
 ## The requirement behind everything here: never hit a wall
 
 **HRW was built by a single developer, me, working with Claude, and Claude generates 100 % of
