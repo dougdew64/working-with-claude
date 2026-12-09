@@ -45,7 +45,7 @@ HRW's particular subject don't.
 |---|---|
 | [`docs/hrw-analysis.md`](docs/hrw-analysis.md) | **What HRW's documents are and how they fit together.** Covers the roles of `CLAUDE.md`, the charter, the decisions log, the ideas and tech-debt backlogs, and the README, along with the rules that keep them consistent and the ways they grew too large. It describes the *structure* the templates may borrow. |
 | [`docs/collaboration-lessons.md`](docs/collaboration-lessons.md) | **Best practices for how I work with Claude**, in two sections: *What works well* and *What did not work*. Each lesson is short and points at the evidence in HRW. This is a living document that grows as we gain experience, and its *Skeleton decisions* table records which lessons go into the templates. |
-| [`docs/analysis-procedure.md`](docs/analysis-procedure.md) | **How the other two were produced, and how they stay current.** It lists the sources read and how lessons were selected, the method's known limits, the steps for updating after HRW changes or after a lesson is stated in conversation, and a sync log of which HRW commit each document reflects. |
+| [`docs/analysis-procedure.md`](docs/analysis-procedure.md) | **How the other two were produced, and how they stay current.** It lists the sources read and how lessons were selected, the method's known limits, the steps for updating after HRW changes or after a lesson is stated in conversation, how lessons are applied back to HRW (with a feedback log), and a sync log of which HRW commit each document reflects. |
 
 **Reading order:** start with the lessons, which hold the conclusions. Then read the analysis
 for the structure behind them, and the procedure when updating either one or judging how far to

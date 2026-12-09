@@ -2,7 +2,7 @@
 
 **Purpose:** how [`hrw-analysis.md`](hrw-analysis.md) and
 [`collaboration-lessons.md`](collaboration-lessons.md) were produced, what that method can and
-cannot see, and how both documents are kept up to date.
+cannot see, how both documents are kept up to date, and how what we learn is applied back to HRW.
 **Status:** procedure. The *Sync log* at the foot is the one place that records which HRW commit
 each document reflects.
 **Read when:** before updating either document; when judging how far to trust them.
@@ -104,6 +104,43 @@ Note the conflict rather than silently dropping the old entry.
 Claude maintains these three documents and reports each change in the conversation. Doug's
 decisions live in the *Skeleton decisions* table in `collaboration-lessons.md`, and Claude does
 not edit that table except to record a decision Doug has stated.
+
+## 5. Applying lessons back to HRW
+
+Learning flows both ways (Doug, 2026-12-09). When this repo learns something HRW would benefit
+from, the improvement is made in HRW too.
+
+### When
+
+- A lesson here is absent from HRW, or HRW states it differently or less completely. For
+  example, a lesson Doug stated in conversation that HRW never recorded.
+- The analysis finds a structural problem in HRW worth fixing, such as an oversized document.
+
+### Steps
+
+1. **Check that HRW does not already carry it.** Search HRW's governing documents and read the
+   hits. If HRW already has it, note that and stop. (For example, the explicit priority hierarchy
+   is already charter Decision 9.)
+2. **Route it by HRW's own filing rule** (charter Decision 11): a decision of Doug's goes to
+   `CHARTER.md` as an amendment; Claude's craft goes to `hrw/CLAUDE.md`; procedure goes to
+   `docs/running-things.md`; history goes to `DECISIONS.md`.
+3. **Draft it in HRW's conventions**: Doug's words quoted, scope stated including what it does
+   not forbid, one home per fact (pointers elsewhere, not copies).
+4. **Get Doug's ratification before writing a charter amendment.** Only Doug amends the charter.
+   Claude drafts and shows the text in the conversation.
+5. **Edit Doug's working copy** (`~/dev/rumoca`, on the live HRW branch). Commit **only the
+   document paths changed**, never his in-progress work, and never mix `crates/` with `hrw/`.
+   **Push only with Doug's go-ahead**, because the repository is public.
+6. **Record it** in the *Feedback log* below. At the next sync (§4), changes listed there are
+   HRW echoing this repo, not new lessons, so they are not re-imported.
+
+---
+
+## Feedback log
+
+| date | lesson | HRW change | HRW commit | status |
+|---|---|---|---|---|
+| 2026-12-09 | A ruling overrides anything; conflicts announced first; repeated conflicts prompt revision | charter Decision 23 (v1.23) | `6dc8b6999` | ratified by Doug; pushed |
 
 ---
 
