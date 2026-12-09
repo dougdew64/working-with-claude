@@ -1,4 +1,4 @@
-# Procedure — analysing HRW and maintaining the lessons
+# Procedure — analyzing HRW and maintaining the lessons
 
 **Purpose:** how [`hrw-analysis.md`](hrw-analysis.md) and
 [`collaboration-lessons.md`](collaboration-lessons.md) were produced, what that method can and

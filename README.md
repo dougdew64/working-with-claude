@@ -1,10 +1,14 @@
 # working-with-claude
 
+**I built [HRW](https://github.com/dougdew64/rumoca/tree/hrw-rebase-0.11.0/hrw), more than 100,000 lines of Rust, as a single developer working with Claude
+Code, and Claude wrote all of the code.** What kept a project that size workable for one person
+is what this repository is about.
+
 This project does three things:
 
-1. **It analyses and learns from how I have used AI to build software**, specifically HRW, built
+1. **It analyzes and learns from how I have used AI to build software**, specifically HRW, built
    with Claude Code in
-   [my fork of Rumoca, on the hrw-rebase-0.11.0 branch](https://github.com/dougdew64/rumoca/tree/hrw-rebase-0.11.0).
+   [my fork of Rumoca, on the hrw-rebase-0.11.0 branch](https://github.com/dougdew64/rumoca/tree/hrw-rebase-0.11.0/hrw).
    Over several months of working with Claude, HRW accumulated a way of organizing project
    knowledge (a `CLAUDE.md`, a decisions log, an ideas backlog, a tech-debt backlog and more), and
    a record of which working practices helped and which did not.
@@ -20,7 +24,7 @@ This project does three things:
    improvements are actually made.** Those I accept are applied back to HRW, so its rules,
    decisions and procedures are revised there, not only recorded here.
 3. **It provides project starter templates based on the lessons from HRW**: skeletons for starting a
-   new project, or for analysing and improving an existing one. Each skeleton is meant to contain
+   new project, or for analyzing and improving an existing one. Each skeleton is meant to contain
    only the files and guidance that proved their worth, without HRW's project-specific weight.
 
 Only the smallest template exists so far, as a draft carried over from an earlier starter
