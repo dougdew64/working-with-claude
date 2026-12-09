@@ -23,12 +23,13 @@ This project does three things:
    Claude's behavior, or to HRW itself. **The recommendations are only proposals: I decide which
    improvements are actually made.** Those I accept are applied back to HRW, so its rules,
    decisions and procedures are revised there, not only recorded here.
-3. **It provides project starter templates based on the lessons from HRW**: skeletons for starting a
-   new project, or for analyzing and improving an existing one. Each skeleton is meant to contain
-   only the files and guidance that proved their worth, without HRW's project-specific weight.
-
-Only the smallest template exists so far, as a draft carried over from an earlier starter
-([`templates/small/`](templates/small/)). The rest will be chosen from the lessons documents below.
+3. **It brings my lessons from HRW to any project, through a bootstrap.** One prompt, in a Claude
+   Code session in another project, runs a [procedure](bootstrap/README.md) that adds a small
+   template to it: standing rules for Claude, a features backlog and a tech-debt backlog. Claude
+   reads the project and drafts, and I answer the questions only I can answer. The template is
+   meant to hold only what proved its worth in HRW, without HRW's project-specific weight. It is
+   still a draft ([`templates/small/`](templates/small/)), and what goes into it will be chosen
+   from the lessons documents below.
 
 ## Bootstrapping an existing project
 
@@ -176,6 +177,6 @@ the procedure when updating any of them or judging how far to trust them.
 - Templates: the small template is a draft, not yet checked against the skeleton decisions.
 - Bootstrap procedure: drafted for the small template; tried once, on a small test project
   ([screenshot](#bootstrapping-an-existing-project)), and checked by the
-  [evaluations](evals/README.md) on two fixtures.
+  [evaluations](evals/README.md) on three fixtures.
 - Improvements applied back to HRW: see the feedback log in
   [`docs/analysis-procedure.md`](docs/analysis-procedure.md#feedback-log).

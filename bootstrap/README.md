@@ -9,7 +9,7 @@ fresh Claude session can follow them with no other context. In the steps, **the 
 person who owns the project being bootstrapped.
 
 **Status:** draft; tried by hand on one small project, and checked by the
-[evaluations](../evals/README.md) on two fixtures. Only the small template exists so far.
+[evaluations](../evals/README.md) on three fixtures. Only the small template exists so far.
 
 ## Starting it
 
