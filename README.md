@@ -128,6 +128,7 @@ whether she has ever questioned the nature of her reality
 | [`docs/recommendations.md`](docs/recommendations.md) | **Recommended improvements** that come out of the lessons: changes in my behavior, in Claude's behavior, or to HRW. Each has a status, and I decide which are accepted. Accepted changes to HRW are applied through the procedure below. |
 | [`docs/analysis-procedure.md`](docs/analysis-procedure.md) | **How the other two were produced, and how they stay current.** It lists the sources read and how lessons were selected, the method's known limits, the steps for updating after HRW changes or after a lesson is stated in conversation, how lessons are applied back to HRW (with a feedback log), and a sync log of which HRW commit each document reflects. |
 | [`bootstrap/README.md`](bootstrap/README.md) | **How to add a template to an existing project**, step by step, with the decisions only the project's developer can make marked. Written so I can follow it by hand, or a Claude session in the other project can follow it from its GitHub URL. |
+| [`evals/README.md`](evals/README.md) | **Evaluations of the bootstrap procedure**: small fixture projects, each bootstrapped by a headless Claude Code session and checked by name, so a change to the procedure can be tested before it is pushed. |
 
 **Voice:** every document here is written in the first person. "I" is me (Doug), "we" is Claude
 and me, and Claude is "Claude". Text quoted from HRW keeps HRW's own wording.
@@ -142,6 +143,7 @@ the procedure when updating any of them or judging how far to trust them.
 - Skeleton decisions: not yet made.
 - Templates: the small template is a draft, not yet checked against the skeleton decisions.
 - Bootstrap procedure: drafted for the small template; tried once, on a small test project
-  ([screenshot](#bootstrapping-an-existing-project)).
+  ([screenshot](#bootstrapping-an-existing-project)), and checked by the
+  [evaluations](evals/README.md) on two fixtures.
 - Improvements applied back to HRW: see the feedback log in
   [`docs/analysis-procedure.md`](docs/analysis-procedure.md#feedback-log).

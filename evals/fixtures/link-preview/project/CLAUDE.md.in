@@ -1,0 +1,6 @@
+# Notes for Claude
+
+- This is an Express app. Routes are in src/app.js.
+- Use 2-space indentation and double quotes.
+- Run `npm test` after every change.
+- Don't add new dependencies without asking.

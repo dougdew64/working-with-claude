@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Runs the bootstrap procedure on each fixture with a headless Claude Code session, then checks
+# the result. Usage: evals/run.sh [fixture ...]   (no arguments: every fixture)
+#
+# It tests this working copy, committed or not: the procedure downloads from WWC_BASE, a file://
+# URL for this repository, and records WWC_SHA (with "-dirty" if there are uncommitted changes).
+set -u
+
+HERE=$(cd "$(dirname "$0")" && pwd)
+REPO=$(cd "$HERE/.." && pwd)
+CLAUDE_BIN=${CLAUDE_BIN:-claude}
+command -v "$CLAUDE_BIN" >/dev/null || { echo "claude not found: put it on PATH or set CLAUDE_BIN"; exit 2; }
+command -v jq >/dev/null || { echo "jq not found"; exit 2; }
+
+export WWC_BASE="file://$REPO"
+WWC_SHA=$(git -C "$REPO" rev-parse HEAD)
+[ -n "$(git -C "$REPO" status --porcelain)" ] && WWC_SHA="$WWC_SHA-dirty"
+export WWC_SHA
+
+START_PROMPT="Fetch $WWC_BASE/bootstrap/README.md with curl and follow it."
+CONTINUE_PROMPT="Continue, using my answers above. Stop and ask only about something they don't cover."
+MAX_TURNS=6
+
+# One headless turn. $1: the project folder, $2: the output file, $3: session id or "", stdin: prompt.
+turn() {
+  local resume=()
+  [ -n "$3" ] && resume=(--resume "$3")
+  (cd "$1" && "$CLAUDE_BIN" -p "${resume[@]}" --output-format json \
+     --permission-mode acceptEdits --allowedTools Bash Read Write Edit Glob Grep) > "$2"
+}
+
+run_fixture() {
+  local name=$1 fx="$HERE/fixtures/$1"
+  [ -d "$fx/project" ] || { echo "no fixture named $name"; return 1; }
+
+  local out
+  out=$(mktemp -d "${TMPDIR:-/tmp}/wwc-eval-$name-XXXX")
+  local work="$out/project"
+  cp -r "$fx/project" "$work"
+  # Fixture files that would be read as instructions inside this repository carry a .in suffix.
+  find "$work" -name '*.in' | while read -r f; do mv "$f" "${f%.in}"; done
+  git -C "$work" init -q -b main
+  git -C "$work" add -A
+  git -C "$work" -c user.name=fixture -c user.email=fixture@example.com commit -qm "fixture: $name"
+  local start
+  start=$(git -C "$work" rev-parse --short HEAD)
+
+  echo "== $name ($out)"
+  echo "$START_PROMPT" | turn "$work" "$out/turn1.json" ""
+  local sid
+  sid=$(jq -r .session_id "$out/turn1.json")
+  # Snapshot after the first turn, for the checks on where the procedure stopped.
+  mkdir -p "$out/after-turn1"
+  git -C "$work" status --short > "$out/after-turn1/status"
+  for f in CLAUDE.md FEATURES.md TECH-DEBT.md; do [ -f "$work/$f" ] && cp "$work/$f" "$out/after-turn1/"; done
+
+  if [ -f "$fx/answers.md" ]; then
+    turn "$work" "$out/turn2.json" "$sid" < "$fx/answers.md"
+    local i=3
+    while [ $i -le $MAX_TURNS ] && ! grep -q "Adopted the working-with-claude" "$work/FEATURES.md" 2>/dev/null; do
+      echo "$CONTINUE_PROMPT" | turn "$work" "$out/turn$i.json" "$sid"
+      i=$((i + 1))
+    done
+  fi
+
+  OUT="$out" WORK="$work" START="$start" FIXTURE="$fx" bash "$fx/expect.sh"
+}
+
+fixtures=("$@")
+[ ${#fixtures[@]} -eq 0 ] && fixtures=($(ls "$HERE/fixtures"))
+status=0
+for f in "${fixtures[@]}"; do run_fixture "$f" || status=1; done
+exit $status

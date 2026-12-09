@@ -8,7 +8,8 @@ Either Claude or I can run it. The steps are written so I can carry them out by 
 fresh Claude session can follow them with no other context. In the steps, **the developer** is the
 person who owns the project being bootstrapped.
 
-**Status:** draft, not yet tried on a real project. Only the small template exists so far.
+**Status:** draft; tried by hand on one small project, and checked by the
+[evaluations](../evals/README.md) on two fixtures. Only the small template exists so far.
 
 ## Starting it
 
@@ -36,12 +37,13 @@ Everything is downloaded from one commit of this repository, so the procedure an
 match even if this repository changes during the bootstrap.
 
 ```sh
-SHA=$(git ls-remote https://github.com/dougdew64/working-with-claude refs/heads/main | cut -f1)
-BASE=https://raw.githubusercontent.com/dougdew64/working-with-claude/$SHA
-echo "$SHA"
+SHA=${WWC_SHA:-$(git ls-remote https://github.com/dougdew64/working-with-claude refs/heads/main | cut -f1)}
+BASE=${WWC_BASE:-https://raw.githubusercontent.com/dougdew64/working-with-claude/$SHA}
+echo "$SHA $BASE"
 ```
 
-Keep the commit id: step 10 records it.
+Keep the commit id: step 10 records it. `WWC_BASE` and `WWC_SHA` are normally unset; the
+[evaluations](../evals/README.md) set them to test an unpushed working copy of this repository.
 
 ### 2. Check the project is ready
 

@@ -1,0 +1,17 @@
+{
+  "name": "link-preview",
+  "version": "0.2.0",
+  "description": "Fetches a title and description for a URL, for chat link previews",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "check": "node --check src/app.js && node --check src/preview.js && node --check src/cache.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}
