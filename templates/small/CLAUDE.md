@@ -32,4 +32,5 @@ none yet
   disposition, and when to look for more.
 - `DECISIONS.md`: every decision, who made it, why, and what else was considered; how things got
   to where FEATURES.md and TECH-DEBT.md say they stand.
-- `README.md`: for people.
+- `README.md`: for people, including **Try it**: how to use the running code, with the page in
+  `try-it/` and `.vscode/launch.json` to debug it, where the project has them.

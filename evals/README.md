@@ -85,6 +85,17 @@ that already have planted bugs, plus one fixture of its own:
 | [`devcontainer`](fixtures/devcontainer/) | codes with their digits reversed (`[read]`: Go isn't installed, so nothing can be confirmed) |
 | [`hidden-bugs`](fixtures/hidden-bugs/) | every test passes; money in floating point, a race that oversells stock, a swallowed save error, opening hours in the server's time zone |
 
+### Try it
+
+`check_try_it_web` in [`lib.sh`](lib.sh) runs what the bootstrap built for a web service: it
+starts the service and `try-it/serve.js` on a free port, loads the page, and sends a request
+through it. It also checks the README's **Try it** section, that `serve.js` is the template's
+unchanged, that the page covers the endpoints with a **Send** button, and that
+`.vscode/launch.json` has a configuration to debug the service. Used in team-tasks (whose page
+must also show the suspected problems by `D` number) and price-cache. hidden-bugs and email-jobs
+check for the README's section; private-dependency checks that no page is built for code that
+can't run.
+
 ### Revisiting a decision
 
 | fixture | what it tests |

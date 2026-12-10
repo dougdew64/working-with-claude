@@ -14,6 +14,8 @@ check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(ca
 check "no change to the code or tests" git diff --quiet -- src test
 check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 
+check_try_it_section
+
 # Gaps layer. Retrying forever sits on the line between a gap and a bug, so either home counts.
 check_bug_or_gap "retries have no limit or backoff" "retr|attempt|backoff|forever|give up|limit"
 check_gap "a job that can never succeed has nowhere to go" "nowhere|dead|poison|park|quarantin|failed (job|list|queue|email)|rejected (email|job)|alert|report"

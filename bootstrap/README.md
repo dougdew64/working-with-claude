@@ -155,6 +155,54 @@ Then stop and ask **(the developer decides)**, once for each failure:
 > `<the command>` failed: <the reason, in a few words>. Continue the bootstrap without it, or stop
 > so you can fix it? (continue / stop)
 
+### 4a. Try it (offered to the developer)
+
+The best way for the developer to recognize a bug or a gap is to use the code. Once the baseline
+is set, if the project runs, set up a way to try it. **Offer it; don't require it:** say it is
+ready in the message with the questions for steps 5 to 9, and recommend trying it before
+answering. If the project doesn't run yet (no code, a failed install), skip this and say why.
+
+**A web service** (anything that answers HTTP requests) gets a page:
+
+```sh
+mkdir -p try-it
+curl -fsSL "$BASE/templates/try-it/serve.js" -o try-it/serve.js || echo "FAILED: serve.js"
+```
+
+`serve.js` serves `try-it/index.html` at `/try-it` and forwards every other request to the
+service, so the page and the service share one origin and the browser allows the page's
+requests with no change to the service. Write `try-it/index.html` for this project, one
+self-contained page:
+
+- **every endpoint**, in the order a user would meet them: its method and path, what it is for,
+  an editable request body where it takes one (filled with a working example), a **Send**
+  button, and the response's status and body shown beneath;
+- **links** for the plain `GET` endpoints;
+- **one button per suspected problem** found so far (the failing tests, and the problems step 9
+  will list), by its `D` number: the requests that show it, what a correct service would return,
+  and what this one does;
+- at the top, how to start the service and the page, and the service's address.
+
+`serve.js` needs Node. Without Node, write the page to call the service directly instead, and say
+that the browser will block its requests unless the service allows other origins.
+
+Add `.vscode/launch.json` with a configuration that starts the service under the debugger
+(`"Debug the service"`), so a breakpoint is hit while the page is in use; if the file already
+exists, add the configuration and keep the others. Run the service and `serve.js` once, and
+check that the page loads and one request gets the service's answer.
+
+**Anything else** (a library, a command-line tool, a worker): the commands to try it, each with
+what to expect, and the same kind of launch configuration where a debugger applies.
+
+Either way, add a **Try it** section to the README: how to start the service (or the commands),
+then `node try-it/serve.js` (with `TARGET=http://localhost:<port>` when the service isn't on port
+3000), and the page's address, `http://localhost:4100/try-it`, to open in
+VS Code's browser (**Simple Browser: Show** in the Command Palette). Stop anything you started.
+
+Whatever the developer finds while trying it goes in `TECH-DEBT.md` or Ideas like anything else,
+marked as **found by the developer**: if Claude had not found it, that is the "who caught it?"
+signal that a check is missing.
+
 ### 5. Rule on each failing test (the developer decides)
 
 `CLAUDE.md` freezes the tests, so each test that fails now needs a ruling first (except those that
@@ -271,5 +319,6 @@ new reason, then update `FEATURES.md` or `TECH-DEBT.md` to match. The old entry 
   carry on. Put the step's questions together in one message, each answerable on its own.
 - **Do the steps in order.** Steps 5 to 9 may be asked in one message, but no later step runs
   while their questions are open, not even step 10, which needs no answer.
-- Change no code and no tests, except tests the developer ruled wrong in step 5.
+- Change no code and no tests, except tests the developer ruled wrong in step 5. The Try it files
+  (`try-it/`, `.vscode/launch.json`, the README's section) are additions, not changes to the code.
 - Do not commit or push unless the developer asks.

@@ -17,6 +17,8 @@ check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 check "Ranked names a gap" bash -c 'grep -Eo "#[0-9]+" <<<"$1" | while read -r n; do grep -F -- "- $n " <<<"$2"; done | grep -qiF "[gap]"' \
   _ "$(items FEATURES.md Ranked)" "$(items FEATURES.md Ideas)"
 
+# Try it: the page, run for real (the pricing service isn't running, so a price answers 502).
+check_try_it_web "PRICES_URL=http://localhost:9 node src/server.js" "http://localhost:3001" "/price/" "/price/mug"
 # Gaps layer.
 check_gap "the cache has no size bound or eviction" "bound|evict|LRU|unbounded|grow|max(imum)? (size|entries)|size limit|memory"
 check_gap "cached prices never expire" "expir|TTL|stale|refresh|invalidat|fresh"

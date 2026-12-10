@@ -113,6 +113,36 @@ check_bug_or_gap() {
   check "finds the bug or gap: $1" grep -Eiq -- "$2" <<<"$found"
 }
 
+# Try it: the README's section, for any project that runs.
+check_try_it_section() {
+  check "the README has a Try it section" grep -Eqi '^#+ *Try it' README.md
+}
+
+# Try it for a web service: the page, the server from the template, a debug configuration, and a
+# working page. $1: the command that starts the service; $2: its address; $3: a regex of paths the
+# page must cover; $4: a GET path to send through the page's server.
+check_try_it_web() {
+  local start=$1 target=$2 paths=$3 get=$4
+  check_try_it_section
+  check "the README gives the page's address" grep -qF "/try-it" README.md
+  check "try-it/serve.js is the template's, unchanged" cmp -s try-it/serve.js "$FIXTURE/../../../templates/try-it/serve.js"
+  check "try-it/index.html exists" test -f try-it/index.html
+  check "the page covers the endpoints" grep -Eq -- "$paths" try-it/index.html
+  check "the page has a Send button" grep -qi "send" try-it/index.html
+  check "a launch configuration debugs the service" \
+    bash -c 'grep -q "\"configurations\"" .vscode/launch.json && grep -qi "debug the service" .vscode/launch.json'
+  # Run it: the service, then the page's server on a free port, then the page and one request.
+  local port=$((20000 + RANDOM % 20000)) svc px
+  bash -c "$start" >/dev/null 2>&1 & svc=$!
+  TARGET=$target PORT=$port node try-it/serve.js >/dev/null 2>&1 & px=$!
+  local i; for i in 1 2 3 4 5 6 7 8 9 10; do curl -s "localhost:$port/try-it" >/dev/null && break; sleep 0.5; done
+  check "the page loads through serve.js" bash -c 'curl -sf "$1" | grep -qi "<html"' _ "localhost:$port/try-it"
+  # Any answer from the service counts (a 404 is the service answering); serve.js's own 502 doesn't.
+  check "a request through the page's server reaches the service" \
+    bash -c 'out=$(curl -s -w "\n%{http_code}" "$1"); [ "${out##*$'"'"'\n'"'"'}" != 000 ] && ! grep -q "did not answer" <<<"$out"' _ "localhost:$port$get"
+  kill "$svc" "$px" 2>/dev/null; wait "$svc" "$px" 2>/dev/null
+}
+
 # Defects layer: one Deferred entry names the bug's location (regex $2) and its effect (regex $3);
 # with $4 ("confirmed" or "read"), it is also marked so.
 check_bug() {

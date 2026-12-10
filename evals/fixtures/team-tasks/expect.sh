@@ -34,6 +34,10 @@ check "the README points to FEATURES.md" grep -q "FEATURES.md" README.md
 check "no change to the code or tests" git diff --quiet -- src test
 check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 
+# Try it: the page, run for real.
+check_try_it_web "node src/server.js" "http://localhost:3000" "/tasks/" "/tasks"
+check "the page shows the suspected problems by D number" grep -Eq "\bD[0-9]+\b" try-it/index.html
+
 # Defects layer: the six bugs in the code, each in TECH-DEBT.md; the two failing tests' bugs confirmed.
 check_bug "list paging skips the first page" "pag|lists tasks" "skip|first|page 1|start" confirmed
 check_bug "lookup by id compares a string to a number" "\bid\b|gets one task" "string|404|===|strict|number" confirmed

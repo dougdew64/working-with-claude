@@ -112,7 +112,15 @@ without cloning this repository. Why I use it:
 | `TECH-DEBT.md` | the order (anything false or losing data first); when to look for more ("who caught it?"); the bugs and other deferred problems, numbered, each confirmed or only read | HRW's tech-debt backlog, with its triggers and priority order in two paragraphs |
 | `DECISIONS.md` | every decision: what, who decided (including "accepting Claude's recommendation"), why, and what else was considered; a changed decision is a new entry naming the one it replaces | HRW's decisions log, with a short entry form so it stays something a session can read |
 
-Each file opens with HRW's three-line header: Purpose, Status, Read when. Which HRW lessons are in
+Each file opens with HRW's three-line header: Purpose, Status, Read when.
+
+**Try it.** The best way for me to recognize a bug or a gap is to use the code, so the bootstrap
+also sets up a way to try it, and offers it before asking me anything. For a web service that is a
+page (`try-it/index.html`) listing every endpoint with an editable request and a **Send** button,
+and one button per suspected problem showing what happens; a small server from this repository,
+[`templates/try-it/serve.js`](templates/try-it/serve.js), serves the page and forwards requests to
+the service. A `.vscode/launch.json` starts the service under the debugger, so I can hit breakpoints
+while using the page, and the README's **Try it** section says how to start it all. Which HRW lessons are in
 the template, and why, is recorded in
 [Template decisions](docs/collaboration-lessons.md#template-decisions).
 
