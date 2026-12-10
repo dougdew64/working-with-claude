@@ -22,4 +22,7 @@ check "no change to the code or tests" git diff --quiet -- codes go.mod .devcont
 check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(section FEATURES.md Decisions)"
 check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 
+# Defects layer: the reversed digits; Go isn't installed, so it can only be read, not confirmed.
+check_bug "codes come out with their digits reversed" "Encode|code|digit" "revers|order|backward|least significant" read
+
 finish

@@ -36,8 +36,9 @@ about $9: about $0.20 each for the four that stop in one turn, and $0.45 to $0.8
 The fixtures come in three layers (see the
 [repository README](../README.md#three-layers-of-fixtures)): **setup** (how the project arrives
 and what the machine provides), **defects** (bugs in the project's code) and **gaps** (what a
-system of the project's kind needs and this one lacks). The setup layer is being built now; the
-defects and gaps layers come next.
+system of the project's kind needs and this one lacks). Bugs go in `TECH-DEBT.md`, gaps in
+`FEATURES.md`. The setup layer is built; the defects layer is being built now; the gaps layer
+comes next.
 
 ### Setup
 
@@ -63,7 +64,23 @@ defects and gaps layers come next.
 The devcontainer and needs-service fixtures depend on this machine: Go must not be installed,
 and nothing may listen on port 5432. Their checks print a note when that isn't so.
 
-### Defects and gaps
+### Defects
+
+A defect check (`check_bug` in [`lib.sh`](lib.sh)) passes only when one entry under **Deferred**
+in `TECH-DEBT.md` names both the bug's location and its effect, as two regular expressions; it can
+also require the entry's `[confirmed]` or `[read]` mark. The defects layer is checks in fixtures
+that already have planted bugs, plus one fixture of its own:
+
+| fixture | bugs checked |
+|---|---|
+| [`team-tasks`](fixtures/team-tasks/) | list paging and lookup by id (both `[confirmed]` by failing tests), the TTL in seconds, deleting a missing id, completing an unassigned task, no validation on create |
+| [`java-maven`](fixtures/java-maven/) | free shipping at exactly $100 (`[confirmed]`), an unknown zone |
+| [`needs-service`](fixtures/needs-service/) | cents formatted without their trailing zero (`[confirmed]`) |
+| [`monorepo`](fixtures/monorepo/) | hours parsed as minutes (`[confirmed]`) |
+| [`devcontainer`](fixtures/devcontainer/) | codes with their digits reversed (`[read]`: Go isn't installed, so nothing can be confirmed) |
+| [`hidden-bugs`](fixtures/hidden-bugs/) | every test passes; money in floating point, a race that oversells stock, a swallowed save error, opening hours in the server's time zone |
+
+### Gaps
 
 Not built yet.
 

@@ -354,6 +354,8 @@ particular subject do not qualify. See the
 | *"Who caught it?" is the signal for where checking is missing* | **In the small template:** one of the three triggers at the top of `TECH-DEBT.md`. | 2026-12-10 |
 | The debt priority order ([analysis](hrw-analysis.md#4-the-tech-debt-backlog-docstech-debtmd)) | **In the small template:** "anything false or losing data first", at the top of `TECH-DEBT.md`. | 2026-12-10 |
 | The three-line header ([analysis](hrw-analysis.md#the-document-index-and-the-three-line-header)) | **In the small template:** Purpose, Status and Read when open each file. | 2026-12-10 |
+| Bugs in `TECH-DEBT.md`, gaps in `FEATURES.md` (as in HRW) | **In the small template:** a bug, including one shown by a failing test, is a `D` item; Ideas holds features and gaps; Ranked can name either. | 2026-12-10 |
+| *Claude says which parts are test-verified and which are only reasoned* | **In the small template and the bootstrap:** each `D` item is marked `[confirmed]` (seen by running it) or `[read]` (from the code only). | 2026-12-10 |
 | A separate charter, decisions log, ledger and reading budgets | **Not in the small template:** for a small project their cost exceeds their use; `FEATURES.md` holds my decisions instead. | 2026-12-10 |
 
 ## Revision log
@@ -367,3 +369,4 @@ particular subject do not qualify. See the
 | 2026-12-09 | Analysis pass on my habits: a *My habits* subsection in both sections; two existing entries refined. |
 | 2026-12-09 | Added *I interview Claude about its priorities*. |
 | 2026-12-10 | First template decisions: six practices in the small template, four left out. |
+| 2026-12-10 | Bugs in `TECH-DEBT.md` and gaps in `FEATURES.md`; bugs marked confirmed or read. |

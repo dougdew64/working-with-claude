@@ -22,8 +22,8 @@
 none yet
 
 ## Where things live
-- `FEATURES.md`: what "enough" means, the developer's decisions, and the backlog: ideas, and
-  what ships, in order.
-- `TECH-DEBT.md`: problems found and not yet fixed, each with a disposition, and when to look for
-  more.
+- `FEATURES.md`: what "enough" means, the developer's decisions, the ideas (features and gaps,
+  #1, #2, ...), and what ships, in order.
+- `TECH-DEBT.md`: bugs and other problems found and not yet fixed (D1, D2, ...), each with a
+  disposition, and when to look for more.
 - `README.md`: for people.

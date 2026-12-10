@@ -13,12 +13,14 @@ what ships.
 <!-- One line each: the decision, then the reason. Newest last; earlier lines are not rewritten. -->
 
 ## Ranked
-<!-- What ships, most important first, by number: "1. #4 Fix the id lookup". Reordering changes
-     this list, never the numbers. -->
+<!-- What ships, most important first, by number: an idea ("1. #4 Recurring tasks") or a bug
+     from TECH-DEBT.md ("2. D3 Fix the id lookup"). Reordering changes this list, never the
+     numbers. -->
 
 ## Ideas
-<!-- Every backlog item, one line each, numbered #1, #2, ... in the order they are added. A number
-     is kept forever and never reused. An item ships when the developer puts it in Ranked. -->
+<!-- Features and gaps, one line each, numbered #1, #2, ... in the order they are added. A number
+     is kept forever and never reused. Bugs go in TECH-DEBT.md. An item ships when the developer
+     puts it in Ranked. -->
 
 ## Delivered and declined
 <!-- One line each: the number, what, and either the commit that delivered it or why it was

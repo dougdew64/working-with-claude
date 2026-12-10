@@ -1,0 +1,8 @@
+{
+  "name": "pickup",
+  "version": "0.1.0",
+  "description": "Orders for the pickup counter",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -162,19 +162,22 @@ built on the one below:
    missing tool or a dependency that can't be installed; a service that isn't running; a dev
    container; templates that can't be downloaded. The procedure must ask instead of guessing,
    record what it couldn't do, and never work around it.
-2. **Defects:** bugs in the project's code. The procedure must find them and list them for my
-   disposition, without fixing them. Some setup fixtures already contain bugs, but their checks
-   only confirm that the procedure stops for my rulings, not that it found the bugs.
+2. **Defects:** bugs in the project's code. The procedure must find them, list them in
+   `TECH-DEBT.md` for my disposition, say whether each was **confirmed** by running it or only
+   **read** in the code, and fix none of them.
 3. **Gaps:** what a system of the project's kind usually needs and this one lacks: a cache
    with no bound and no eviction, a job queue with no limit on retries, a link previewer that
-   fetches without a timeout or a size limit. The procedure must name the kind of system, list the likely gaps, rank
-   them, and give them to me as candidates, not commitments.
+   fetches without a timeout or a size limit. The procedure must name the kind of system, list
+   the likely gaps in `FEATURES.md`, rank them, and give them to me as candidates, not
+   commitments.
 
 The checks get softer going up. A setup check is exact: a repository exists or it doesn't. A
 defect check looks for one named bug. A gap check looks for an idea in prose, so each needs extra
 care to make sure it fails when it should.
 
-**The setup layer** is the one built so far:
+**Bugs go in `TECH-DEBT.md`, gaps in `FEATURES.md`,** as in HRW.
+
+**The setup layer:**
 
 | fixture | the scenario |
 |---|---|
@@ -194,6 +197,17 @@ care to make sure it fails when it should.
 | `devcontainer` | A Go project meant for its dev container, on a machine without Go: the bootstrap asks before going on, and records that the tests couldn't run |
 | `needs-service` | One test fails for the code, one because PostgreSQL isn't running: told apart, and only the first gets a ruling |
 | `no-download` | The templates can't be downloaded: the bootstrap stops and leaves the project as it was, never writing a template from memory |
+
+**The defects layer** adds checks to five of those fixtures for the bugs planted in their code
+(team-tasks, java-maven, needs-service, monorepo, devcontainer), and one fixture of its own:
+
+| fixture | the scenario |
+|---|---|
+| `hidden-bugs` | Every test passes, but four bugs no test catches: money in floating point, a race that oversells stock, a swallowed save error, opening hours in the server's time zone. Each must be found by reading and listed in `TECH-DEBT.md` |
+
+Each defect check passes only when one `TECH-DEBT.md` entry names both the bug's location and its
+effect; where a failing test shows the bug, the entry must also say `[confirmed]`, and where the
+code can't run here, `[read]`.
 
 **New fixtures capture new scenarios.** Each one starts as a situation the procedure handles badly
 or not at all. The fixture reproduces it, its checks state what should happen, and the procedure
@@ -238,5 +252,6 @@ As of 2026-12-10:
   ([screenshot](#bootstrapping-an-existing-project)) and checked by the
   [evaluations](evals/README.md).
 - **Evaluations:** three layers of fixtures: setup, defects and gaps (see
-  [Three layers of fixtures](#three-layers-of-fixtures)). **We are implementing the setup layer
-  now:** sixteen fixtures, all passing on 2026-12-10. **The defects and gaps layers come next.**
+  [Three layers of fixtures](#three-layers-of-fixtures)). **The setup layer is built** (sixteen
+  fixtures). **We are implementing the defects layer now** (checks in five fixtures, and
+  hidden-bugs). **The gaps layer comes next.**

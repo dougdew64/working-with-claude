@@ -21,4 +21,8 @@ check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$DEC
 check "no change to the code or tests" git diff --quiet -- src
 check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 
+# Defects layer: the boundary bug (shown by the failing test) and the unknown zone.
+check_bug "free shipping starts above, not at, 100 dollars" "free|10000|100" ">=|exactly|or more|boundary" confirmed
+check_bug "an unknown zone crashes" "zone" "null|NullPointer|crash|exception"
+
 finish

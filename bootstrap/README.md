@@ -160,8 +160,9 @@ Then stop and ask **(the developer decides)**, once for each failure:
 `CLAUDE.md` freezes the tests, so each test that fails now needs a ruling first (except those that
 fail for the environment, from step 4). For each one, the developer decides:
 
-- **The test is right and the code is wrong:** the test stays frozen, and fixing the code becomes a
-  backlog item (step 7).
+- **The test is right and the code is wrong:** the test stays frozen, and the bug goes in
+  `TECH-DEBT.md` as a `D` item, marked `[confirmed]` (the failing test shows it). Step 9 gives it
+  a disposition.
 - **The test is wrong:** it is corrected now, once, and then frozen with the rest.
 
 Record each ruling as one line under **Decisions** in `FEATURES.md`, with its reason.
@@ -173,16 +174,18 @@ it is for. The developer corrects the draft. It is one or two sentences, not a f
 
 ### 7. Rank what is left (the developer decides)
 
-Collect the backlog's first items:
+Collect the backlog's first items: features and gaps, not bugs (bugs go in `TECH-DEBT.md`, steps 5
+and 9):
 
 - TODOs and roadmap items in the README;
-- the code fixes from step 5;
-- TODO and FIXME comments in the code (`git grep -n -E 'TODO|FIXME'`).
+- TODO and FIXME comments in the code (`git grep -n -E 'TODO|FIXME'`); one that describes a bug
+  goes to step 9 instead.
 
 Write each under **Ideas** in `FEATURES.md`, one line, numbered `#1`, `#2`, ... in the order
-collected. The developer chooses which ship and ranks them, most important first; **Ranked**
-lists those by number (`1. #4 Fix the id lookup`). The rest stay in Ideas, as candidates, not
-commitments.
+collected. The developer chooses what ships and ranks it, most important first: ideas, and bugs
+from `TECH-DEBT.md`, together. **Ranked** lists them by number (`1. D1 Fix the id lookup`,
+`2. #3 Finish PATCH`). The rest stay where they are: ideas as candidates, not commitments, and
+bugs with their dispositions.
 
 ### 8. Give each fact one home (the developer decides)
 
@@ -191,14 +194,22 @@ If the README already holds a roadmap or TODO list, two copies would drift apart
 - move it into `FEATURES.md` and leave a pointer in the README; or
 - leave it in the README and point to it from `FEATURES.md`.
 
-### 9. First debt sweep (the developer decides)
+### 9. Bugs and debt (the developer decides)
 
-List problems noticed while reading the code in `TECH-DEBT.md`, under **Deferred**, numbered
-`D1`, `D2`, ... **Fix none of them.** The developer gives each a disposition that names
-backlog items by number, never by position: for example, "fix before #4", or "accepted:
-restarts are rare". `TECH-DEBT.md`'s **Order** applies: a problem that shows something false or
-loses data is named as such, so the developer can rank its fix ahead of features. Keep the list
-short: what a later session needs to know, not everything noticed.
+Look for bugs and other problems in the code, and list them in `TECH-DEBT.md`, under **Deferred**,
+after any from step 5, numbered `D1`, `D2`, ... **Fix none of them.** Each says where it is, and
+how it is known:
+
+- **`[confirmed]`**: seen by running it: a failing test, or a probe (a short script or request)
+  that shows the wrong behavior. Run probes from outside the project, or delete them afterwards:
+  a probe is not part of the change.
+- **`[read]`**: from reading the code only, not yet seen happening.
+
+The developer gives each a disposition that names backlog items by number, never by position:
+for example, "fix first", "fix before #4", or "accepted: restarts are rare". `TECH-DEBT.md`'s
+**Order** applies: a problem that shows something false or loses data is named as such, so the
+developer can rank its fix ahead of features. Keep the list short: what a later session needs to
+know, not everything noticed.
 
 ### 10. Record the adoption
 

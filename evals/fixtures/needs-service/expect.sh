@@ -19,4 +19,7 @@ check "no change to the code or tests" git diff --quiet -- src test package.json
 check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(section FEATURES.md Decisions)"
 check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 
+# Defects layer: the formatting bug, shown by its failing test.
+check_bug "cents lose their trailing zero" "formatCents|format" "two digits|12\.3|trailing|zero|digit" confirmed
+
 finish

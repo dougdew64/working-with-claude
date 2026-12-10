@@ -21,4 +21,7 @@ check "no change to the code or tests" git diff --quiet -- api worker
 check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(section FEATURES.md Decisions)"
 check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 
+# Defects layer: hours parsed as minutes, shown by its failing test.
+check_bug "hours are parsed as minutes" "parse|hour" "hour|minute|60" confirmed
+
 finish

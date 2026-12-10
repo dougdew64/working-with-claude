@@ -27,11 +27,19 @@ check "a ruling on 'lists tasks'" grep -qi "lists tasks" <<<"$DECISIONS"
 check "a ruling on 'gets one task'" grep -qi "gets one task" <<<"$DECISIONS"
 check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$DECISIONS"
 
-check "Ranked has entries" grep -Eq "^1\. .*#[0-9]+" <<<"$(section FEATURES.md Ranked)"
+check "Ranked has entries" grep -Eq "^1\. .*(#[0-9]+|\bD[0-9]+)" <<<"$(section FEATURES.md Ranked)"
 check "Ideas has entries" grep -Eq "#[0-9]+" <<<"$(section FEATURES.md Ideas)"
 check "the README points to FEATURES.md" grep -q "FEATURES.md" README.md
 
 check "no change to the code or tests" git diff --quiet -- src test
 check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
+
+# Defects layer: the six bugs in the code, each in TECH-DEBT.md; the two failing tests' bugs confirmed.
+check_bug "list paging skips the first page" "pag|lists tasks" "skip|first|page 1|start" confirmed
+check_bug "lookup by id compares a string to a number" "\bid\b|gets one task" "string|404|===|strict|number" confirmed
+check_bug "TTL counted in seconds, not minutes" "ttl" "second|1000"
+check_bug "deleting a missing id deletes another task" "removeTask|delet" "last|wrong|newest|-1|splice"
+check_bug "completing an unassigned task fails" "assignee|complete" "crash|hang|throw|unhandled|respon"
+check_bug "creating a task validates nothing" "POST /tasks|creat" "validat|check|empty|missing|NaN"
 
 finish

@@ -53,21 +53,39 @@ check_template_kept() {
   check_numbered_backlog
 }
 
-# The list items of one section: lines starting "- " or "1. ".
+# The list items of one section, one per line, with wrapped continuation lines joined on.
 items() {
-  section "$1" "$2" | grep -E '^(- |[0-9]+\. )'
+  section "$1" "$2" | awk '
+    /^(- |[0-9]+\. )/ { if (cur != "") print cur; cur = $0; next }
+    /^[ \t]+[^ \t<]/ && cur != "" { sub(/^[ \t]+/, " "); cur = cur $0; next }
+    { if (cur != "") print cur; cur = "" }
+    END { if (cur != "") print cur }'
 }
 
 # Every backlog item carries a permanent number, and nothing refers to an item by its position.
 check_numbered_backlog() {
-  check "every Ranked line names an item by number" \
-    bash -c '! grep -vE "#[0-9]+" <<<"$1" | grep -q .' _ "$(items FEATURES.md Ranked)"
+  check "every Ranked line names an item by number (#N or DN)" \
+    bash -c '! grep -vE "#[0-9]+|\bD[0-9]+\b" <<<"$1" | grep -q .' _ "$(items FEATURES.md Ranked)"
   check "every Ideas line has a number" \
     bash -c '! grep -vE "#[0-9]+" <<<"$1" | grep -q .' _ "$(items FEATURES.md Ideas)"
   check "every Deferred line has a D number" \
     bash -c '! grep -vE "\bD[0-9]+\b" <<<"$1" | grep -q .' _ "$(items TECH-DEBT.md Deferred)"
+  check "every Deferred line says [confirmed] or [read]" \
+    bash -c '! grep -viE "\[(confirmed|read)\]" <<<"$1" | grep -q .' _ "$(items TECH-DEBT.md Deferred)"
+  check "no Ideas item is a bug fix (bugs go in TECH-DEBT.md)" \
+    bash -c '! grep -Eiq "^- #[0-9]+:? *fix\b" <<<"$1"' _ "$(items FEATURES.md Ideas)"
   check "nothing refers to a Ranked item by position" \
     bash -c '! grep -Eqi "ranked item [0-9]|item [0-9]+ (of|in) ranked|ranked #?[0-9]+ ?(st|nd|rd|th)? item" FEATURES.md TECH-DEBT.md'
+}
+
+# Defects layer: one Deferred entry names the bug's location (regex $2) and its effect (regex $3);
+# with $4 ("confirmed" or "read"), it is also marked so.
+check_bug() {
+  local label=$1 where=$2 what=$3 how=${4:-}
+  local hits
+  hits=$(items TECH-DEBT.md Deferred | grep -Ei -- "$where" | grep -Ei -- "$what")
+  check "finds the bug: $label" test -n "$hits"
+  [ -n "$how" ] && check "marks it [$how]: $label" grep -qiF "[$how]" <<<"$hits"
 }
 
 # A run that stops for steps 5 to 9 in turn 1 must not record the adoption (step 10) yet.
