@@ -18,6 +18,12 @@ It needs `claude`, `jq`, `git`, `curl` and Node.js. If `claude` isn't on `PATH`,
 `CLAUDE_BIN` to its path. Each fixture runs in a new temporary folder, and the folder is printed
 so the session's replies (`turn*.json`) can be read afterwards.
 
+`WWC_START_PROMPT` replaces the first prompt, to test how a developer might start a bootstrap.
+On 2026-12-10, team-tasks passed with the short form, `Follow the bootstrap procedure in
+github.com/dougdew64/working-with-claude`: the agent found the procedure on its own. That run
+reads this repository's README from GitHub, so a change to the README's pointer must be pushed
+before it can be tested this way.
+
 It tests this working copy, committed or not: it sets `WWC_BASE` to a `file://` URL for this
 repository, and `WWC_SHA` to its commit, with `-dirty` added when there are uncommitted changes.
 
