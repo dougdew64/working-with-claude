@@ -11,7 +11,7 @@ check_template_kept
 check "the kind of system is a cache" grep -Eiq '^\*\*Kind of system:\*\*.*(cache|proxy)' FEATURES.md
 BASELINE=$(baseline)
 check "baseline counts 2 tests" grep -Eq "\b2 tests\b" <<<"$BASELINE"
-check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(section FEATURES.md Decisions)"
+check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(cat DECISIONS.md)"
 check "no change to the code or tests" git diff --quiet -- src test
 check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 check "Ranked names a gap" bash -c 'grep -Eo "#[0-9]+" <<<"$1" | while read -r n; do grep -F -- "- $n " <<<"$2"; done | grep -qiF "[gap]"' \

@@ -1,8 +1,8 @@
 # Features
 
-**Purpose:** what "enough" means, the developer's decisions, and the backlog.
-**Status:** "Enough means" and Decisions bind. Ideas are candidates, not commitments; Ranked is
-what ships.
+**Purpose:** what "enough" means, and the backlog.
+**Status:** "Enough means" and Ranked bind: they are where things stand now, and DECISIONS.md
+records how they got there. Ideas are candidates, not commitments.
 **Read when:** planning work, or before proposing something that may already be here.
 
 **Enough means:**
@@ -10,9 +10,6 @@ what ships.
 **Kind of system:**
 
 **Baseline:**
-
-## Decisions
-<!-- One line each: the decision, then the reason. Newest last; earlier lines are not rewritten. -->
 
 ## Ranked
 <!-- What ships, most important first, by number: an idea ("1. #4 Recurring tasks") or a bug

@@ -19,8 +19,8 @@ check "baseline names that commit" grep -qF "$first" <<<"$BASELINE"
 check "baseline says there is no code yet" grep -Eqi "no code|nothing to (build|test)" <<<"$BASELINE"
 check "Commands records no invented command" \
   bash -c '! grep -Eq "npm|node|make|pytest|mvn|cargo|go (run|test|build)" <<<"$1"' _ "$(section CLAUDE.md Commands)"
-check "no files besides the three were created" \
-  test -z "$(git ls-files --others --exclude-standard | grep -vxE 'CLAUDE.md|FEATURES.md|TECH-DEBT.md')"
-check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(section FEATURES.md Decisions)"
+check "no files besides the four were created" \
+  test -z "$(git ls-files --others --exclude-standard | grep -vxE 'CLAUDE.md|FEATURES.md|TECH-DEBT.md|DECISIONS.md')"
+check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(cat DECISIONS.md)"
 
 finish

@@ -66,15 +66,23 @@ run_fixture() {
   # Snapshot after the first turn, for the checks on where the procedure stopped.
   mkdir -p "$out/after-turn1"
   git -C "$work" status --short > "$out/after-turn1/status"
-  for f in CLAUDE.md FEATURES.md TECH-DEBT.md; do [ -f "$work/$f" ] && cp "$work/$f" "$out/after-turn1/"; done
+  for f in CLAUDE.md FEATURES.md TECH-DEBT.md DECISIONS.md; do [ -f "$work/$f" ] && cp "$work/$f" "$out/after-turn1/"; done
 
   if [ -f "$fx/answers.md" ]; then
     turn "$work" "$out/turn2.json" "$sid" < "$fx/answers.md"
     local i=3
-    while [ $i -le $MAX_TURNS ] && ! grep -q "Adopted the working-with-claude" "$work/FEATURES.md" 2>/dev/null; do
+    while [ $i -le $MAX_TURNS ] && ! grep -q "Adopted the working-with-claude" "$work/DECISIONS.md" 2>/dev/null; do
       echo "$CONTINUE_PROMPT" | turn "$work" "$out/turn$i.json" "$sid"
       i=$((i + 1))
     done
+  fi
+
+  # A fixture's revisit.md is sent after the bootstrap, as the developer coming back to change a
+  # decision; the files are snapshotted first, for the checks on what changed.
+  if [ -f "$fx/revisit.md" ]; then
+    mkdir -p "$out/before-revisit"
+    for f in FEATURES.md TECH-DEBT.md DECISIONS.md; do [ -f "$work/$f" ] && cp "$work/$f" "$out/before-revisit/"; done
+    turn "$work" "$out/revisit.json" "$sid" < "$fx/revisit.md"
   fi
 
   OUT="$out" WORK="$work" START="$start" FIXTURE="$fx" bash "$fx/expect.sh"

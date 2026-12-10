@@ -9,7 +9,7 @@ fresh Claude session can follow them with no other context. In the steps, **the 
 person who owns the project being bootstrapped.
 
 **Status:** draft; tried by hand on one small project, and checked by the
-[evaluations](../evals/README.md): setup, defects and gaps, nineteen fixtures. Only the small template exists so far.
+[evaluations](../evals/README.md): setup, defects and gaps, and revisiting a decision; twenty fixtures. Only the small template exists so far.
 
 ## Starting it
 
@@ -53,7 +53,7 @@ commit id: step 10 records it. `WWC_BASE` and `WWC_SHA` are normally unset; the
 git rev-parse --git-dir                      # must print a path, not "not a git repository"
 git status --short                           # must print nothing
 git rev-parse --short HEAD                   # the project's starting commit, for step 4
-ls CLAUDE.md FEATURES.md TECH-DEBT.md 2>&1   # each should say "No such file"
+ls CLAUDE.md FEATURES.md TECH-DEBT.md DECISIONS.md 2>&1   # each should say "No such file"
 ls -d .devcontainer .devcontainer.json 2>&1  # a dev container, if the project has one
 ```
 
@@ -85,7 +85,7 @@ its choices, and change nothing until it is answered:
 
   On **continue**: go on; step 4 records whatever fails here. On **stop**: stop the bootstrap.
 
-- **One of the three files already exists:** for each one,
+- **One of the four files already exists:** for each one,
 
   > This project already has its own CLAUDE.md. Merge the template into it, keeping every
   > existing line? (merge / replace / stop)
@@ -102,7 +102,7 @@ Any other problem (uncommitted changes, for example): stop, and ask the develope
 ### 3. Copy the templates
 
 ```sh
-for f in CLAUDE.md FEATURES.md TECH-DEBT.md; do
+for f in CLAUDE.md FEATURES.md TECH-DEBT.md DECISIONS.md; do
   [ -e "$f" ] && continue                    # an existing file: handled as decided in step 2
   curl -fsSL "$BASE/templates/small/$f" -o "$f" || echo "FAILED: $f"
 done
@@ -165,7 +165,7 @@ fail for the environment, from step 4). For each one, the developer decides:
   a disposition.
 - **The test is wrong:** it is corrected now, once, and then frozen with the rest.
 
-Record each ruling as one line under **Decisions** in `FEATURES.md`, with its reason.
+Record each ruling as an entry in `DECISIONS.md` (see [Recording decisions](#recording-decisions)).
 
 ### 6. Say what "enough" means (the developer decides)
 
@@ -225,18 +225,41 @@ know, not everything noticed.
 
 ### 10. Record the adoption
 
-Only after steps 5 to 9 are answered and their answers recorded: the line says the adoption is
-finished, so it must not appear while questions are still open. Add a line under **Decisions** in
-`FEATURES.md`:
+Only after steps 5 to 9 are answered and their answers recorded: the entry says the adoption is
+finished, so it must not appear while questions are still open. Add the last entry to
+`DECISIONS.md`:
 
 ```
-Adopted the working-with-claude small template at <SHA from step 1> on <date>: to keep the project workable as it grows.
+## N. Adopted the working-with-claude small template (<date>)
+- **Decided:** Adopted the working-with-claude small template at <SHA from step 1>.
+- **By:** the developer.
+- **Why:** to keep the project workable as it grows.
 ```
 
 ### 11. Review and commit (the developer decides)
 
 The developer reviews the change (`git diff`, plus `git status` for the new files) and commits it
 as one commit. Pushing is up to the developer.
+
+## Recording decisions
+
+Every answer the developer gives in steps 2 and 4 to 9 is a decision, and each becomes an entry in
+`DECISIONS.md`, in the form its comment shows: each test ruling, "enough", the ranking, where the
+roadmap lives, and the dispositions of the bugs (one entry may cover them all). Two fields matter
+most:
+
+- **By** says whose decision it is. When the developer accepts Claude's recommendation, the entry
+  says so: *the developer, accepting Claude's recommendation*. Accepting quickly is fine; the
+  label is what lets it be revisited later.
+- **Considered** keeps the alternatives Claude offered, so revisiting a decision starts from the
+  options, not from nothing.
+
+`FEATURES.md` and `TECH-DEBT.md` say where things stand now; `DECISIONS.md` says how they got
+there.
+
+**Revisiting a decision, during or after the bootstrap:** discuss it first. If the developer
+changes it, add a new entry that names the one it replaces (**Replaces:** decision N) and gives the
+new reason, then update `FEATURES.md` or `TECH-DEBT.md` to match. The old entry stays as it was.
 
 ## Notes for Claude
 

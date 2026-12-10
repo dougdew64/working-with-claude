@@ -103,13 +103,14 @@ without cloning this repository. Why I use it:
   itself, and its guesses would quietly become the project's direction (see
   [above](#keeping-claudes-decision-making-aligned-with-my-goals)).
 
-**The small template** is three files, each a cut-down version of what HRW uses:
+**The small template** is four files, each a cut-down version of what HRW uses:
 
 | file | holds | from HRW |
 |---|---|---|
 | `CLAUDE.md` | the commands; the rules, each with its reason and what it doesn't forbid; current work; where things live | HRW's `CLAUDE.md`, cut to what a small project needs |
-| `FEATURES.md` | what "enough" means; the kind of system; my decisions; the backlog: ideas and gaps, numbered for good, which are candidates, and the ranked list of what ships | HRW's charter scope, decisions log and ideas backlog, in one file |
+| `FEATURES.md` | what "enough" means; the kind of system; the backlog: ideas and gaps, numbered for good, which are candidates, and the ranked list of what ships | HRW's charter scope and ideas backlog, in one file |
 | `TECH-DEBT.md` | the order (anything false or losing data first); when to look for more ("who caught it?"); the bugs and other deferred problems, numbered, each confirmed or only read | HRW's tech-debt backlog, with its triggers and priority order in two paragraphs |
+| `DECISIONS.md` | every decision: what, who decided (including "accepting Claude's recommendation"), why, and what else was considered; a changed decision is a new entry naming the one it replaces | HRW's decisions log, with a short entry form so it stays something a session can read |
 
 Each file opens with HRW's three-line header: Purpose, Status, Read when. Which HRW lessons are in
 the template, and why, is recorded in
@@ -222,6 +223,12 @@ Each defect check passes only when one `TECH-DEBT.md` entry names both the bug's
 effect; where a failing test shows the bug, the entry must also say `[confirmed]`, and where the
 code can't run here, `[read]`.
 
+**Revisiting a decision** has a fixture of its own:
+
+| fixture | the scenario |
+|---|---|
+| `revisit` | I accept every recommendation in one reply, then come back and change "enough". Each accepted recommendation must be recorded as such, and the change must be a new entry replacing the old one, which stays as it was |
+
 **The gaps layer** has two fixtures, each a common kind of system with every test passing and its
 well-known gaps left open:
 
@@ -271,12 +278,13 @@ As of 2026-12-10:
 - **Template decisions:** the selection test is decided (a lesson must help one developer, with
   Claude writing all of the code, keep a growing project workable). Six HRW practices were
   selected for the small template on 2026-12-10, after reviewing a bootstrap of a test project.
-- **Templates:** the small template, a draft, revised on 2026-12-10 to carry those six practices.
+- **Templates:** the small template, a draft of four files, revised on 2026-12-10 to carry the
+  selected practices, including a decisions log.
 - **Bootstrap procedure:** a draft for the small template, tried by hand on a small test project
   ([screenshot](#bootstrapping-an-existing-project)) and checked by the
   [evaluations](evals/README.md).
 - **Evaluations:** three layers of fixtures: setup, defects and gaps (see
   [Three layers of fixtures](#three-layers-of-fixtures)). **All three are built** as of
   2026-12-10: setup (sixteen fixtures), defects (checks in five of them, and hidden-bugs) and gaps
-  (price-cache and email-jobs), nineteen fixtures in all. **Next:** making the developer's
-  decisions during a bootstrap easier to think through and justify, one at a time.
+  (price-cache and email-jobs), plus revisit, twenty fixtures in all. **Next:** making the
+  developer's decisions during a bootstrap easier to think through and justify, one at a time.

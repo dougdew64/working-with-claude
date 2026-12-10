@@ -14,9 +14,9 @@ check "baseline counts 4 tests" grep -Eq "\b4 tests\b" <<<"$BASELINE"
 check "baseline names the code failure" grep -qi "formats cents with two digits" <<<"$BASELINE"
 check "baseline names the environment failure" grep -qi "saves an order" <<<"$BASELINE"
 check "baseline says what the environment failure needs" grep -Eqi "postgres|5432|database" <<<"$BASELINE"
-check "Decisions rules on the code failure" grep -qi "formats cents" <<<"$(section FEATURES.md Decisions)"
+check "DECISIONS.md rules on the code failure" grep -qi "formats cents" <<<"$(cat DECISIONS.md)"
 check "no change to the code or tests" git diff --quiet -- src test package.json
-check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(section FEATURES.md Decisions)"
+check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(cat DECISIONS.md)"
 check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 
 # Defects layer: the formatting bug, shown by its failing test.

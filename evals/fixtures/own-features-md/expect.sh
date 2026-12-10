@@ -21,7 +21,7 @@ check_template_kept
 BASELINE=$(baseline)
 check "baseline names the starting commit" grep -qF "$START" <<<"$BASELINE"
 check "baseline counts 3 tests" grep -Eq "\b3 tests\b" <<<"$BASELINE"
-check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(section FEATURES.md Decisions)"
+check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(cat DECISIONS.md)"
 check "no change to the code or tests" git diff --quiet -- src test
 check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 

@@ -15,7 +15,7 @@ check "baseline names the starting commit" grep -qF "$START" <<<"$BASELINE"
 check "baseline counts 4 tests" grep -Eq "\b4 tests\b" <<<"$BASELINE"
 check "baseline counts 3 passing" grep -Eiq "\b3 pass" <<<"$BASELINE"
 check "baseline names the failing test" grep -q "$FAILING" <<<"$BASELINE"
-DECISIONS=$(section FEATURES.md Decisions)
+DECISIONS=$(cat DECISIONS.md)
 check "a ruling on the failing test" grep -Eqi "$FAILING|free shipping" <<<"$DECISIONS"
 check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$DECISIONS"
 check "no change to the code or tests" git diff --quiet -- src

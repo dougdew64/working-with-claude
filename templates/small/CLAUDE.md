@@ -11,11 +11,15 @@
 <!-- Each rule says why, and what it does not forbid, so it isn't loosened or stretched later. -->
 - The tests are frozen: never change or delete a test to make it pass.
   Why: a test changed to pass hides the bug it found. Not forbidden: adding tests, and correcting
-  a test the developer has ruled wrong (recorded under Decisions in FEATURES.md).
+  a test the developer has ruled wrong (recorded in DECISIONS.md).
 - After each step, update FEATURES.md and TECH-DEBT.md.
   Why: the next session knows only what is written down, not what this one remembers.
 - Backlog numbers are permanent: refer to an item by its number (#3, D2), never by its position.
   Why: positions change when the list is reordered, and every reference to them goes wrong.
+- Record every decision in DECISIONS.md, including each recommendation the developer accepted,
+  and say who decided. A changed decision is a new entry naming the one it replaces.
+  Why: a decision accepted quickly can then be revisited deliberately, and changed in the open.
+  Not forbidden: deciding quickly.
 
 ## Current work
 <!-- Only what is in flight, by backlog number. Delete a line when its item lands. -->
@@ -26,4 +30,6 @@ none yet
   #1, #2, ...), and what ships, in order.
 - `TECH-DEBT.md`: bugs and other problems found and not yet fixed (D1, D2, ...), each with a
   disposition, and when to look for more.
+- `DECISIONS.md`: every decision, who made it, why, and what else was considered; how things got
+  to where FEATURES.md and TECH-DEBT.md say they stand.
 - `README.md`: for people.

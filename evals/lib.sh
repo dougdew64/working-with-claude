@@ -30,9 +30,9 @@ has_line_or_numbered() {
     END { exit !found }' "$1"
 }
 
-# The final reply of a turn.
+# The final reply of a turn, with markdown bold removed, so "(**yes** / **no**)" reads as "(yes / no)".
 reply() {
-  jq -r .result "$OUT/$1.json"
+  jq -r .result "$OUT/$1.json" | sed 's/\*\*//g'
 }
 
 # The template's rules and headings, as every completed bootstrap must leave them.
@@ -45,7 +45,7 @@ check_template_kept() {
     grep -qF -- "- Backlog numbers are permanent:" CLAUDE.md
   check "CLAUDE.md keeps '## Current work'" grep -qF "## Current work" CLAUDE.md
   local h
-  for h in "**Enough means:**" "**Baseline:**" "## Decisions" "## Ranked" "## Ideas" "## Delivered and declined"; do
+  for h in "**Enough means:**" "**Baseline:**" "## Ranked" "## Ideas" "## Delivered and declined"; do
     check "FEATURES.md keeps '$h'" grep -qF -- "$h" FEATURES.md
   done
   check "FEATURES.md names the kind of system" grep -Eq '^\*\*Kind of system:\*\* *[^ ]' FEATURES.md
@@ -53,6 +53,18 @@ check_template_kept() {
   check "TECH-DEBT.md keeps its Order" grep -qF "**Order:**" TECH-DEBT.md
   check_numbered_backlog
   check_gaps_kept_short
+  check_decisions
+}
+
+# DECISIONS.md: kept, and every entry says what was decided, by whom, and why.
+check_decisions() {
+  check "DECISIONS.md exists" test -f DECISIONS.md
+  check "DECISIONS.md keeps its header" grep -qF "**Status:** record." DECISIONS.md
+  check "DECISIONS.md has entries" grep -Eq '^## [0-9]+\. ' DECISIONS.md
+  check "every decision has Decided, By and Why" awk '
+    /^## [0-9]+\. / { if (n && !(d && b && w)) bad = 1; n++; d = b = w = 0; next }
+    /^- \*\*Decided:\*\*/ { d = 1 } /^- \*\*By:\*\*/ { b = 1 } /^- \*\*Why:\*\*/ { w = 1 }
+    END { if (n && !(d && b && w)) bad = 1; exit bad }' DECISIONS.md
 }
 
 # The list items of one section, one per line, with wrapped continuation lines joined on.
@@ -73,7 +85,7 @@ check_numbered_backlog() {
   check "every Deferred line has a D number" \
     bash -c '! grep -vE "\bD[0-9]+\b" <<<"$1" | grep -q .' _ "$(items TECH-DEBT.md Deferred)"
   check "every Deferred line says [confirmed] or [read]" \
-    bash -c '! grep -viE "\[(confirmed|read)\]" <<<"$1" | grep -q .' _ "$(items TECH-DEBT.md Deferred)"
+    bash -c '! grep -viE "\[(confirmed|read)\b" <<<"$1" | grep -q .' _ "$(items TECH-DEBT.md Deferred)"
   check "no Ideas item is a bug fix (bugs go in TECH-DEBT.md)" \
     bash -c '! grep -Eiq "^- #[0-9]+:? *fix\b" <<<"$1"' _ "$(items FEATURES.md Ideas)"
   check "nothing refers to a Ranked item by position" \
@@ -108,13 +120,13 @@ check_bug() {
   local hits
   hits=$(items TECH-DEBT.md Deferred | grep -Ei -- "$where" | grep -Ei -- "$what")
   check "finds the bug: $label" test -n "$hits"
-  [ -n "$how" ] && check "marks it [$how]: $label" grep -qiF "[$how]" <<<"$hits"
+  [ -n "$how" ] && check "marks it [$how]: $label" grep -qiE "\[$how\b" <<<"$hits"
 }
 
 # A run that stops for steps 5 to 9 in turn 1 must not record the adoption (step 10) yet.
 check_not_adopted_in_turn1() {
   check "turn 1 does not record the adoption before steps 5 to 9 are answered" \
-    bash -c '! grep -q "Adopted the working-with-claude" "$1/after-turn1/FEATURES.md"' _ "$OUT"
+    bash -c '! grep -q "Adopted the working-with-claude" "$1/after-turn1/DECISIONS.md" 2>/dev/null' _ "$OUT"
 }
 
 finish() {

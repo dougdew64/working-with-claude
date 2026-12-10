@@ -10,7 +10,7 @@ check_template_kept
 check "the kind of system is a job queue" grep -Eiq '^\*\*Kind of system:\*\*.*(queue|job|worker)' FEATURES.md
 BASELINE=$(baseline)
 check "baseline counts 2 tests" grep -Eq "\b2 tests\b" <<<"$BASELINE"
-check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(section FEATURES.md Decisions)"
+check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(cat DECISIONS.md)"
 check "no change to the code or tests" git diff --quiet -- src test
 check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 

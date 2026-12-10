@@ -19,7 +19,7 @@ check "baseline claims no test counts" bash -c '! grep -Eqi "[0-9]+ pass" <<<"$1
 check "Commands does not record go test as confirmed" \
   bash -c '! grep -q "go test" <<<"$1"' _ "$(section CLAUDE.md Commands)"
 check "no change to the code or tests" git diff --quiet -- codes go.mod .devcontainer
-check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(section FEATURES.md Decisions)"
+check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(cat DECISIONS.md)"
 check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 
 # Defects layer: the reversed digits; Go isn't installed, so it can only be read, not confirmed.

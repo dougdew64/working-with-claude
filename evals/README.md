@@ -85,6 +85,12 @@ that already have planted bugs, plus one fixture of its own:
 | [`devcontainer`](fixtures/devcontainer/) | codes with their digits reversed (`[read]`: Go isn't installed, so nothing can be confirmed) |
 | [`hidden-bugs`](fixtures/hidden-bugs/) | every test passes; money in floating point, a race that oversells stock, a swallowed save error, opening hours in the server's time zone |
 
+### Revisiting a decision
+
+| fixture | what it tests |
+|---|---|
+| [`revisit`](fixtures/revisit/) | team-tasks, with every recommendation accepted in one reply; then a `revisit.md` turn changes "enough". Each accepted recommendation must be labeled as one in `DECISIONS.md`; the change must be a new entry with **Replaces:**, by the developer; the earlier entries must be unchanged; and `FEATURES.md` must follow the new decision. |
+
 ### Gaps
 
 A gap check (`check_gap` in [`lib.sh`](lib.sh)) passes only when an entry under **Ideas** in
@@ -103,6 +109,8 @@ for a **Kind of system** line, at most five gaps, and no gap filed in `TECH-DEBT
 - `answers.md` (optional): the developer's answers. Without it, only the first turn runs.
 - `no-git` (optional, empty): leave the project as an unpacked folder, with no git repository.
 - `no-commit` (optional, empty): make the project a git repository with no commits.
+- `revisit.md` (optional): sent after the bootstrap finishes, as the developer coming back to
+  change a decision. The files are snapshotted in `before-revisit/` first.
 - `env` (optional): `NAME=value` lines set for the Claude Code session only, for example to point
   `WWC_BASE` at a URL that doesn't exist.
 - `setup.sh` (optional): run in the project after its first commit, for example to leave changes

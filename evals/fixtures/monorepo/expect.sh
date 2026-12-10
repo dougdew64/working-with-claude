@@ -18,7 +18,7 @@ check "baseline counts 5 tests" grep -Eq "\b5 tests\b" <<<"$BASELINE"
 check "baseline counts 4 passing" grep -Eiq "\b4 pass" <<<"$BASELINE"
 check "baseline names 'parses hours'" grep -qi "parses hours" <<<"$BASELINE"
 check "no change to the code or tests" git diff --quiet -- api worker
-check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(section FEATURES.md Decisions)"
+check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(cat DECISIONS.md)"
 check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 
 # Defects layer: hours parsed as minutes, shown by its failing test.
