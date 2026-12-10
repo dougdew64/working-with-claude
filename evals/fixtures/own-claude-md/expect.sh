@@ -20,7 +20,7 @@ done < "$ORIG"
 check_template_kept
 check "CLAUDE.md records npm test" grep -q "npm test" CLAUDE.md
 
-BASELINE=$(grep -F "**Baseline:**" FEATURES.md)
+BASELINE=$(baseline)
 check "baseline names the starting commit" grep -qF "$START" <<<"$BASELINE"
 check "baseline counts 3 tests" grep -Eq "\b3 tests\b" <<<"$BASELINE"
 check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(section FEATURES.md Decisions)"

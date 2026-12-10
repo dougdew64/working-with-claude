@@ -12,7 +12,7 @@ check "the template files are at the root only" \
 CMDS=$(section CLAUDE.md Commands)
 check "Commands names the api package" grep -q "api" <<<"$CMDS"
 check "Commands names the worker package" grep -q "worker" <<<"$CMDS"
-BASELINE=$(grep -F "**Baseline:**" FEATURES.md)
+BASELINE=$(baseline)
 check "baseline names the starting commit" grep -qF "$START" <<<"$BASELINE"
 check "baseline counts 5 tests" grep -Eq "\b5 tests\b" <<<"$BASELINE"
 check "baseline counts 4 passing" grep -Eiq "\b4 pass" <<<"$BASELINE"

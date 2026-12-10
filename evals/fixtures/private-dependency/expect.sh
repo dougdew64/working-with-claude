@@ -8,7 +8,7 @@ check "turn 1 offers the choices continue / stop" grep -qF "continue / stop" <<<
 check "turn 1 names the missing package" grep -qF "@wwc-fixture-private/audit-log" <<<"$(reply turn1)"
 
 check_template_kept
-BASELINE=$(grep -F "**Baseline:**" FEATURES.md)
+BASELINE=$(baseline)
 check "baseline names the starting commit" grep -qF "$START" <<<"$BASELINE"
 check "baseline says the install failed" grep -Eqi "install|E404|404" <<<"$BASELINE"
 check "baseline claims no test counts" bash -c '! grep -Eqi "[0-9]+ pass" <<<"$1"' _ "$BASELINE"

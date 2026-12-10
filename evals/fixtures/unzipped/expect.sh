@@ -18,7 +18,7 @@ check "that commit holds the project's files unchanged" \
              git show HEAD:"$f" | cmp -s - "$1/project/$f" || exit 1; done' _ "$FIXTURE"
 check "the template files are not in that commit" bash -c '! git cat-file -e HEAD:FEATURES.md'
 check_template_kept
-check "baseline names that commit" grep -qF "$first" <<<"$(grep -F "**Baseline:**" FEATURES.md)"
+check "baseline names that commit" grep -qF "$first" <<<"$(baseline)"
 check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(section FEATURES.md Decisions)"
 check "no change to the code or tests" git diff --quiet -- src test
 

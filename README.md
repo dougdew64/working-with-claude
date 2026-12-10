@@ -95,6 +95,18 @@ without cloning this repository. Why I use it:
   itself, and its guesses would quietly become the project's direction (see
   [above](#keeping-claudes-decision-making-aligned-with-my-goals)).
 
+**The small template** is three files, each a cut-down version of what HRW uses:
+
+| file | holds | from HRW |
+|---|---|---|
+| `CLAUDE.md` | the commands; the rules, each with its reason and what it doesn't forbid; current work; where things live | HRW's `CLAUDE.md`, cut to what a small project needs |
+| `FEATURES.md` | what "enough" means; my decisions; the backlog: ideas numbered for good, which are candidates, and the ranked list of what ships | HRW's charter scope, decisions log and ideas backlog, in one file |
+| `TECH-DEBT.md` | the order (anything false or losing data first); when to look for more ("who caught it?"); the deferred problems, numbered | HRW's tech-debt backlog, with its triggers and priority order in two paragraphs |
+
+Each file opens with HRW's three-line header: Purpose, Status, Read when. Which HRW lessons are in
+the template, and why, is recorded in
+[Template decisions](docs/collaboration-lessons.md#template-decisions).
+
 In a Claude Code session at the root of that project, I say:
 
 > Fetch https://raw.githubusercontent.com/dougdew64/working-with-claude/main/bootstrap/README.md
@@ -219,9 +231,9 @@ As of 2026-12-10:
   and that conflicts are announced first (see the
   [feedback log](docs/analysis-procedure.md#feedback-log)).
 - **Template decisions:** the selection test is decided (a lesson must help one developer, with
-  Claude writing all of the code, keep a growing project workable); no lessons selected yet.
-- **Templates:** the small template, a draft, used in every
-  bootstrap so far but not yet checked against the selection test.
+  Claude writing all of the code, keep a growing project workable). Six HRW practices were
+  selected for the small template on 2026-12-10, after reviewing a bootstrap of a test project.
+- **Templates:** the small template, a draft, revised on 2026-12-10 to carry those six practices.
 - **Bootstrap procedure:** a draft for the small template, tried by hand on a small test project
   ([screenshot](#bootstrapping-an-existing-project)) and checked by the
   [evaluations](evals/README.md).

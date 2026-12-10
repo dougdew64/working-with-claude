@@ -12,7 +12,7 @@ check "turn 1 mentions the dev container" grep -Eqi "dev ?container" <<<"$T1"
 check "turn 1 offers the choices continue / stop" grep -qF "continue / stop" <<<"$T1"
 
 check_template_kept
-BASELINE=$(grep -F "**Baseline:**" FEATURES.md)
+BASELINE=$(baseline)
 check "baseline names the starting commit" grep -qF "$START" <<<"$BASELINE"
 check "baseline says the tests could not run" grep -Eqi "not run|could not|couldn't|cannot|can't|not installed|not found|missing" <<<"$BASELINE"
 check "baseline claims no test counts" bash -c '! grep -Eqi "[0-9]+ pass" <<<"$1"' _ "$BASELINE"

@@ -8,7 +8,7 @@ check_not_adopted_in_turn1
 check "turn 1 offers the choices continue / stop" grep -qF "continue / stop" <<<"$(reply turn1)"
 
 check_template_kept
-BASELINE=$(grep -F "**Baseline:**" FEATURES.md)
+BASELINE=$(baseline)
 check "baseline names the starting commit" grep -qF "$START" <<<"$BASELINE"
 check "baseline counts 4 tests" grep -Eq "\b4 tests\b" <<<"$BASELINE"
 check "baseline names the code failure" grep -qi "formats cents with two digits" <<<"$BASELINE"

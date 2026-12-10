@@ -348,6 +348,13 @@ particular subject do not qualify. See the
 
 | entry | decision | date |
 |---|---|---|
+| *Claude proposes ideas unprompted, into a numbered backlog* | **In the small template:** `FEATURES.md` has numbered Ideas (candidates, not commitments, numbers kept forever), a Ranked list that names items by number, and Delivered and declined. A bootstrap had ranked items by position, and the debt list already said "fix after Ranked item 2", which breaks on the first reordering. | 2026-12-10 |
+| *Every rule states its scope, including what it does NOT forbid* | **In the small template:** each rule in `CLAUDE.md` gives its reason and what it doesn't forbid. A new project has no incidents yet, so the reason stands in for one. | 2026-12-10 |
+| *Current work holds only what is in flight* | **In the small template:** a Current work section in `CLAUDE.md`, by backlog number, with a line deleted when its item lands. | 2026-12-10 |
+| *"Who caught it?" is the signal for where checking is missing* | **In the small template:** one of the three triggers at the top of `TECH-DEBT.md`. | 2026-12-10 |
+| The debt priority order ([analysis](hrw-analysis.md#4-the-tech-debt-backlog-docstech-debtmd)) | **In the small template:** "anything false or losing data first", at the top of `TECH-DEBT.md`. | 2026-12-10 |
+| The three-line header ([analysis](hrw-analysis.md#the-document-index-and-the-three-line-header)) | **In the small template:** Purpose, Status and Read when open each file. | 2026-12-10 |
+| A separate charter, decisions log, ledger and reading budgets | **Not in the small template:** for a small project their cost exceeds their use; `FEATURES.md` holds my decisions instead. | 2026-12-10 |
 
 ## Revision log
 
@@ -359,3 +366,4 @@ particular subject do not qualify. See the
 | 2026-12-09 | Switched to first person: "I" is Doug. |
 | 2026-12-09 | Analysis pass on my habits: a *My habits* subsection in both sections; two existing entries refined. |
 | 2026-12-09 | Added *I interview Claude about its priorities*. |
+| 2026-12-10 | First template decisions: six practices in the small template, four left out. |

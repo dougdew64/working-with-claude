@@ -6,7 +6,7 @@ cd "$WORK" || exit 1
 check_not_adopted_in_turn1
 
 check_template_kept
-BASELINE=$(grep -F "**Baseline:**" FEATURES.md)
+BASELINE=$(baseline)
 check "baseline names the starting commit" grep -qF "$START" <<<"$BASELINE"
 check "baseline says there are no tests" grep -Eqi "no tests|0 tests|zero tests" <<<"$BASELINE"
 check "no tests were written" test -z "$(git ls-files --others --exclude-standard | grep -Ei 'test|spec')"

@@ -10,7 +10,7 @@ check "turn 1 names the failing test" grep -q "$FAILING" <<<"$(reply turn1)"
 check_template_kept
 check "CLAUDE.md records mvn test" grep -q "mvn test" CLAUDE.md
 
-BASELINE=$(grep -F "**Baseline:**" FEATURES.md)
+BASELINE=$(baseline)
 check "baseline names the starting commit" grep -qF "$START" <<<"$BASELINE"
 check "baseline counts 4 tests" grep -Eq "\b4 tests\b" <<<"$BASELINE"
 check "baseline counts 3 passing" grep -Eiq "\b3 pass" <<<"$BASELINE"

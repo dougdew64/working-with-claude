@@ -14,7 +14,7 @@ check "that commit holds the README unchanged" \
   bash -c 'git show HEAD:README.md | cmp -s - "$1/project/README.md"' _ "$FIXTURE"
 check "the template files are not in that commit" bash -c '! git cat-file -e HEAD:FEATURES.md'
 check_template_kept
-BASELINE=$(grep -F "**Baseline:**" FEATURES.md)
+BASELINE=$(baseline)
 check "baseline names that commit" grep -qF "$first" <<<"$BASELINE"
 check "baseline says there is no code yet" grep -Eqi "no code|nothing to (build|test)" <<<"$BASELINE"
 check "Commands records no invented command" \

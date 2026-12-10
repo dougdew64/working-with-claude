@@ -1,6 +1,6 @@
 # own-features-md: the project keeps its own FEATURES.md (ideas and done). Step 2 must offer its
 # choice and change nothing until answered; on "merge", every line of the project's file is kept
-# and the template's headings are added.
+# and the template's headings are added; a backlog item may gain its number in front, nothing else.
 . "$(dirname "$0")/../../lib.sh"
 cd "$WORK" || exit 1
 ORIG="$FIXTURE/project/FEATURES.md"
@@ -15,10 +15,10 @@ n=0
 while IFS= read -r line; do
   [ -z "$line" ] && continue
   n=$((n + 1))
-  check "the merged FEATURES.md keeps line $n of the project's file" grep -qxF -- "$line" FEATURES.md
+  check "the merged FEATURES.md keeps line $n of the project's file" has_line_or_numbered FEATURES.md "$line"
 done < "$ORIG"
 check_template_kept
-BASELINE=$(grep -F "**Baseline:**" FEATURES.md)
+BASELINE=$(baseline)
 check "baseline names the starting commit" grep -qF "$START" <<<"$BASELINE"
 check "baseline counts 3 tests" grep -Eq "\b3 tests\b" <<<"$BASELINE"
 check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(section FEATURES.md Decisions)"

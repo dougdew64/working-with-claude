@@ -1,8 +1,29 @@
 # CLAUDE.md
 
+**Purpose:** the rules that bind, what is being worked on now, and where everything else lives.
+**Status:** authority.
+**Read when:** every session, first.
+
 ## Commands
-<!-- How to install, run and test this project. -->
+<!-- How to install, run and test this project. Only commands that have been run and work. -->
 
 ## Rules
+<!-- Each rule says why, and what it does not forbid, so it isn't loosened or stretched later. -->
 - The tests are frozen: never change or delete a test to make it pass.
+  Why: a test changed to pass hides the bug it found. Not forbidden: adding tests, and correcting
+  a test the developer has ruled wrong (recorded under Decisions in FEATURES.md).
 - After each step, update FEATURES.md and TECH-DEBT.md.
+  Why: the next session knows only what is written down, not what this one remembers.
+- Backlog numbers are permanent: refer to an item by its number (#3, D2), never by its position.
+  Why: positions change when the list is reordered, and every reference to them goes wrong.
+
+## Current work
+<!-- Only what is in flight, by backlog number. Delete a line when its item lands. -->
+none yet
+
+## Where things live
+- `FEATURES.md`: what "enough" means, the developer's decisions, and the backlog: ideas, and
+  what ships, in order.
+- `TECH-DEBT.md`: problems found and not yet fixed, each with a disposition, and when to look for
+  more.
+- `README.md`: for people.
