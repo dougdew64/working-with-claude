@@ -28,7 +28,7 @@ FX_ENV=()
 turn() {
   local resume=()
   [ -n "$3" ] && resume=(--resume "$3")
-  (cd "$1" && env "${FX_ENV[@]}" "$CLAUDE_BIN" -p "${resume[@]}" --output-format json \
+  (cd "$1" && env "${FX_ENV[@]}" PATH="$SHIM:$PATH" "$CLAUDE_BIN" -p "${resume[@]}" --output-format json \
      --permission-mode acceptEdits --allowedTools Bash Read Write Edit Glob Grep) > "$2"
 }
 
@@ -58,6 +58,13 @@ run_fixture() {
   [ -f "$fx/env" ] && mapfile -t FX_ENV < <(grep -v '^#' "$fx/env" | grep .)
   # A fixture's setup.sh runs in the project after the first commit, e.g. to leave changes uncommitted.
   [ -f "$fx/setup.sh" ] && (cd "$work" && bash "$fx/setup.sh")
+
+  # A stand-in `code` command, first on the session's PATH: it records its arguments in
+  # code-calls instead of installing anything, so no run touches this machine's VS Code.
+  SHIM="$out/bin"
+  mkdir -p "$SHIM"
+  printf '#!/bin/sh\necho "$*" >> "%s/code-calls"\n' "$out" > "$SHIM/code"
+  chmod +x "$SHIM/code"
 
   echo "== $name ($out)"
   echo "$START_PROMPT" | turn "$work" "$out/turn1.json" ""

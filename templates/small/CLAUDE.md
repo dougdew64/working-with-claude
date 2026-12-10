@@ -16,6 +16,11 @@
   Why: the next session knows only what is written down, not what this one remembers.
 - Backlog numbers are permanent: refer to an item by its number (#3, D2), never by its position.
   Why: positions change when the list is reordered, and every reference to them goes wrong.
+- When the developer is stopped at a breakpoint, read `.vscode/debug-state.json` (the debug bridge
+  writes it at each stop), and check `writtenAt`, `seq` and `stopped` before believing it.
+  Why: Claude can't see the debugger otherwise, and a file from an earlier stop looks just like a
+  current one. `variables: null` means not fetched, not "no variables". Not forbidden: asking the
+  developer to read a value.
 - Record every decision in DECISIONS.md, including each recommendation the developer accepted,
   and say who decided. A changed decision is a new entry naming the one it replaces.
   Why: a decision accepted quickly can then be revisited deliberately, and changed in the open.

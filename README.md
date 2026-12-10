@@ -120,7 +120,12 @@ page (`try-it/index.html`) listing every endpoint with an editable request and a
 and one button per suspected problem showing what happens; a small server from this repository,
 [`templates/try-it/serve.js`](templates/try-it/serve.js), serves the page and forwards requests to
 the service. A `.vscode/launch.json` starts the service under the debugger, so I can hit breakpoints
-while using the page, and the README's **Try it** section says how to start it all. Which HRW lessons are in
+while using the page, and the README's **Try it** section says how to start it all.
+
+**Claude can see the debugger.** On its own, Claude can't see a debug session. The bootstrap
+offers to install a small VS Code extension, the [debug bridge](templates/debug-bridge/README.md),
+that writes the stack and local variables to `.vscode/debug-state.json` at every stop, so when I
+stop at a breakpoint and ask what Claude sees, it reads the real values. HRW had the same bridge. Which HRW lessons are in
 the template, and why, is recorded in
 [Template decisions](docs/collaboration-lessons.md#template-decisions).
 

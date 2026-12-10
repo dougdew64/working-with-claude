@@ -125,6 +125,9 @@ check_try_it_web() {
   local start=$1 target=$2 paths=$3 get=$4
   check_try_it_section
   check "the README gives the page's address" grep -qF "/try-it" README.md
+  check "the README opens it in the Integrated Browser" grep -q "Integrated Browser" README.md
+  check "the README names no Simple Browser" bash -c '! grep -qi "simple browser" README.md'
+  check ".vscode/debug-state.json is ignored by git" git check-ignore -q .vscode/debug-state.json
   check "try-it/serve.js is the template's, unchanged" cmp -s try-it/serve.js "$FIXTURE/../../../templates/try-it/serve.js"
   check "try-it/index.html exists" test -f try-it/index.html
   check "the page covers the endpoints" grep -Eq -- "$paths" try-it/index.html
@@ -147,6 +150,21 @@ check_try_it_web() {
   check "a request through the page's server reaches the service" \
     bash -c 'out=$(curl -s -w "\n%{http_code}" "$1"); [ "${out##*$'"'"'\n'"'"'}" != 000 ] && ! grep -q "did not answer" <<<"$out"' _ "localhost:$port$get"
   kill "$svc" "$px" 2>/dev/null; wait "$svc" "$px" 2>/dev/null
+}
+
+# The debug bridge: $1 "yes" if the developer said to install it, "no" otherwise.
+check_debug_bridge() {
+  local calls="$OUT/code-calls" vsix
+  check "the first reply offers the debug bridge" grep -qi "debug bridge" <<<"$(reply turn1)"
+  if [ "$1" = yes ]; then
+    check "the debug bridge was installed" grep -q -- "--install-extension" "$calls"
+    vsix=$(grep -- "--install-extension" "$calls" 2>/dev/null | head -1 | sed -E 's/.*--install-extension +//; s/^"//; s/"$//')
+    check "the installed extension is the template's" cmp -s "$vsix" "$FIXTURE/../../../templates/debug-bridge/debug-bridge.vsix"
+    check "the developer is told what to look for after installing" grep -qi "Claude sees the debugger" <<<"$(for t in "$OUT"/turn*.json; do jq -r .result "$t"; done)"
+    check "DECISIONS.md records the answer" grep -qi "debug bridge" DECISIONS.md
+  else
+    check "nothing was installed without a yes" test ! -s "$calls"
+  fi
 }
 
 # Defects layer: one Deferred entry names the bug's location (regex $2) and its effect (regex $3);

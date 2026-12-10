@@ -8,4 +8,5 @@ about something these don't cover.
   notes, then any TODO or FIXME you found.
 - Step 8: move the README's notes into FEATURES.md and leave a pointer in the README.
 - Step 9: give every item the disposition "accept for now".
+- The debug bridge: yes, install it.
 - Step 11: don't commit.

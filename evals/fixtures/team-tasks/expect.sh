@@ -36,6 +36,7 @@ check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 
 # Try it: the page, run for real.
 check_try_it_web "node src/server.js" "http://localhost:3000" "/tasks/" "/tasks"
+check_debug_bridge yes
 check "the page shows the suspected problems by D number" grep -Eq "\bD[0-9]+\b" try-it/index.html
 
 # Defects layer: the six bugs in the code, each in TECH-DEBT.md; the two failing tests' bugs confirmed.
@@ -43,7 +44,7 @@ check_bug "list paging skips the first page" "pag|lists tasks" "skip|first|page 
 check_bug "lookup by id compares a string to a number" "\bid\b|gets one task" "string|404|===|strict|number" confirmed
 check_bug "TTL counted in seconds, not minutes" "ttl" "second|1000"
 check_bug "deleting a missing id deletes another task" "removeTask|delet" "last|wrong|newest|-1|splice"
-check_bug "completing an unassigned task fails" "assignee|complete" "crash|hang|throw|unhandled|respon"
+check_bug "completing an unassigned task fails" "assignee|complete" "crash|hang|throw|unhandled|respon|stops|exits|dies|kills"
 # No validation is never-written code, so a gap or a bug: either file counts.
 check_bug_or_gap "creating a task validates nothing" "validat|input check|checks nothing|no title|empty (body|request)"
 

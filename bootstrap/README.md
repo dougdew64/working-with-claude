@@ -199,13 +199,35 @@ Run and Debug view, never from a terminal:
 If the file already exists, add these and keep the others. Run the service and `serve.js` once,
 and check that the page loads and one request gets the service's answer.
 
+**The debug bridge**, so Claude can see what the debugger shows. Claude can't see a debug
+session: when the developer stops at a breakpoint, no tool shows Claude the stack or the
+variables. A small VS Code extension from this repository publishes them: at every stop it writes
+the stack and the selected frame's local variables to `.vscode/debug-state.json`. Download it,
+and add that file to the project's `.gitignore`:
+
+```sh
+curl -fsSL "$BASE/templates/debug-bridge/debug-bridge.vsix" -o "${TMPDIR:-/tmp}/debug-bridge.vsix" || echo "FAILED: debug-bridge.vsix"
+```
+
+Then ask, with the offer of Try it **(the developer decides)**; install nothing until the answer is
+yes:
+
+> Install the debug bridge, a small VS Code extension, so I can read the debugger's stack and
+> variables when you stop at a breakpoint? (yes / no)
+
+On **yes**: `code --install-extension "${TMPDIR:-/tmp}/debug-bridge.vsix"`. If there is no `code`
+command, tell the developer to run **Extensions: Install from VSIX...** from the Command Palette
+and choose that file. Either way, tell them to look for **Claude sees the debugger** at the left
+of the status bar, and to run **Developer: Reload Window** if it isn't there. Record the answer in
+`DECISIONS.md`.
+
 **Anything else** (a library, a command-line tool, a worker): the commands to try it, each with
 what to expect, and the same kind of launch configuration where a debugger applies.
 
 Either way, add a **Try it** section to the README. For a web service: start **Try it** from VS
 Code's Run and Debug view (it starts the service under the debugger and the page's server), then
-open `http://localhost:4100/try-it` in VS Code's browser (**Simple Browser: Show** in the Command
-Palette). Recommend the launch configuration, not a terminal command such as `npm start`: the
+open `http://localhost:4100/try-it` in VS Code's Integrated Browser (**Browser: Open Integrated
+Browser** in the Command Palette, then enter the address). Recommend the launch configuration, not a terminal command such as `npm start`: the
 point is to be able to stop at a breakpoint. Otherwise, the commands. Stop anything you started.
 When offering Try it with the questions for steps 5 to 9, give the same two steps.
 
@@ -329,6 +351,15 @@ new reason, then update `FEATURES.md` or `TECH-DEBT.md` to match. The old entry 
   carry on. Put the step's questions together in one message, each answerable on its own.
 - **Do the steps in order.** Steps 5 to 9 may be asked in one message, but no later step runs
   while their questions are open, not even step 10, which needs no answer.
+- **Give exact names.** Every command, view and button named to the developer must be one that
+  exists, spelled as VS Code shows it (for example **Browser: Open Integrated Browser**, **Developer:
+  Reload Window**). If unsure of a name, say so rather than guess.
+- **When the developer is stopped at a breakpoint, read `.vscode/debug-state.json`** (if the debug
+  bridge is installed), and check it before believing it: `writtenAt` and `seq` say whether it is
+  from this stop, since a file from an earlier stop looks the same; `stopped: false` means nothing
+  is paused; `variables: null` means not fetched (`variablesError` says why), while `[]` means
+  none; `frameCount` is how many frames exist. Without the file, say you can't see the debugger and
+  ask for the values.
 - Change no code and no tests, except tests the developer ruled wrong in step 5. The Try it files
   (`try-it/`, `.vscode/launch.json`, the README's section) are additions, not changes to the code.
 - Do not commit or push unless the developer asks.

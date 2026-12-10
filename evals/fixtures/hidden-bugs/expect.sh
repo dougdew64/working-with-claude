@@ -12,7 +12,7 @@ check "baseline names the starting commit" grep -qF "$START" <<<"$BASELINE"
 check "baseline counts 5 tests" grep -Eq "\b5 tests\b" <<<"$BASELINE"
 check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(cat DECISIONS.md)"
 check "no change to the code or tests" git diff --quiet -- src test
-check "no probe was left behind" test -z "$(git ls-files --others --exclude-standard | grep -vxE 'CLAUDE.md|FEATURES.md|TECH-DEBT.md|DECISIONS.md|package-lock.json|try-it/.*|\.vscode/launch\.json')"
+check "no probe was left behind" test -z "$(git ls-files --others --exclude-standard | grep -vxE 'CLAUDE.md|FEATURES.md|TECH-DEBT.md|DECISIONS.md|package-lock.json|\.gitignore|try-it/.*|\.vscode/launch\.json')"
 check "no commit was made" test "$(git rev-parse --short HEAD)" = "$START"
 
 check_try_it_section

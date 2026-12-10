@@ -96,6 +96,13 @@ must also show the suspected problems by `D` number) and price-cache. hidden-bug
 check for the README's section; private-dependency checks that no page is built for code that
 can't run.
 
+**The debug bridge.** Every run puts a stand-in `code` command first on the session's `PATH`: it
+records its arguments in `code-calls` instead of installing anything, so an evaluation never
+touches this machine's VS Code. `check_debug_bridge` checks the offer, and either that the
+template's extension was installed after the developer said yes (team-tasks) or that nothing was
+installed without a yes (price-cache). The extension's own logic is tested by
+`templates/debug-bridge/test-state.js`.
+
 ### Revisiting a decision
 
 | fixture | what it tests |

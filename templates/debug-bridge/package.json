@@ -1,0 +1,13 @@
+{
+  "name": "debug-bridge",
+  "displayName": "Debug state for Claude (working-with-claude)",
+  "description": "When the debugger stops, writes the stack and local variables to .vscode/debug-state.json, so Claude can read what the developer sees.",
+  "version": "0.1.0",
+  "publisher": "working-with-claude",
+  "license": "MIT",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Debuggers"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "repository": { "type": "git", "url": "https://github.com/dougdew64/working-with-claude" }
+}

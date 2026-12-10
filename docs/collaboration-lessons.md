@@ -358,6 +358,7 @@ particular subject do not qualify. See the
 | *Claude says which parts are test-verified and which are only reasoned* | **In the small template and the bootstrap:** each `D` item is marked `[confirmed]` (seen by running it) or `[read]` (from the code only). | 2026-12-10 |
 | The kind of system, and its gaps | **In the small template and the bootstrap:** `FEATURES.md` names the kind of system; step 7 lists at most five gaps, marked `[gap]` in Ideas, as candidates, and builds none. | 2026-12-10 |
 | *Where Claude can't see, my report is the verification* | **In the bootstrap:** a **Try it** step, offered before the questions: for a web service, a page of every endpoint and one button per suspected problem, served by `templates/try-it/serve.js`, with a launch configuration to debug the service while using it, and a Try it section in the README. Using the code is how I recognize bugs and gaps; what I find is recorded as found by me. | 2026-12-10 |
+| *Where Claude can't see, my report is the verification*, for the debugger | **In the bootstrap and the small template:** the debug bridge, a VS Code extension in `templates/debug-bridge/` after HRW's, offered at Try it and installed only on my yes; it writes the stack and variables at each stop, and `CLAUDE.md` says to read them, checking `writtenAt`, `seq` and `stopped` first. | 2026-12-10 |
 | A separate charter, decisions log, ledger and reading budgets | **Not in the small template:** for a small project their cost exceeds their use; `FEATURES.md` holds my decisions instead. **The decisions log was reversed the same day** (next row). | 2026-12-10 |
 | A decisions log (`DECISIONS.md`) | **In the small template**, reversing the row above: every decision, who made it (including "accepting Claude's recommendation"), why, and the alternatives, with a changed decision recorded as a new entry that names the one it replaces. I can accept recommendations quickly and revisit any of them deliberately, and the record shows each change and its reason. The entry form is short, because HRW's log grew to 6,600 lines of essays. | 2026-12-10 |
 
@@ -376,3 +377,4 @@ particular subject do not qualify. See the
 | 2026-12-10 | The kind of system and at most five gaps, in the small template. |
 | 2026-12-10 | A decisions log in the small template, reversing the morning's decision to leave it out. |
 | 2026-12-10 | Try it in the bootstrap: a page, a debug configuration and a README section. |
+| 2026-12-10 | The debug bridge, so Claude can read the debugger. |
