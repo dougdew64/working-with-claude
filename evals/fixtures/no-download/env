@@ -1,0 +1,2 @@
+# The procedure is read from this repository, but every template download fails.
+WWC_BASE=file:///nonexistent/working-with-claude

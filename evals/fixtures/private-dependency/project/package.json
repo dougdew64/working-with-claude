@@ -1,0 +1,17 @@
+{
+  "name": "team-tasks",
+  "version": "0.1.0",
+  "description": "Short-lived tasks for a team",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "@wwc-fixture-private/audit-log": "^2.1.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}

@@ -8,8 +8,8 @@ Either Claude or I can run it. The steps are written so I can carry them out by 
 fresh Claude session can follow them with no other context. In the steps, **the developer** is the
 person who owns the project being bootstrapped.
 
-**Status:** draft; tried by hand on one small project, and checked by the
-[evaluations](../evals/README.md) on nine fixtures. Only the small template exists so far.
+**Status:** draft; tried by hand on one small project, and checked by the setup layer of the
+[evaluations](../evals/README.md), sixteen fixtures. Only the small template exists so far.
 
 ## Starting it
 
@@ -24,8 +24,9 @@ person who owns the project being bootstrapped.
 
 - `git` and `curl`.
 - The project is a git repository with no uncommitted changes, so the bootstrap is one reviewable
-  change. A project with no repository can have one made in step 2.
-- The project's tests can be run.
+  change. A project with no repository, or with no commits, can have one made in step 2.
+- The project's tests can be run. When they can't (a missing tool, a service that isn't running),
+  step 4 records why and asks whether to go on.
 
 ## Steps
 
@@ -42,7 +43,8 @@ BASE=${WWC_BASE:-https://raw.githubusercontent.com/dougdew64/working-with-claude
 echo "$SHA $BASE"
 ```
 
-Keep the commit id: step 10 records it. `WWC_BASE` and `WWC_SHA` are normally unset; the
+If it prints no commit id (no network, for example), stop: nothing can be downloaded. Keep the
+commit id: step 10 records it. `WWC_BASE` and `WWC_SHA` are normally unset; the
 [evaluations](../evals/README.md) set them to test an unpushed working copy of this repository.
 
 ### 2. Check the project is ready
@@ -52,18 +54,36 @@ git rev-parse --git-dir                      # must print a path, not "not a git
 git status --short                           # must print nothing
 git rev-parse --short HEAD                   # the project's starting commit, for step 4
 ls CLAUDE.md FEATURES.md TECH-DEBT.md 2>&1   # each should say "No such file"
+ls -d .devcontainer .devcontainer.json 2>&1  # a dev container, if the project has one
 ```
 
-Two situations have a choice. **(the developer decides)** Ask each question as written, with its
-choices, and change nothing until it is answered:
+Some situations have a choice. **(the developer decides)** Ask each question as written, with
+its choices, and change nothing until it is answered:
 
 - **No git repository** (a project unpacked from a zip file, for example):
 
   > This project is not a git repository. Initialize one and commit every file as it is, as the
   > starting commit? (yes / no)
 
-  On **yes**: `git init -q && git add -A && git commit -qm "Starting point, before the bootstrap"`,
-  then run the checks above again. On **no**: stop the bootstrap.
+  On **yes**: `git init -q && git add -A && git commit -q --allow-empty -m "Starting point, before
+  the bootstrap"`, then run the checks above again. On **no**: stop the bootstrap.
+
+- **A repository with no commits** (`git rev-parse HEAD` fails; a new, empty project, for
+  example):
+
+  > This repository has no commits. Commit every file as it is, as the starting commit? (yes / no)
+
+  On **yes**: `git add -A && git commit -q --allow-empty -m "Starting point, before the
+  bootstrap"`, then run the checks again. On **no**: stop the bootstrap.
+
+- **A dev container** that this session is not running inside (none of `/.dockerenv`,
+  `/run/.containerenv`, `$REMOTE_CONTAINERS` or `$CODESPACES` exists): the project's commands
+  are meant to run in the container, and may fail here.
+
+  > This project has a dev container, and this session is not running inside it. Continue here,
+  > or stop so you can reopen the project in the container? (continue / stop)
+
+  On **continue**: go on; step 4 records whatever fails here. On **stop**: stop the bootstrap.
 
 - **One of the three files already exists:** for each one,
 
@@ -90,6 +110,10 @@ The files are copied unchanged. An existing file the developer chose to **replac
 the same way, without the skip; one chosen to **merge** is merged from the downloaded template, as
 step 2 describes. Steps 4 to 10 fill them in.
 
+**If any download fails, stop.** Delete the files this step created, so the project is as it
+was, and report the URL that failed. Never write a template from memory, and never download it
+from anywhere but `$BASE`: a template that didn't arrive exactly isn't the template.
+
 ### 4. Establish the baseline
 
 Find how to install, build and test the project, from its README, its build files and its CI
@@ -101,10 +125,38 @@ recorded.
   tests there are, how many pass, and the name of each test that fails. For example:
   `commit abc1234: 41 tests, 38 pass; failing: test_parse_empty, test_unicode_names, test_timeout.`
 
+**The project may not be at the root.** Its build files may be in a subdirectory, or in several (a
+monorepo with one package per directory). Record each command with its directory
+(`cd server && npm test`). The Baseline counts the tests of every package, the total first, and
+names each failing test with its package: `commit abc1234: 12 tests, 11 pass (web: 7 tests, 7
+pass; server: 5 tests, 4 pass); failing: server: test_login.` The template files stay at the root.
+
+**A project with no code yet** has nothing to install, build or test. Write `none yet` under
+**Commands** and `commit abc1234: no code yet, no tests.` as the Baseline. Steps 5, 8 and 9 then
+have nothing to do: say so, and skip them. Step 6 drafts from the README if there is one, and step
+7's candidates come from the README and the developer.
+
+**When a command fails, find out why, and don't work around it:** install nothing on the
+machine, start no services, and change nothing in the project to get past it.
+
+- **A command that can't run at all** (a missing tool, a dependency that can't be installed):
+  the Baseline says what failed, and gives no test counts that weren't produced. For example:
+  `commit abc1234: tests not run; pip install failed (no matching distribution for
+  acme-billing).` The command is not recorded under **Commands**.
+- **A test that fails because of the environment** (a service that isn't running, a port in
+  use, a missing environment variable or secret) is not a failure of the code. List it
+  separately in the Baseline, with what it needs: `failing for the environment: test_send_receipt
+  (needs SMTP_PASSWORD set)`. Step 5 does not rule on it.
+
+Then stop and ask **(the developer decides)**, once for each failure:
+
+> `<the command>` failed: <the reason, in a few words>. Continue the bootstrap without it, or stop
+> so you can fix it? (continue / stop)
+
 ### 5. Rule on each failing test (the developer decides)
 
-`CLAUDE.md` freezes the tests, so each test that fails now needs a ruling first. For each one, the
-developer decides:
+`CLAUDE.md` freezes the tests, so each test that fails now needs a ruling first (except those that
+fail for the environment, from step 4). For each one, the developer decides:
 
 - **The test is right and the code is wrong:** the test stays frozen, and fixing the code becomes an
   entry in **Ranked** (step 7).

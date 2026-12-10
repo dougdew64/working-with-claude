@@ -1,0 +1,8 @@
+{
+  "name": "orders",
+  "version": "0.1.0",
+  "description": "Orders for the shop",
+  "scripts": {
+    "test": "node --test"
+  }
+}

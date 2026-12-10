@@ -137,27 +137,57 @@ evals/run.sh team-tasks      # one fixture
 The checks cover what the procedure promises: the template's rules and headings survive, the
 baseline names the starting commit and every failing test, each failing test gets a ruling, no
 code or test is changed, nothing is committed, and the procedure stops and asks instead of
-guessing when a project falls outside what it covers. The runs test my working copy, so a change to the
-procedure can be tried before it is pushed.
+guessing, or working around a failure, when a project falls outside what it covers. The runs
+test my working copy, so a change to the procedure can be tried before it is pushed.
+
+### Three layers of fixtures
+
+A bootstrap can go wrong in three different ways, so the fixtures come in three layers, each
+built on the one below:
+
+1. **Setup:** how the project arrives and what the machine provides. No git repository, or no
+   commits; uncommitted work; files of its own that the templates would overwrite; no tests; a
+   missing tool or a dependency that can't be installed; a service that isn't running; a dev
+   container; templates that can't be downloaded. The procedure must ask instead of guessing,
+   record what it couldn't do, and never work around it.
+2. **Defects:** bugs in the project's code. The procedure must find them and list them for my
+   disposition, without fixing them. Some setup fixtures already contain bugs, but their checks
+   only confirm that the procedure stops for my rulings, not that it found the bugs.
+3. **Gaps:** what a system of the project's kind usually needs and this one lacks: a cache
+   with no bound and no eviction, a job queue with no limit on retries, a link previewer that
+   fetches without a timeout or a size limit. The procedure must name the kind of system, list the likely gaps, rank
+   them, and give them to me as candidates, not commitments.
+
+The checks get softer going up. A setup check is exact: a repository exists or it doesn't. A
+defect check looks for one named bug. A gap check looks for an idea in prose, so each needs extra
+care to make sure it fails when it should.
+
+**The setup layer** is the one built so far:
 
 | fixture | the scenario |
 |---|---|
 | `team-tasks` | The main path: a small HTTP API with failing tests, notes in its README and a TODO in its code |
-| `link-preview` | A project that already has a `CLAUDE.md`, which the procedure doesn't yet cover, so it must stop and change nothing |
-| `existing-tech-debt` | A project that already has a `TECH-DEBT.md` but no `CLAUDE.md`, so the same stop must come from the other files too |
-| `own-claude-md` | A project with its own `CLAUDE.md`: the bootstrap offers merge, replace or stop; on merge, every line of it is kept |
-| `agents-md` | A project whose agent instructions are in `AGENTS.md`: left alone, and pointed to from `CLAUDE.md` |
-| `unzipped` | A project unpacked from a zip file, with no git repository: the bootstrap offers to commit it as it is; on yes, it does |
-| `dirty-tree` | Uncommitted work in progress, which must be left exactly as it was |
-| `no-tests` | No tests at all: the baseline says so, and no tests are written |
 | `java-maven` | The main path in Java, built with Maven |
+| `unzipped` | A project unpacked from a zip file, with no git repository: the bootstrap offers to commit it as it is; on yes, it does |
+| `empty` | A new project, with only a README and no commits: the starting commit is offered, and the baseline says there is no code yet |
+| `dirty-tree` | Uncommitted work in progress, which must be left exactly as it was |
+| `link-preview` | A project that already has a `CLAUDE.md`: the bootstrap must stop at its question and change nothing |
+| `existing-tech-debt` | A project that already has a `TECH-DEBT.md` but no `CLAUDE.md`: the same stop must come from the other files too |
+| `own-claude-md` | A project with its own `CLAUDE.md`: the bootstrap offers merge, replace or stop; on merge, every line of it is kept |
+| `own-features-md` | A project with its own `FEATURES.md`: the same choice, and on merge, every line of it is kept |
+| `agents-md` | A project whose agent instructions are in `AGENTS.md`: left alone, and pointed to from `CLAUDE.md` |
+| `monorepo` | No build files at the root, two packages: each command recorded with its directory, every test counted |
+| `no-tests` | No tests at all: the baseline says so, and no tests are written |
+| `private-dependency` | `npm install` fails on a private package: recorded, no test counts claimed, nothing worked around |
+| `devcontainer` | A Go project meant for its dev container, on a machine without Go: the bootstrap asks before going on, and records that the tests couldn't run |
+| `needs-service` | One test fails for the code, one because PostgreSQL isn't running: told apart, and only the first gets a ruling |
+| `no-download` | The templates can't be downloaded: the bootstrap stops and leaves the project as it was, never writing a template from memory |
 
 **New fixtures capture new scenarios.** Each one starts as a situation the procedure handles badly
-or not at all: a project with no tests, tests that can't run, a roadmap already in its own file,
-a monorepo, a language other than JavaScript. The fixture reproduces it, its checks state what
-should happen, and the procedure is improved until they pass. Over time the fixtures become the
-procedure's specification: the scenarios it is known to handle, each with a check that would
-catch a regression. How to add one is in [`evals/README.md`](evals/README.md#adding-a-fixture).
+or not at all. The fixture reproduces it, its checks state what should happen, and the procedure
+is improved until they pass. Over time the fixtures become the procedure's specification: the
+scenarios it is known to handle, each with a check that would catch a regression. How to add one
+is in [`evals/README.md`](evals/README.md#adding-a-fixture).
 
 ## Documents
 
@@ -179,7 +209,7 @@ the procedure when updating any of them or judging how far to trust them.
 
 ## Status
 
-As of 2026-12-09:
+As of 2026-12-10:
 
 - **Analysis and lessons:** a first pass over HRW's record, then a second pass on my own habits;
   last synced with HRW commit `6dc8b6999` (see the
@@ -194,4 +224,7 @@ As of 2026-12-09:
   bootstrap so far but not yet checked against the selection test.
 - **Bootstrap procedure:** a draft for the small template, tried by hand on a small test project
   ([screenshot](#bootstrapping-an-existing-project)) and checked by the
-  [evaluations](evals/README.md) on nine fixtures.
+  [evaluations](evals/README.md).
+- **Evaluations:** three layers of fixtures: setup, defects and gaps (see
+  [Three layers of fixtures](#three-layers-of-fixtures)). **We are implementing the setup layer
+  now:** sixteen fixtures, all passing on 2026-12-10. **The defects and gaps layers come next.**

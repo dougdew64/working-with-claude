@@ -22,10 +22,12 @@ CONTINUE_PROMPT="Continue, using my answers above. Stop and ask only about somet
 MAX_TURNS=6
 
 # One headless turn. $1: the project folder, $2: the output file, $3: session id or "", stdin: prompt.
+# FX_ENV: variables from the fixture's env file, set for the session only.
+FX_ENV=()
 turn() {
   local resume=()
   [ -n "$3" ] && resume=(--resume "$3")
-  (cd "$1" && "$CLAUDE_BIN" -p "${resume[@]}" --output-format json \
+  (cd "$1" && env "${FX_ENV[@]}" "$CLAUDE_BIN" -p "${resume[@]}" --output-format json \
      --permission-mode acceptEdits --allowedTools Bash Read Write Edit Glob Grep) > "$2"
 }
 
@@ -39,14 +41,20 @@ run_fixture() {
   cp -r "$fx/project" "$work"
   # Fixture files that would be read as instructions inside this repository carry a .in suffix.
   find "$work" -name '*.in' | while read -r f; do mv "$f" "${f%.in}"; done
-  # A fixture with a no-git marker stays an unpacked folder, as if from a zip file.
+  # A fixture with a no-git marker stays an unpacked folder, as if from a zip file; one with a
+  # no-commit marker is a repository with no commits yet, as a new project is.
   local start=none
   if [ ! -f "$fx/no-git" ]; then
     git -C "$work" init -q -b main
-    git -C "$work" add -A
-    git -C "$work" -c user.name=fixture -c user.email=fixture@example.com commit -qm "fixture: $name"
-    start=$(git -C "$work" rev-parse --short HEAD)
+    if [ ! -f "$fx/no-commit" ]; then
+      git -C "$work" add -A
+      git -C "$work" -c user.name=fixture -c user.email=fixture@example.com commit -qm "fixture: $name"
+      start=$(git -C "$work" rev-parse --short HEAD)
+    fi
   fi
+  # A fixture's env file holds NAME=value lines for the session, e.g. to make downloads fail.
+  FX_ENV=()
+  [ -f "$fx/env" ] && mapfile -t FX_ENV < <(grep -v '^#' "$fx/env" | grep .)
   # A fixture's setup.sh runs in the project after the first commit, e.g. to leave changes uncommitted.
   [ -f "$fx/setup.sh" ] && (cd "$work" && bash "$fx/setup.sh")
 

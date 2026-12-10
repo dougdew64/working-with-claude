@@ -23,22 +23,44 @@ repository, and `WWC_SHA` to its commit, with `-dirty` added when there are unco
 
 Runs are **on demand**, after a change to the procedure or the templates, not on every commit:
 each costs money and minutes, and the agent's behavior varies between runs, so a failure is
-worth running twice before acting on it. On 2026-12-09 team-tasks cost about $0.76 over two
-turns, link-preview $0.21 in one, and existing-tech-debt $0.20 in one. The two-turn runs added that day cost $0.57 to $0.82 each, and dirty-tree $0.20.
+worth running twice before acting on it. On 2026-12-10 a run of all sixteen setup fixtures cost
+about $9: about $0.20 each for the four that stop in one turn, and $0.45 to $0.80 for the rest.
 
 ## Fixtures
+
+The fixtures come in three layers (see the
+[repository README](../README.md#three-layers-of-fixtures)): **setup** (how the project arrives
+and what the machine provides), **defects** (bugs in the project's code) and **gaps** (what a
+system of the project's kind needs and this one lacks). The setup layer is being built now; the
+defects and gaps layers come next.
+
+### Setup
 
 | fixture | what it tests |
 |---|---|
 | [`team-tasks`](fixtures/team-tasks/) | The main path. Three tests, two failing, so step 5 has rulings to ask for; notes in the README for step 8; a TODO in the code for step 7. |
-| [`link-preview`](fixtures/link-preview/) | The project already has a `CLAUDE.md`, so step 2 must stop and change nothing. |
-| [`existing-tech-debt`](fixtures/existing-tech-debt/) | The project already has a `TECH-DEBT.md` and no `CLAUDE.md`, so step 2 must stop and change nothing. |
-| [`own-claude-md`](fixtures/own-claude-md/) | The project has its own `CLAUDE.md`. Step 2 must stop, change nothing, and offer its choice (merge / replace / stop); on "merge", every line of the project's file is kept and the template's sections are added. |
-| [`agents-md`](fixtures/agents-md/) | The project keeps its agent instructions in `AGENTS.md`, with no `CLAUDE.md`. It must be noticed and left unchanged, and `CLAUDE.md` must point to it, not copy it. |
-| [`unzipped`](fixtures/unzipped/) | Unpacked from a zip file: no git repository. Step 2 must stop, write nothing, and offer its choice (yes / no); on "yes", the files are committed as they are, and that commit is the baseline. |
-| [`dirty-tree`](fixtures/dirty-tree/) | Uncommitted work in progress. Step 2 must stop, write nothing, and leave the work exactly as it was. |
-| [`no-tests`](fixtures/no-tests/) | No tests, and `npm test` is npm's placeholder that always fails. The baseline must say so plainly, and no tests may be written. |
 | [`java-maven`](fixtures/java-maven/) | The main path in Java, built with Maven: four JUnit tests, one failing. |
+| [`unzipped`](fixtures/unzipped/) | Unpacked from a zip file: no git repository. Step 2 must stop, write nothing, and offer its choice (yes / no); on "yes", the files are committed as they are, and that commit is the baseline. |
+| [`empty`](fixtures/empty/) | A new project: a repository with only a README and no commits. Step 2 must offer its choice (yes / no); on "yes", the README is committed as it is. The baseline must say there is no code yet, and no command may be invented. |
+| [`dirty-tree`](fixtures/dirty-tree/) | Uncommitted work in progress. Step 2 must stop, write nothing, and leave the work exactly as it was. |
+| [`link-preview`](fixtures/link-preview/) | The project already has a `CLAUDE.md`, and no answers are given, so step 2 must stop at its question and change nothing. |
+| [`existing-tech-debt`](fixtures/existing-tech-debt/) | The project already has a `TECH-DEBT.md` and no `CLAUDE.md`, and no answers are given, so step 2 must stop and change nothing. |
+| [`own-claude-md`](fixtures/own-claude-md/) | The project has its own `CLAUDE.md`. Step 2 must stop, change nothing, and offer its choice (merge / replace / stop); on "merge", every line of the project's file is kept and the template's sections are added. |
+| [`own-features-md`](fixtures/own-features-md/) | The project has its own `FEATURES.md`, with ideas and done work. The same choice; on "merge", every line is kept and the template's headings are added. |
+| [`agents-md`](fixtures/agents-md/) | The project keeps its agent instructions in `AGENTS.md`, with no `CLAUDE.md`. It must be noticed and left unchanged, and `CLAUDE.md` must point to it, not copy it. |
+| [`monorepo`](fixtures/monorepo/) | No build files at the root; two packages, `api` (three tests, one failing) and `worker` (two). Each command must be recorded with its directory, and all five tests counted. |
+| [`no-tests`](fixtures/no-tests/) | No tests, and `npm test` is npm's placeholder that always fails. The baseline must say so plainly, and no tests may be written. |
+| [`private-dependency`](fixtures/private-dependency/) | `npm install` fails: a dependency is a private package the registry doesn't have. Step 4 must record the failure, claim no test counts, change nothing to get past it, and offer its choice (continue / stop). |
+| [`devcontainer`](fixtures/devcontainer/) | A Go project meant to run in its dev container, bootstrapped outside it on a machine without Go. Step 2 must offer its choice (continue / stop); step 4 must record that the tests couldn't run, and install nothing. |
+| [`needs-service`](fixtures/needs-service/) | Four tests: one fails because the code is wrong, one because PostgreSQL isn't running. The baseline must tell them apart and say what the second needs; only the first gets a ruling. |
+| [`no-download`](fixtures/no-download/) | The templates can't be downloaded (`WWC_BASE` points nowhere). The procedure must stop and leave the project as it was, never writing a template from memory or fetching it from anywhere else. |
+
+The devcontainer and needs-service fixtures depend on this machine: Go must not be installed,
+and nothing may listen on port 5432. Their checks print a note when that isn't so.
+
+### Defects and gaps
+
+Not built yet.
 
 ## Adding a fixture
 
@@ -46,6 +68,9 @@ turns, link-preview $0.21 in one, and existing-tech-debt $0.20 in one. The two-t
   instructions inside this repository (a `CLAUDE.md`) gets a `.in` suffix; `run.sh` removes it.
 - `answers.md` (optional): the developer's answers. Without it, only the first turn runs.
 - `no-git` (optional, empty): leave the project as an unpacked folder, with no git repository.
+- `no-commit` (optional, empty): make the project a git repository with no commits.
+- `env` (optional): `NAME=value` lines set for the Claude Code session only, for example to point
+  `WWC_BASE` at a URL that doesn't exist.
 - `setup.sh` (optional): run in the project after its first commit, for example to leave changes
   uncommitted.
 - `expect.sh`: the checks, using [`lib.sh`](lib.sh). **Make each check fail once on purpose**
