@@ -5,7 +5,7 @@ are, how they relate, which lessons they encode, and which of their habits *not*
 **Status:** reference. Reflects `dougdew64/rumoca@hrw-rebase-0.11.0` as of the latest entry in
 the [sync log](analysis-procedure.md#sync-log); method, limits and update steps are in
 [`analysis-procedure.md`](analysis-procedure.md).
-**Read when:** designing or revising a skeleton.
+**Read when:** designing or revising a template.
 
 Sizes at the snapshot: `hrw/CLAUDE.md` 1,192 lines · `hrw/DECISIONS.md` 6,623 · `hrw/docs/ideas.md`
 7,300 · `hrw/docs/tech-debt.md` 4,989 · `hrw/docs/CHARTER.md` 478 (but ~182 chars/line).
@@ -110,7 +110,7 @@ That budget is measured in **characters**, because lines misjudged cost by 2.7×
 **ceiling** at about 25 % of a 200k context, and is deliberately *not a ratchet*: "fifteen raises
 in one day, zero rejections. A gate that never rejects is not filtering, it is billing." Even
 after all that, the file is 1,192 lines, dense with ALL-CAPS incident narratives. **The
-skeleton should start lean and say how it stays lean.**
+template should start lean and say how it stays lean.**
 
 ---
 
@@ -195,7 +195,7 @@ tables, "what would prove this wrong"). At 6,600 lines it is no longer something
 
 ---
 
-## 6. Cross-cutting lessons (the ones most worth carrying into every skeleton)
+## 6. Cross-cutting lessons (the ones most worth carrying into every template)
 
 1. **The repository is the system of record; memory is a cache.** Claude's memory store is keyed
    to the filesystem path, so a new machine *or a different clone path* loses it. I lost
@@ -261,7 +261,7 @@ correctness says what its verification does not establish.**
 
 ### Anti-patterns to design against
 
-| HRW symptom | root cause | skeleton countermeasure |
+| HRW symptom | root cause | template countermeasure |
 |---|---|---|
 | CLAUDE.md 154 → 2,320 lines in a month | closed arcs and incident narratives kept in the mandatory path | a mandatory-path character ceiling from day one; closed work moves out |
 | backlogs and logs over 5,000 lines | records held whole investigations | entry templates with a size norm; long material goes in its own doc, the entry links it |
@@ -272,9 +272,9 @@ correctness says what its verification does not establish.**
 
 ---
 
-## 7. Implications for the skeletons (proposal, not yet decided)
+## 7. Implications for the templates (proposal, not yet decided)
 
-A minimal **new-project skeleton** that carries the lessons without the bulk:
+A minimal **new-project template** that carries the lessons without the bulk:
 
 ```
 README.md                 # human-facing: purpose, what it does, does it work (+ limits), start, docs, layout; maintainer comment at foot
@@ -290,7 +290,7 @@ docs/tech-debt.md         # triggers + priority order at the top; open-items tab
 docs/question-ledger.md   # optional: only for learning-centred projects
 ```
 
-An **existing-project (analyze and improve) skeleton** would add a bootstrap procedure. It would
+An **existing-project (analyze and improve) template** would add a bootstrap procedure. It would
 inventory existing docs and memory, route each fact by the who-authored-it test, port anything
 living only in memory into the repo, seed the debt backlog from a first sweep using the three
 triggers, and record the adoption in `DECISIONS.md`.

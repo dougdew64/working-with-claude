@@ -4,7 +4,7 @@
 current as we gain experience. It is the source from which the templates are chosen.
 **Status:** living document. Entries are added, revised, moved between sections, or retired as
 evidence changes.
-**Read when:** deciding what a skeleton should contain; after a collaboration episode worth
+**Read when:** deciding what a template should contain; after a collaboration episode worth
 learning from; before proposing a change to how we work.
 
 Companion to [`hrw-analysis.md`](hrw-analysis.md), which describes *what HRW's documents are*.
@@ -27,7 +27,7 @@ whole investigations inline; see *What did not work*.)
 **Each entry carries a tag:** **[general]** means it likely applies to any project we do
 together; **[HRW-shaped]** means it depends on HRW being a learning instrument, an observer of
 another system, or a fork. Tags are Claude's first assessment, and **I decide** which entries go
-into the skeletons. Those decisions are recorded in the *Skeleton decisions* section at the foot.
+into the templates. Those decisions are recorded in the *Template decisions* section at the foot.
 
 **Entries change in place.** When a lesson is refined, edit it and add a date. When it is
 contradicted by new experience, move it to the other section or retire it, and note that in the
@@ -335,11 +335,11 @@ plausible principle with no episode behind it is not a lesson yet.
 
 ---
 
-## Skeleton decisions
+## Template decisions
 
 *My decisions about which entries go into the templates.*
 
-**The selection test (my ruling, 2026-12-09):** a lesson earns a place in a skeleton only if it
+**The selection test (my ruling, 2026-12-09):** a lesson earns a place in a template only if it
 helps **one developer, working with Claude, with Claude generating 100 % of the code**, keep a
 growing project workable. That means never hitting a wall where the code, documents or rules
 outgrow what Claude can reliably hold and maintain. Lessons that only made sense for HRW's
@@ -354,7 +354,7 @@ particular subject do not qualify. See the
 | date | change |
 |---|---|
 | 2026-12-09 | Created from the HRW snapshot at `d3eb2e4`. |
-| 2026-12-09 | Added the skeleton selection test (never hit a wall). |
+| 2026-12-09 | Added the template selection test (never hit a wall). |
 | 2026-12-09 | Added *rulings override anything, conflicts announced first* (my statement in conversation) and *rank priorities explicitly*. |
 | 2026-12-09 | Switched to first person: "I" is Doug. |
 | 2026-12-09 | Analysis pass on my habits: a *My habits* subsection in both sections; two existing entries refined. |

@@ -164,7 +164,7 @@ catch a regression. How to add one is in [`evals/README.md`](evals/README.md#add
 | document | role |
 |---|---|
 | [`docs/hrw-analysis.md`](docs/hrw-analysis.md) | **What HRW's documents are and how they fit together.** Covers the roles of `CLAUDE.md`, the charter, the decisions log, the ideas and tech-debt backlogs, and the README, along with the rules that keep them consistent and the ways they grew too large. It describes the *structure* the templates may borrow. |
-| [`docs/collaboration-lessons.md`](docs/collaboration-lessons.md) | **Best practices for how I work with Claude**, in two sections: *What works well* and *What did not work*. Each lesson is short and points at the evidence in HRW. This is a living document that grows as we gain experience, and its *Skeleton decisions* table records which lessons go into the templates. |
+| [`docs/collaboration-lessons.md`](docs/collaboration-lessons.md) | **Best practices for how I work with Claude**, in two sections: *What works well* and *What did not work*. Each lesson is short and points at the evidence in HRW. This is a living document that grows as we gain experience, and its *Template decisions* table records which lessons go into the templates. |
 | [`docs/recommendations.md`](docs/recommendations.md) | **Recommended improvements** that come out of the lessons: changes in my behavior, in Claude's behavior, or to HRW. Each has a status, and I decide which are accepted. Accepted changes to HRW are applied through the procedure below. |
 | [`docs/analysis-procedure.md`](docs/analysis-procedure.md) | **How the other two were produced, and how they stay current.** It lists the sources read and how lessons were selected, the method's known limits, the steps for updating after HRW changes or after a lesson is stated in conversation, how lessons are applied back to HRW (with a feedback log), and a sync log of which HRW commit each document reflects. |
 | [`bootstrap/README.md`](bootstrap/README.md) | **How to add a template to an existing project**, step by step, with the decisions only the project's developer can make marked. Written so I can follow it by hand, or a Claude session in the other project can follow it from its GitHub URL. |
@@ -188,7 +188,7 @@ As of 2026-12-09:
 - **Improvements applied back to HRW:** one, a charter decision that a ruling overrides anything
   and that conflicts are announced first (see the
   [feedback log](docs/analysis-procedure.md#feedback-log)).
-- **Skeleton decisions:** the selection test is decided (a lesson must help one developer, with
+- **Template decisions:** the selection test is decided (a lesson must help one developer, with
   Claude writing all of the code, keep a growing project workable); no lessons selected yet.
 - **Templates:** the small template, a draft, used in every
   bootstrap so far but not yet checked against the selection test.

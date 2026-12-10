@@ -47,7 +47,7 @@ documents in `hrw/docs/`; source code beyond the hook and checker names.
 5. **Condense.** Each entry gets one lesson sentence, one to three sentences of why, and an
    evidence pointer, with the quotation kept only where my words carry the reason.
 6. **Tag** each entry [general] or [HRW-shaped]. This is Claude's assessment. Whether an entry
-   goes into a skeleton is my decision.
+   goes into a template is my decision.
 
 ## 3. Known limits of this method
 
@@ -66,8 +66,8 @@ documents in `hrw/docs/`; source code beyond the hook and checker names.
 
 - I say HRW has changed, or ask for an update.
 - I state a lesson directly in conversation, in any project.
-- Before I make skeleton decisions, if the last sync is more than a few weeks old.
-- When we gain experience in **this** project or a project started from a skeleton. Those are
+- Before I make template decisions, if the last sync is more than a few weeks old.
+- When we gain experience in **this** project or a project started from a template. Those are
   lessons too, and they test the [general] tags.
 
 ### Steps for a sync with HRW
@@ -91,7 +91,7 @@ documents in `hrw/docs/`; source code beyond the hook and checker names.
 5. **Record** the sync in the *Sync log* below and add a line to each changed document's
    revision log (or, for `hrw-analysis.md`, its header).
 6. **Report in the conversation** what changed and why, and list any entry whose tag or section
-   moved, because those may affect skeleton decisions already made.
+   moved, because those may affect template decisions already made.
 
 ### Steps for a lesson stated in conversation
 
@@ -102,7 +102,7 @@ Note the conflict rather than silently dropping the old entry.
 ### Who decides what
 
 Claude maintains these three documents and reports each change in the conversation. My
-decisions live in the *Skeleton decisions* table in `collaboration-lessons.md`, and Claude does
+decisions live in the *Template decisions* table in `collaboration-lessons.md`, and Claude does
 not edit that table except to record a decision I have stated.
 
 ## 5. Applying lessons back to HRW
