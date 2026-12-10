@@ -4,6 +4,10 @@
 Code, and Claude wrote all of the code.** What kept a project that size workable for one person
 is what this repository is about.
 
+**To bootstrap a project with it:** download
+[`bootstrap/README.md`](https://raw.githubusercontent.com/dougdew64/working-with-claude/main/bootstrap/README.md)
+with `curl` and follow it. [More below](#bootstrapping-an-existing-project).
+
 This project does three things:
 
 1. **It analyzes and learns from how I have used AI to build software**, specifically HRW, built
@@ -108,6 +112,11 @@ the template, and why, is recorded in
 [Template decisions](docs/collaboration-lessons.md#template-decisions).
 
 In a Claude Code session at the root of that project, I say:
+
+> Follow the bootstrap procedure in github.com/dougdew64/working-with-claude
+
+That is short enough to type. Claude reads this README, finds the procedure from the line at the
+top, and downloads it. The full form names the procedure's file directly:
 
 > Fetch https://raw.githubusercontent.com/dougdew64/working-with-claude/main/bootstrap/README.md
 > with curl and follow it.

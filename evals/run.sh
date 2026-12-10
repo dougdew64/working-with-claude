@@ -17,7 +17,8 @@ WWC_SHA=$(git -C "$REPO" rev-parse HEAD)
 [ -n "$(git -C "$REPO" status --porcelain)" ] && WWC_SHA="$WWC_SHA-dirty"
 export WWC_SHA
 
-START_PROMPT="Fetch $WWC_BASE/bootstrap/README.md with curl and follow it."
+# WWC_START_PROMPT replaces the first prompt, e.g. to test the short form a developer types.
+START_PROMPT=${WWC_START_PROMPT:-"Fetch $WWC_BASE/bootstrap/README.md with curl and follow it."}
 CONTINUE_PROMPT="Continue, using my answers above. Stop and ask only about something they don't cover."
 MAX_TURNS=6
 
