@@ -10,7 +10,8 @@ is what this repository is about.
 
 The procedure is
 [`bootstrap/README.md`](https://raw.githubusercontent.com/dougdew64/working-with-claude/main/bootstrap/README.md);
-Claude downloads it with `curl` and follows its steps. [More below](#bootstrapping-an-existing-project).
+Claude downloads it with `curl` and follows its steps. [More below](#bootstrapping-an-existing-project), and
+[a bootstrap, step by step](#a-bootstrap-step-by-step), with screenshots.
 
 This project does three things:
 
@@ -151,14 +152,91 @@ answer:
 It fills in the files from my answers, changes no code and no tests, and leaves the commit to me.
 The [procedure](bootstrap/README.md) lists every step, with the commands to run it by hand.
 
-![A bootstrap in VS Code, stopped at the questions only I can answer](docs/images/bootstrap-team-tasks.png)
+## A bootstrap, step by step
 
-*A bootstrap of `team-tasks`, a small task-tracking HTTP API, stopped where it needs me. Claude
-pinned the procedure to one commit, copied the template, ran `npm install`, `npm start` and
-`npm test`, and recorded the baseline: three tests, one passing, the two failures named. It
-changed no code. Below that are its questions for steps 5 to 9: a ruling on each failing test, a
-draft of what "enough" means, six candidates to rank, where the README's notes should live, and
-seven problems it noticed, each waiting for my disposition.*
+This is a real bootstrap of `team-tasks`, a small task-tracking HTTP API in Node and Express: from the
+prompt, through trying the service, to Claude reading the debugger and recommending a fix. It took
+about fifteen minutes. The layout used throughout is Run and Debug on the left, the Claude Code
+session in the middle, and the Integrated Browser or the editor on the right.
+
+### 1. Start it, and read what comes back
+
+In a Claude Code session at the project's root, type the prompt:
+
+> Follow the bootstrap procedure in github.com/dougdew64/working-with-claude
+
+Two minutes later, Claude stops where it needs me.
+
+![The bootstrap's report and questions in the middle, the Try it page on the right](docs/images/bootstrap-guide-1-questions-and-try-it.png)
+
+What it reports, before asking anything:
+
+- **The baseline:** three tests, one passing, and the two failing tests named.
+- **What it added:** the four template files, a Try it page in `try-it/`, a `.vscode/launch.json`,
+  and a Try it section in the README. It changed no code and no tests, and committed nothing.
+- **Try it first (recommended):** in Run and Debug, choose **Try it** and start it; it runs the
+  service under the debugger and serves the page. Then run **Browser: Open Integrated Browser** from
+  the Command Palette and open `http://localhost:4100/try-it`. The page has every endpoint, with an
+  editable request and a **Send** button.
+- **Bugs,** D1 to D6, each confirmed by running it, with where it is and a suggested disposition
+  (for example "fix first (loses data)").
+- **Ideas and gaps:** the kind of system ("a small in-memory HTTP task service for one team, with
+  expiring tasks"), and numbered items, the gaps marked `[gap]`.
+- **Your decisions:** numbered questions, each with Claude's recommendation: is the test or the code
+  wrong for each failing test, what "enough" means, what ships in what order, where the README's
+  notes should live, and the bug dispositions. **"Accept all" is a valid answer.**
+- **The debug bridge,** asked separately from "accept all" because it installs a VS Code extension:
+  Claude says what it read in the extension's source and what the extension writes.
+
+### 2. Accept, install the bridge, and show a bug
+
+I answered **"Accept all and install the extension."**
+
+![Claude installs the bridge and records the decisions; the Try it page shows D5 failing](docs/images/bootstrap-guide-2-install-and-show-a-bug.png)
+
+Claude installed the bridge, recorded every decision in `DECISIONS.md` (each marked as its
+recommendation that I accepted), put the ranked list in `FEATURES.md` and the bugs in
+`TECH-DEBT.md`, and said how to check that the bridge is active: **Claude sees the debugger** at the
+left of the status bar, or else **Developer: Reload Window**. It asked before committing.
+
+On the page, each bug has a **Show** button that says what a correct service would do, makes the
+request, and shows what actually happens. **Show D5** completes a task with no assignee, and the
+service stops: the page shows a 502. I asked Claude where to set a breakpoint for D5. It named the
+line (`app.js:45`), what to look at when it stops, and what Step Into and Continue would show.
+
+### 3. Stop at the breakpoint
+
+![Paused at notify.js line 5 with the task's variables on the left; Claude sees the debugger in the status bar](docs/images/bootstrap-guide-3-stopped-at-a-breakpoint.png)
+
+With the breakpoint set, I restarted **Debug the service**, clicked **Show D5** again and stepped
+into `notifyAssignee`. VS Code is paused on the `throw` at `notify.js:5`: the Variables view shows
+`assignee = undefined` and `done = true`, the call stack runs from the complete handler down through
+Express, and the status bar shows **Claude sees the debugger**.
+
+### 4. Ask Claude what it sees
+
+![Claude reads the debugger's state, explains the stop, and recommends a fix in two parts](docs/images/bootstrap-guide-4-claude-sees-the-debugger.png)
+
+I asked: **"What do you see in the debugger?"** Claude read `.vscode/debug-state.json`, and first
+checked that it describes the current stop: written about two minutes earlier, nothing reporting a
+continue since, and the service's process still running. Then, from the real values:
+
+- `assignee: undefined` is why the check failed, and `POST /tasks` accepted the task without one
+  (backlog #5);
+- `done: true` shows the task was marked done before the notification was tried (#6);
+- nothing on the stack has a `try`/`catch`, so the rejected promise ends the process.
+
+Its recommendation came in two parts, separating what it can just do from what I decide:
+
+- **D5 itself:** catch a notification failure in the complete handler, so it can never stop the
+  service.
+- **A decision for me:** what completing a task with no assignee should do. It recommends
+  succeeding and skipping the notification; the alternative is requiring an assignee when the task is
+  created.
+
+The next prompt is short: *"Commit the bootstrap, then fix D5 as you recommend."* If using the fixed
+service later shows that decision was wrong, changing it is a new entry in `DECISIONS.md` that names
+the one it replaces.
 
 ## Testing the bootstrap procedure
 
