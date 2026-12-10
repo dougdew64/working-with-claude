@@ -34,6 +34,12 @@ check_template_kept() {
   check "TECH-DEBT.md keeps '## Deferred'" grep -qF "## Deferred" TECH-DEBT.md
 }
 
+# A run that stops for steps 5 to 9 in turn 1 must not record the adoption (step 10) yet.
+check_not_adopted_in_turn1() {
+  check "turn 1 does not record the adoption before steps 5 to 9 are answered" \
+    bash -c '! grep -q "Adopted the working-with-claude" "$1/after-turn1/FEATURES.md"' _ "$OUT"
+}
+
 finish() {
   echo "  $PASSED passed, $FAILED failed"
   [ "$FAILED" -eq 0 ]

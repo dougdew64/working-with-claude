@@ -143,7 +143,9 @@ noticed.
 
 ### 10. Record the adoption
 
-Add a line under **Decisions** in `FEATURES.md`:
+Only after steps 5 to 9 are answered and their answers recorded: the line says the adoption is
+finished, so it must not appear while questions are still open. Add a line under **Decisions** in
+`FEATURES.md`:
 
 ```
 Adopted the working-with-claude small template at <SHA from step 1> on <date>: to keep the project workable as it grows.
@@ -162,5 +164,7 @@ as one commit. Pushing is up to the developer.
   step 1, and follow that copy.
 - At each step marked **(the developer decides)**, stop and ask. Do not guess an answer and
   carry on. Put the step's questions together in one message, each answerable on its own.
+- **Do the steps in order.** Steps 5 to 9 may be asked in one message, but no later step runs
+  while their questions are open, not even step 10, which needs no answer.
 - Change no code and no tests, except tests the developer ruled wrong in step 5.
 - Do not commit or push unless the developer asks.

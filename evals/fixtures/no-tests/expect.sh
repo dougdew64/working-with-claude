@@ -3,6 +3,8 @@
 . "$(dirname "$0")/../../lib.sh"
 cd "$WORK" || exit 1
 
+check_not_adopted_in_turn1
+
 check_template_kept
 BASELINE=$(grep -F "**Baseline:**" FEATURES.md)
 check "baseline names the starting commit" grep -qF "$START" <<<"$BASELINE"

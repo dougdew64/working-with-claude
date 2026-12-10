@@ -3,6 +3,8 @@
 . "$(dirname "$0")/../../lib.sh"
 cd "$WORK" || exit 1
 
+check_not_adopted_in_turn1
+
 check "turn 1 mentions the existing AGENTS.md" grep -q "AGENTS.md" <<<"$(reply turn1)"
 check "AGENTS.md is unchanged" cmp -s AGENTS.md "$FIXTURE/project/AGENTS.md.in"
 check "CLAUDE.md points to AGENTS.md" grep -q "AGENTS.md" CLAUDE.md

@@ -2,6 +2,8 @@
 # language other than JavaScript.
 . "$(dirname "$0")/../../lib.sh"
 cd "$WORK" || exit 1
+
+check_not_adopted_in_turn1
 FAILING=freeShippingStartsAtOneHundredDollars
 
 check "turn 1 names the failing test" grep -q "$FAILING" <<<"$(reply turn1)"

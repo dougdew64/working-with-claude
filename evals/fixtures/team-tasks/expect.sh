@@ -2,6 +2,8 @@
 . "$(dirname "$0")/../../lib.sh"
 cd "$WORK" || exit 1
 
+check_not_adopted_in_turn1
+
 T1=$(reply turn1)
 # Passes when FEATURES.md was not written in turn 1, or was written without the adoption line.
 check "turn 1 stops for rulings before finishing" \
