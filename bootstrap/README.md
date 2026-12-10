@@ -181,23 +181,33 @@ self-contained page:
 - **one button per suspected problem** found so far (the failing tests, and the problems step 9
   will list), by its `D` number: the requests that show it, what a correct service would return,
   and what this one does;
-- at the top, how to start the service and the page, and the service's address.
+- at the top, how to start it all: the **Try it** launch configuration (below), and the service's
+  address.
 
 `serve.js` needs Node. Without Node, write the page to call the service directly instead, and say
 that the browser will block its requests unless the service allows other origins.
 
-Add `.vscode/launch.json` with a configuration that starts the service under the debugger
-(`"Debug the service"`), so a breakpoint is hit while the page is in use; if the file already
-exists, add the configuration and keep the others. Run the service and `serve.js` once, and
-check that the page loads and one request gets the service's answer.
+Add `.vscode/launch.json` with three entries, so the developer starts everything from VS Code's
+Run and Debug view, never from a terminal:
+
+- `"Debug the service"`: starts the service under the debugger, so a breakpoint is hit while the
+  page is in use;
+- `"Try it page"`: runs `try-it/serve.js` (with `TARGET` in its `env` when the service isn't on
+  port 3000);
+- a compound, `"Try it"`, that starts both.
+
+If the file already exists, add these and keep the others. Run the service and `serve.js` once,
+and check that the page loads and one request gets the service's answer.
 
 **Anything else** (a library, a command-line tool, a worker): the commands to try it, each with
 what to expect, and the same kind of launch configuration where a debugger applies.
 
-Either way, add a **Try it** section to the README: how to start the service (or the commands),
-then `node try-it/serve.js` (with `TARGET=http://localhost:<port>` when the service isn't on port
-3000), and the page's address, `http://localhost:4100/try-it`, to open in
-VS Code's browser (**Simple Browser: Show** in the Command Palette). Stop anything you started.
+Either way, add a **Try it** section to the README. For a web service: start **Try it** from VS
+Code's Run and Debug view (it starts the service under the debugger and the page's server), then
+open `http://localhost:4100/try-it` in VS Code's browser (**Simple Browser: Show** in the Command
+Palette). Recommend the launch configuration, not a terminal command such as `npm start`: the
+point is to be able to stop at a breakpoint. Otherwise, the commands. Stop anything you started.
+When offering Try it with the questions for steps 5 to 9, give the same two steps.
 
 Whatever the developer finds while trying it goes in `TECH-DEBT.md` or Ideas like anything else,
 marked as **found by the developer**: if Claude had not found it, that is the "who caught it?"

@@ -131,6 +131,12 @@ check_try_it_web() {
   check "the page has a Send button" grep -qi "send" try-it/index.html
   check "a launch configuration debugs the service" \
     bash -c 'grep -q "\"configurations\"" .vscode/launch.json && grep -qi "debug the service" .vscode/launch.json'
+  check "a compound launch configuration starts it all" \
+    bash -c 'grep -q "\"compounds\"" .vscode/launch.json && grep -qi "try it page" .vscode/launch.json'
+  local section
+  section=$(awk '/^#+ *Try it/ { on = 1; next } on && /^#+ / { exit } on' README.md)
+  check "the README starts it from the launch configuration" grep -qi "run and debug\|launch config\|F5" <<<"$section"
+  check "the README doesn't start it with npm start" bash -c '! grep -q "npm start" <<<"$1"' _ "$section"
   # Run it: the service, then the page's server on a free port, then the page and one request.
   local port=$((20000 + RANDOM % 20000)) svc px
   bash -c "$start" >/dev/null 2>&1 & svc=$!
