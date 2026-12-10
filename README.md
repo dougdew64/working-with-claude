@@ -4,9 +4,9 @@
 Code, and Claude wrote all of the code.** What kept a project that size workable for one person
 is what this repository is about.
 
-**To bootstrap a project with it:** download
+**To bootstrap a project with this repository's template:** download
 [`bootstrap/README.md`](https://raw.githubusercontent.com/dougdew64/working-with-claude/main/bootstrap/README.md)
-with `curl` and follow it. [More below](#bootstrapping-an-existing-project).
+with `curl` and follow its steps. [More below](#bootstrapping-an-existing-project).
 
 This project does three things:
 
