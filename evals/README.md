@@ -22,8 +22,13 @@ It tests this working copy, committed or not: it sets `WWC_BASE` to a `file://` 
 repository, and `WWC_SHA` to its commit, with `-dirty` added when there are uncommitted changes.
 
 Runs are **on demand**, after a change to the procedure or the templates, not on every commit:
-each costs money and minutes, and the agent's behavior varies between runs, so a failure is
-worth running twice before acting on it. On 2026-12-10 a run of all sixteen setup fixtures cost
+each uses a full Claude Code session per fixture, and minutes, and the agent's behavior varies
+between runs, so a failure is worth running twice before acting on it.
+
+**What a run uses.** Each session reports `total_cost_usd`: what its tokens would cost at API
+prices. With a Claude subscription, that is not a charge; the sessions count against the
+subscription's usage limits, like any other Claude Code work. Only with an API key (or extra
+usage past the limits) is it billed. On 2026-12-10 a run of all sixteen setup fixtures reported
 about $9: about $0.20 each for the four that stop in one turn, and $0.45 to $0.80 for the rest.
 
 ## Fixtures
