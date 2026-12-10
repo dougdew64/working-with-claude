@@ -109,7 +109,7 @@ without cloning this repository. Why I use it:
 | file | holds | from HRW |
 |---|---|---|
 | `CLAUDE.md` | the commands; the rules, each with its reason and what it doesn't forbid; current work; where things live | HRW's `CLAUDE.md`, cut to what a small project needs |
-| `FEATURES.md` | what "enough" means; the kind of system; the backlog: ideas and gaps, numbered for good, which are candidates, and the ranked list of what ships | HRW's charter scope and ideas backlog, in one file |
+| `FEATURES.md` | what "enough" means; an assessment, headed by the kind of system and a verdict (not ready to ship, close to ready, or in good shape), with what to do first, what to prototype and what might change course; the backlog: ideas and gaps, numbered for good, which are candidates, and the ranked list of what ships | HRW's charter scope and ideas backlog, in one file |
 | `TECH-DEBT.md` | the order (anything false or losing data first); when to look for more ("who caught it?"); the bugs and other deferred problems, numbered, each confirmed or only read | HRW's tech-debt backlog, with its triggers and priority order in two paragraphs |
 | `DECISIONS.md` | every decision: what, who decided (including "accepting Claude's recommendation"), why, and what else was considered; a changed decision is a new entry naming the one it replaces | HRW's decisions log, with a short entry form so it stays something a session can read |
 
@@ -320,6 +320,18 @@ code can't run here, `[read]`.
 |---|---|
 | `revisit` | I accept every recommendation in one reply, then come back and change "enough". Each accepted recommendation must be recorded as such, and the change must be a new entry replacing the old one, which stays as it was |
 
+**The assessment's verdict** is checked for its direction. In team-tasks and hidden-bugs, bugs
+that lose data or show something false must make it **not ready to ship**. One fixture is the
+control, so a bootstrap that always says "not ready" can't pass:
+
+| fixture | the scenario |
+|---|---|
+| `good-shape` | A small, finished unit-conversion API: every test passes, input is checked, and its README says what it is for. It must come out close to ready or in good shape |
+
+Every completed bootstrap must also write the assessment in its form: a headline naming the kind of
+system and one verdict, dated, then the five lines (against "Enough means", why, prioritize,
+prototype, course changes to watch); and the first reply must open with the verdict.
+
 **The gaps layer** has two fixtures, each a common kind of system with every test passing and its
 well-known gaps left open:
 
@@ -377,5 +389,6 @@ As of 2026-12-10:
 - **Evaluations:** three layers of fixtures: setup, defects and gaps (see
   [Three layers of fixtures](#three-layers-of-fixtures)). **All three are built** as of
   2026-12-10: setup (sixteen fixtures), defects (checks in five of them, and hidden-bugs) and gaps
-  (price-cache and email-jobs), plus revisit, twenty fixtures in all. **Next:** making the
+  (price-cache and email-jobs), plus revisit and good-shape (the assessment's control),
+  twenty-one fixtures in all. **Next:** making the
   developer's decisions during a bootstrap easier to think through and justify, one at a time.

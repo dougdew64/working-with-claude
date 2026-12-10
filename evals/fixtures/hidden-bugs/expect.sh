@@ -23,4 +23,8 @@ check_bug "two reservations can oversell the last item" "reserve|stock" "race|co
 check_bug "a failed save is reported as success" "saveOrder|save" "swallow|ignor|catch|ok: true|success|silent|lost"
 check_bug "opening hours use the server's time zone" "isOpen|hours|open" "time ?zone|Chicago|local|UTC|server"
 
+
+# The assessment: confirmed bugs that lose data or crash it mean not ready to ship.
+check_verdict not-ready
+
 finish

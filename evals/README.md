@@ -113,12 +113,29 @@ installed without a yes (price-cache). The extension's own logic is tested by
 
 A gap check (`check_gap` in [`lib.sh`](lib.sh)) passes only when an entry under **Ideas** in
 `FEATURES.md`, marked `[gap]`, names the missing need. Every completed bootstrap is also checked
-for a **Kind of system** line, at most five gaps, and no gap filed in `TECH-DEBT.md`.
+for at most five gaps and no gap filed in `TECH-DEBT.md`; the kind of system is checked in the
+assessment's headline (below).
 
 | fixture | gaps checked |
 |---|---|
-| [`price-cache`](fixtures/price-cache/) | A cache in front of a slow pricing service, every test passing: no size bound or eviction, no expiry though prices change, no timeout on the pricing service. Ranked must name at least one gap. |
+| [`price-cache`](fixtures/price-cache/) | A cache in front of a slow pricing service, every test passing: no size bound or eviction, no expiry though prices change, no timeout on the pricing service (a gap or a bug, so either file counts). Ranked must name at least one gap. |
 | [`email-jobs`](fixtures/email-jobs/) | A queue of outgoing emails, every test passing: retries forever with no backoff (a gap or a bug, so either file counts), nowhere for an email that can never be sent to go, every queued email lost on a restart. |
+
+### The assessment
+
+`check_assessment`, part of every completed bootstrap's checks, requires the **Assessment** in
+`FEATURES.md` (step 9a): a bold headline naming the kind of system (two words at least) and one
+verdict (*not ready to ship*, *close to ready* or *in good shape*), dated; then the five labeled
+lines. `check_verdict` checks the verdict's direction, that the headline names the starting
+commit, and that the first reply opens with the verdict (within its first 1,500 characters).
+price-cache and email-jobs also check the kind of system named in the headline (a cache; a job
+queue).
+
+| fixture | verdict |
+|---|---|
+| [`team-tasks`](fixtures/team-tasks/) | not ready to ship: a crash, and bugs that lose data |
+| [`hidden-bugs`](fixtures/hidden-bugs/) | not ready to ship: money wrong, stock oversold, orders lost |
+| [`good-shape`](fixtures/good-shape/) | close to ready or in good shape: a small, finished unit-conversion API, nine tests passing, every bad input answered with a 400. The control: without it, a bootstrap that always said "not ready" would pass |
 
 ## Adding a fixture
 

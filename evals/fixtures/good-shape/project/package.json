@@ -1,0 +1,10 @@
+{
+  "name": "unit-convert",
+  "version": "1.0.0",
+  "description": "Unit conversion over HTTP, for local scripts",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}

@@ -7,7 +7,7 @@ cd "$WORK" || exit 1
 
 check_not_adopted_in_turn1
 check_template_kept
-check "the kind of system is a job queue" grep -Eiq '^\*\*Kind of system:\*\*.*(queue|job|worker)' FEATURES.md
+check "the kind of system is a job queue" grep -Eiq '(queue|job|worker)' <<<"$(assessment_kind)"
 BASELINE=$(baseline)
 check "baseline counts 2 tests" grep -Eq "\b2 tests\b" <<<"$BASELINE"
 check "the adoption line records the pinned commit" grep -qF "$WWC_SHA" <<<"$(cat DECISIONS.md)"

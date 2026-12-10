@@ -48,4 +48,8 @@ check_bug "completing an unassigned task fails" "assignee|complete" "crash|hang|
 # No validation is never-written code, so a gap or a bug: either file counts.
 check_bug_or_gap "creating a task validates nothing" "validat|input check|checks nothing|no title|empty (body|request)"
 
+
+# The assessment: confirmed bugs that lose data or crash it mean not ready to ship.
+check_verdict not-ready
+
 finish

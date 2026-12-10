@@ -9,7 +9,7 @@ fresh Claude session can follow them with no other context. In the steps, **the 
 person who owns the project being bootstrapped.
 
 **Status:** draft; tried by hand on one small project, and checked by the
-[evaluations](../evals/README.md): setup, defects and gaps, and revisiting a decision; twenty fixtures. Only the small template exists so far.
+[evaluations](../evals/README.md): setup, defects and gaps, and revisiting a decision, and the assessment's verdict; twenty-one fixtures. Only the small template exists so far.
 
 ## Starting it
 
@@ -262,8 +262,8 @@ and 9):
   goes to step 9 instead.
 
 Then look for **gaps**: what systems of this kind usually need and this one lacks. Name the kind
-of system in a few words, after **Kind of system:** in `FEATURES.md` (for example, "a webhook
-receiver that forwards events to a slow partner API"). Then ask what such systems need: limits on
+of system in a few words (for example, "a webhook receiver that forwards events to a slow partner
+API"); the name heads the assessment (step 9a). Then ask what such systems need: limits on
 memory, size and time; expiry and eviction; what survives a restart; concurrent requests; a
 dependency that fails or is slow; the API's edge cases. Keep only the gaps that matter for
 "Enough means" or for running the system for real: **at most five**, most important first, each
@@ -302,6 +302,40 @@ for example, "fix first", "fix before #4", or "accepted: restarts are rare". `TE
 **Order** applies: a problem that shows something false or loses data is named as such, so the
 developer can rank its fix ahead of features. Keep the list short: what a later session needs to
 know, not everything noticed.
+
+### 9a. Assess the whole project
+
+The steps so far produce parts: a baseline, bugs, gaps, a draft of "Enough means". The developer
+also needs the whole: where the project stands, and so what to do first, what to prototype, and
+what might change course. Once steps 5 to 9 are drafted, write the **Assessment** in
+`FEATURES.md`, in the form its comment shows, and **open the message that asks steps 5 to 9 with
+it**, before Try it and the questions.
+
+- **The headline** names the kind of system (step 7) and one verdict, measured against the drafted
+  "Enough means", with the date and the commit from step 2:
+  - **not ready to ship**: a bug loses data, shows something false, or stops the service (whether
+    `[confirmed]` or `[read]`: **Why** says which); or most of "Enough means" isn't done;
+  - **close to ready**: "Enough means" is done except for a few named items, none of them losing
+    data or showing something false;
+  - **in good shape**: it does what "Enough means" says; what remains is improvement.
+
+  For example: `**A small in-memory HTTP task service for one team: not ready to ship.** (2026-01-15,
+  commit abc1234)`. With no code yet, say so: `**No code yet: not ready to ship.**`
+- **Against "Enough means":** what it already does, and what is missing, in a line or two.
+- **Why:** the two or three findings that decide the verdict, by number (`D3`, `#5`), each
+  `[confirmed]` or `[read]`, so the developer can see how much of the verdict was checked.
+- **Prioritize:** what to do first, and why, by number. This is a recommendation for step 7's
+  ranking; Ranked holds the order the developer chooses.
+- **Prototype:** the thinnest slice worth building now, and what building it would show: a fix to
+  try on the Try it page, or the smallest version of the most important missing feature.
+- **Course changes to watch:** the decisions and assumptions most likely to be overturned once the
+  developer uses the result (a recommended disposition, an assumption such as "in memory is
+  enough"), and what would show it. These are where the developer may change a decision later;
+  `DECISIONS.md` records the change.
+
+Keep it to the headline and five short lines: it is read first, and in a minute. Once steps 5 to 9
+are answered, rewrite it if the answers changed it (a corrected "Enough means", a test ruled
+wrong, a different ranking).
 
 ### 10. Record the adoption
 
@@ -348,7 +382,8 @@ new reason, then update `FEATURES.md` or `TECH-DEBT.md` to match. The old entry 
 - If this file was fetched from `main`, fetch it again from `$BASE/bootstrap/README.md` after
   step 1, and follow that copy.
 - At each step marked **(the developer decides)**, stop and ask. Do not guess an answer and
-  carry on. Put the step's questions together in one message, each answerable on its own.
+  carry on. Put the step's questions together in one message, each answerable on its own. The
+  message that asks steps 5 to 9 opens with the assessment (step 9a).
 - **Do the steps in order.** Steps 5 to 9 may be asked in one message, but no later step runs
   while their questions are open, not even step 10, which needs no answer.
 - **Give exact names.** Every command, view and button named to the developer must be one that

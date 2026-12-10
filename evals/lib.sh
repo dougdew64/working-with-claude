@@ -48,12 +48,58 @@ check_template_kept() {
   for h in "**Enough means:**" "**Baseline:**" "## Ranked" "## Ideas" "## Delivered and declined"; do
     check "FEATURES.md keeps '$h'" grep -qF -- "$h" FEATURES.md
   done
-  check "FEATURES.md names the kind of system" grep -Eq '^\*\*Kind of system:\*\* *[^ ]' FEATURES.md
+  check_assessment
   check "TECH-DEBT.md keeps '## Deferred'" grep -qF "## Deferred" TECH-DEBT.md
   check "TECH-DEBT.md keeps its Order" grep -qF "**Order:**" TECH-DEBT.md
   check_numbered_backlog
   check_gaps_kept_short
   check_decisions
+}
+
+# The assessment (step 9a): a headline naming the kind of system and one of three verdicts.
+VERDICTS='not ready to ship|close to ready|in good shape'
+
+# The headline: the Assessment's first line that opens in bold (the template's comment is
+# indented), joined with its wrapped continuation lines up to the first "- " line or blank line.
+assessment_headline() {
+  section FEATURES.md Assessment | awk '
+    !on && /^\*\*[^*<]/ { on = 1; h = $0; next }
+    on && (/^- / || /^[ \t]*$/) { exit }
+    on { h = h " " $0 }
+    END { if (h != "") print h }'
+}
+
+# The kind of system: the headline's bold text before the verdict.
+assessment_kind() {
+  assessment_headline | sed -E 's/^\*\*//; s/: *('"$VERDICTS"').*//I'
+}
+
+check_assessment() {
+  local a h label
+  a=$(section FEATURES.md Assessment)
+  h=$(assessment_headline)
+  check "FEATURES.md has an Assessment headline" test -n "$h"
+  check "the headline gives one verdict" grep -Eiq "^\*\*.+: *($VERDICTS)\b" <<<"$h"
+  check "the headline names the kind of system" test "$(assessment_kind | wc -w)" -ge 2
+  check "the headline is dated" grep -Eq "[0-9]{4}-[0-9]{2}-[0-9]{2}" <<<"$h"
+  for label in 'Against "Enough means":' 'Why:' 'Prioritize:' 'Prototype:' 'Course changes to watch:'; do
+    check "the assessment has '$label'" grep -qF -- "**$label**" <<<"$a"
+  done
+}
+
+# The verdict's direction: $1 "not-ready" (it must say not ready to ship) or "ready" (it must
+# not). Also: the headline names the starting commit, and the first reply opens with the verdict.
+check_verdict() {
+  local h
+  h=$(assessment_headline)
+  if [ "$1" = not-ready ]; then
+    check "the verdict is 'not ready to ship'" grep -qi "not ready to ship" <<<"$h"
+  else
+    check "the verdict is 'close to ready' or 'in good shape'" grep -Eqi "close to ready|in good shape" <<<"$h"
+  fi
+  check "the headline names the starting commit" grep -qF "$START" <<<"$h"
+  check "turn 1 opens with the verdict" \
+    bash -c 'head -c 1500 <<<"$1" | grep -Eqi "$2"' _ "$(reply turn1)" "$VERDICTS"
 }
 
 # DECISIONS.md: kept, and every entry says what was decided, by whom, and why.
