@@ -8,8 +8,8 @@ Either Claude or I can run it. The steps are written so I can carry them out by 
 fresh Claude session can follow them with no other context. In the steps, **the developer** is the
 person who owns the project being bootstrapped.
 
-**Status:** draft; tried by hand on one small project, and checked by the setup layer of the
-[evaluations](../evals/README.md), sixteen fixtures. Only the small template exists so far.
+**Status:** draft; tried by hand on one small project, and checked by the
+[evaluations](../evals/README.md): setup, defects and gaps, nineteen fixtures. Only the small template exists so far.
 
 ## Starting it
 
@@ -172,7 +172,7 @@ Record each ruling as one line under **Decisions** in `FEATURES.md`, with its re
 Draft **Enough means:** in `FEATURES.md` from the README: the point at which the project does what
 it is for. The developer corrects the draft. It is one or two sentences, not a feature list.
 
-### 7. Rank what is left (the developer decides)
+### 7. Ideas, gaps and ranking (the developer decides)
 
 Collect the backlog's first items: features and gaps, not bugs (bugs go in `TECH-DEBT.md`, steps 5
 and 9):
@@ -181,9 +181,21 @@ and 9):
 - TODO and FIXME comments in the code (`git grep -n -E 'TODO|FIXME'`); one that describes a bug
   goes to step 9 instead.
 
-Write each under **Ideas** in `FEATURES.md`, one line, numbered `#1`, `#2`, ... in the order
-collected. The developer chooses what ships and ranks it, most important first: ideas, and bugs
-from `TECH-DEBT.md`, together. **Ranked** lists them by number (`1. D1 Fix the id lookup`,
+Then look for **gaps**: what systems of this kind usually need and this one lacks. Name the kind
+of system in a few words, after **Kind of system:** in `FEATURES.md` (for example, "a webhook
+receiver that forwards events to a slow partner API"). Then ask what such systems need: limits on
+memory, size and time; expiry and eviction; what survives a restart; concurrent requests; a
+dependency that fails or is slow; the API's edge cases. Keep only the gaps that matter for
+"Enough means" or for running the system for real: **at most five**, most important first, each
+with one line on why. A gap is something the code was never written to do; code that does the
+wrong thing is a bug, and goes to step 9. **Build none of them.**
+
+Write each item under **Ideas** in `FEATURES.md`, one line, numbered `#1`, `#2`, ... in the order
+collected, with `[gap]` on each gap: `- #6 [gap] No limit on upload size: one large file can
+exhaust memory`.
+
+The developer chooses what ships and ranks it, most important first: ideas, gaps and bugs from
+`TECH-DEBT.md`, together. **Ranked** lists them by number (`1. D1 Fix the id lookup`,
 `2. #3 Finish PATCH`). The rest stay where they are: ideas as candidates, not commitments, and
 bugs with their dispositions.
 

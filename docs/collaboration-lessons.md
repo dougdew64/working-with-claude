@@ -356,6 +356,7 @@ particular subject do not qualify. See the
 | The three-line header ([analysis](hrw-analysis.md#the-document-index-and-the-three-line-header)) | **In the small template:** Purpose, Status and Read when open each file. | 2026-12-10 |
 | Bugs in `TECH-DEBT.md`, gaps in `FEATURES.md` (as in HRW) | **In the small template:** a bug, including one shown by a failing test, is a `D` item; Ideas holds features and gaps; Ranked can name either. | 2026-12-10 |
 | *Claude says which parts are test-verified and which are only reasoned* | **In the small template and the bootstrap:** each `D` item is marked `[confirmed]` (seen by running it) or `[read]` (from the code only). | 2026-12-10 |
+| The kind of system, and its gaps | **In the small template and the bootstrap:** `FEATURES.md` names the kind of system; step 7 lists at most five gaps, marked `[gap]` in Ideas, as candidates, and builds none. | 2026-12-10 |
 | A separate charter, decisions log, ledger and reading budgets | **Not in the small template:** for a small project their cost exceeds their use; `FEATURES.md` holds my decisions instead. | 2026-12-10 |
 
 ## Revision log
@@ -370,3 +371,4 @@ particular subject do not qualify. See the
 | 2026-12-09 | Added *I interview Claude about its priorities*. |
 | 2026-12-10 | First template decisions: six practices in the small template, four left out. |
 | 2026-12-10 | Bugs in `TECH-DEBT.md` and gaps in `FEATURES.md`; bugs marked confirmed or read. |
+| 2026-12-10 | The kind of system and at most five gaps, in the small template. |

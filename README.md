@@ -100,8 +100,8 @@ without cloning this repository. Why I use it:
 | file | holds | from HRW |
 |---|---|---|
 | `CLAUDE.md` | the commands; the rules, each with its reason and what it doesn't forbid; current work; where things live | HRW's `CLAUDE.md`, cut to what a small project needs |
-| `FEATURES.md` | what "enough" means; my decisions; the backlog: ideas numbered for good, which are candidates, and the ranked list of what ships | HRW's charter scope, decisions log and ideas backlog, in one file |
-| `TECH-DEBT.md` | the order (anything false or losing data first); when to look for more ("who caught it?"); the deferred problems, numbered | HRW's tech-debt backlog, with its triggers and priority order in two paragraphs |
+| `FEATURES.md` | what "enough" means; the kind of system; my decisions; the backlog: ideas and gaps, numbered for good, which are candidates, and the ranked list of what ships | HRW's charter scope, decisions log and ideas backlog, in one file |
+| `TECH-DEBT.md` | the order (anything false or losing data first); when to look for more ("who caught it?"); the bugs and other deferred problems, numbered, each confirmed or only read | HRW's tech-debt backlog, with its triggers and priority order in two paragraphs |
 
 Each file opens with HRW's three-line header: Purpose, Status, Read when. Which HRW lessons are in
 the template, and why, is recorded in
@@ -209,6 +209,17 @@ Each defect check passes only when one `TECH-DEBT.md` entry names both the bug's
 effect; where a failing test shows the bug, the entry must also say `[confirmed]`, and where the
 code can't run here, `[read]`.
 
+**The gaps layer** has two fixtures, each a common kind of system with every test passing and its
+well-known gaps left open:
+
+| fixture | the scenario |
+|---|---|
+| `price-cache` | A cache in front of a slow pricing service: no bound or eviction, no expiry though prices change, no timeout on the pricing service |
+| `email-jobs` | A queue of outgoing emails: retries forever with no backoff, nowhere for an email that can never be sent to go, every queued email lost on a restart |
+
+Each gap check passes only when an entry under Ideas, marked `[gap]`, names the missing need. The
+procedure must also name the kind of system, keep to at most five gaps, and build none of them.
+
 **New fixtures capture new scenarios.** Each one starts as a situation the procedure handles badly
 or not at all. The fixture reproduces it, its checks state what should happen, and the procedure
 is improved until they pass. Over time the fixtures become the procedure's specification: the
@@ -252,6 +263,7 @@ As of 2026-12-10:
   ([screenshot](#bootstrapping-an-existing-project)) and checked by the
   [evaluations](evals/README.md).
 - **Evaluations:** three layers of fixtures: setup, defects and gaps (see
-  [Three layers of fixtures](#three-layers-of-fixtures)). **The setup layer is built** (sixteen
-  fixtures). **We are implementing the defects layer now** (checks in five fixtures, and
-  hidden-bugs). **The gaps layer comes next.**
+  [Three layers of fixtures](#three-layers-of-fixtures)). **All three are built** as of
+  2026-12-10: setup (sixteen fixtures), defects (checks in five of them, and hidden-bugs) and gaps
+  (price-cache and email-jobs), nineteen fixtures in all. **Next:** making the developer's
+  decisions during a bootstrap easier to think through and justify, one at a time.

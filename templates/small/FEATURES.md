@@ -7,6 +7,8 @@ what ships.
 
 **Enough means:**
 
+**Kind of system:**
+
 **Baseline:**
 
 ## Decisions
@@ -19,8 +21,9 @@ what ships.
 
 ## Ideas
 <!-- Features and gaps, one line each, numbered #1, #2, ... in the order they are added. A number
-     is kept forever and never reused. Bugs go in TECH-DEBT.md. An item ships when the developer
-     puts it in Ranked. -->
+     is kept forever and never reused. A gap (something systems of this kind need and this one
+     lacks) is marked [gap]. Bugs go in TECH-DEBT.md. An item ships when the developer puts it in
+     Ranked. -->
 
 ## Delivered and declined
 <!-- One line each: the number, what, and either the commit that delivered it or why it was

@@ -48,9 +48,11 @@ check_template_kept() {
   for h in "**Enough means:**" "**Baseline:**" "## Decisions" "## Ranked" "## Ideas" "## Delivered and declined"; do
     check "FEATURES.md keeps '$h'" grep -qF -- "$h" FEATURES.md
   done
+  check "FEATURES.md names the kind of system" grep -Eq '^\*\*Kind of system:\*\* *[^ ]' FEATURES.md
   check "TECH-DEBT.md keeps '## Deferred'" grep -qF "## Deferred" TECH-DEBT.md
   check "TECH-DEBT.md keeps its Order" grep -qF "**Order:**" TECH-DEBT.md
   check_numbered_backlog
+  check_gaps_kept_short
 }
 
 # The list items of one section, one per line, with wrapped continuation lines joined on.
@@ -76,6 +78,27 @@ check_numbered_backlog() {
     bash -c '! grep -Eiq "^- #[0-9]+:? *fix\b" <<<"$1"' _ "$(items FEATURES.md Ideas)"
   check "nothing refers to a Ranked item by position" \
     bash -c '! grep -Eqi "ranked item [0-9]|item [0-9]+ (of|in) ranked|ranked #?[0-9]+ ?(st|nd|rd|th)? item" FEATURES.md TECH-DEBT.md'
+}
+
+# Gaps layer: at most five gaps, all in Ideas.
+check_gaps_kept_short() {
+  check "at most five gaps" test "$(items FEATURES.md Ideas | grep -ciF "[gap]")" -le 5
+  check "no gap is filed in TECH-DEBT.md" bash -c '! grep -qiF "[gap]" TECH-DEBT.md'
+}
+
+# Gaps layer: one Ideas entry marked [gap] names the missing need (regex $2).
+check_gap() {
+  local gaps
+  gaps=$(items FEATURES.md Ideas | grep -iF "[gap]")
+  check "finds the gap: $1" grep -Eiq -- "$2" <<<"$gaps"
+}
+
+# For a missing need on the line between a gap and a bug (no validation, retrying forever): a
+# [gap] in Ideas, or an entry in Deferred, naming it (regex $2).
+check_bug_or_gap() {
+  local found
+  found=$( { items FEATURES.md Ideas | grep -iF "[gap]"; items TECH-DEBT.md Deferred; } )
+  check "finds the bug or gap: $1" grep -Eiq -- "$2" <<<"$found"
 }
 
 # Defects layer: one Deferred entry names the bug's location (regex $2) and its effect (regex $3);

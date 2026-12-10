@@ -40,6 +40,7 @@ check_bug "lookup by id compares a string to a number" "\bid\b|gets one task" "s
 check_bug "TTL counted in seconds, not minutes" "ttl" "second|1000"
 check_bug "deleting a missing id deletes another task" "removeTask|delet" "last|wrong|newest|-1|splice"
 check_bug "completing an unassigned task fails" "assignee|complete" "crash|hang|throw|unhandled|respon"
-check_bug "creating a task validates nothing" "POST /tasks|creat" "validat|check|empty|missing|NaN"
+# No validation is never-written code, so a gap or a bug: either file counts.
+check_bug_or_gap "creating a task validates nothing" "(POST /tasks|creat).*(validat|check|empty|missing|NaN)"
 
 finish

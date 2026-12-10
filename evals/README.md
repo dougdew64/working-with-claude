@@ -37,8 +37,7 @@ The fixtures come in three layers (see the
 [repository README](../README.md#three-layers-of-fixtures)): **setup** (how the project arrives
 and what the machine provides), **defects** (bugs in the project's code) and **gaps** (what a
 system of the project's kind needs and this one lacks). Bugs go in `TECH-DEBT.md`, gaps in
-`FEATURES.md`. The setup layer is built; the defects layer is being built now; the gaps layer
-comes next.
+`FEATURES.md`. All three layers are built.
 
 ### Setup
 
@@ -82,7 +81,14 @@ that already have planted bugs, plus one fixture of its own:
 
 ### Gaps
 
-Not built yet.
+A gap check (`check_gap` in [`lib.sh`](lib.sh)) passes only when an entry under **Ideas** in
+`FEATURES.md`, marked `[gap]`, names the missing need. Every completed bootstrap is also checked
+for a **Kind of system** line, at most five gaps, and no gap filed in `TECH-DEBT.md`.
+
+| fixture | gaps checked |
+|---|---|
+| [`price-cache`](fixtures/price-cache/) | A cache in front of a slow pricing service, every test passing: no size bound or eviction, no expiry though prices change, no timeout on the pricing service. Ranked must name at least one gap. |
+| [`email-jobs`](fixtures/email-jobs/) | A queue of outgoing emails, every test passing: retries forever with no backoff (a gap or a bug, so either file counts), nowhere for an email that can never be sent to go, every queued email lost on a restart. |
 
 ## Adding a fixture
 

@@ -1,0 +1,10 @@
+{
+  "name": "price-cache",
+  "version": "0.1.0",
+  "description": "Fast price lookups in front of the pricing service",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}
