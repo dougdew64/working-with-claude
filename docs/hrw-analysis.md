@@ -1,6 +1,6 @@
 # Analysis — how the HRW project organizes its knowledge
 
-**Purpose:** the source material for this project's starter skeletons: what HRW's process documents
+**Purpose:** the source material for this project's templates: what HRW's process documents
 are, how they relate, which lessons they encode, and which of their habits *not* to copy.
 **Status:** reference. Reflects `dougdew64/rumoca@hrw-rebase-0.11.0` as of the latest entry in
 the [sync log](analysis-procedure.md#sync-log); method, limits and update steps are in

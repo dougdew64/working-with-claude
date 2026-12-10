@@ -1,7 +1,7 @@
 # Lessons learned — how Claude and I work together
 
 **Purpose:** best practices for how Claude and I collaborate, distilled from HRW and kept
-current as we gain experience. It is the source from which the starter skeletons are chosen.
+current as we gain experience. It is the source from which the templates are chosen.
 **Status:** living document. Entries are added, revised, moved between sections, or retired as
 evidence changes.
 **Read when:** deciding what a skeleton should contain; after a collaboration episode worth
@@ -337,7 +337,7 @@ plausible principle with no episode behind it is not a lesson yet.
 
 ## Skeleton decisions
 
-*My decisions about which entries go into the starter skeletons.*
+*My decisions about which entries go into the templates.*
 
 **The selection test (my ruling, 2026-12-09):** a lesson earns a place in a skeleton only if it
 helps **one developer, working with Claude, with Claude generating 100 % of the code**, keep a

@@ -190,7 +190,7 @@ As of 2026-12-09:
   [feedback log](docs/analysis-procedure.md#feedback-log)).
 - **Skeleton decisions:** the selection test is decided (a lesson must help one developer, with
   Claude writing all of the code, keep a growing project workable); no lessons selected yet.
-- **Templates:** the small template, a draft carried over from an earlier starter, used in every
+- **Templates:** the small template, a draft, used in every
   bootstrap so far but not yet checked against the selection test.
 - **Bootstrap procedure:** a draft for the small template, tried by hand on a small test project
   ([screenshot](#bootstrapping-an-existing-project)) and checked by the
