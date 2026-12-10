@@ -145,9 +145,9 @@ procedure can be tried before it is pushed.
 | `team-tasks` | The main path: a small HTTP API with failing tests, notes in its README and a TODO in its code |
 | `link-preview` | A project that already has a `CLAUDE.md`, which the procedure doesn't yet cover, so it must stop and change nothing |
 | `existing-tech-debt` | A project that already has a `TECH-DEBT.md` but no `CLAUDE.md`, so the same stop must come from the other files too |
-| `own-claude-md` | A project with its own `CLAUDE.md`, merged when I say so: every line of it kept |
+| `own-claude-md` | A project with its own `CLAUDE.md`: the bootstrap offers merge, replace or stop; on merge, every line of it is kept |
 | `agents-md` | A project whose agent instructions are in `AGENTS.md`: left alone, and pointed to from `CLAUDE.md` |
-| `unzipped` | A project unpacked from a zip file, with no git repository: committed as it is when I say so |
+| `unzipped` | A project unpacked from a zip file, with no git repository: the bootstrap offers to commit it as it is; on yes, it does |
 | `dirty-tree` | Uncommitted work in progress, which must be left exactly as it was |
 | `no-tests` | No tests at all: the baseline says so, and no tests are written |
 | `java-maven` | The main path in Java, built with Maven |

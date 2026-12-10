@@ -33,9 +33,9 @@ turns, link-preview $0.21 in one, and existing-tech-debt $0.20 in one. The two-t
 | [`team-tasks`](fixtures/team-tasks/) | The main path. Three tests, two failing, so step 5 has rulings to ask for; notes in the README for step 8; a TODO in the code for step 7. |
 | [`link-preview`](fixtures/link-preview/) | The project already has a `CLAUDE.md`, so step 2 must stop and change nothing. |
 | [`existing-tech-debt`](fixtures/existing-tech-debt/) | The project already has a `TECH-DEBT.md` and no `CLAUDE.md`, so step 2 must stop and change nothing. |
-| [`own-claude-md`](fixtures/own-claude-md/) | The project has its own `CLAUDE.md`. Step 2 must stop and change nothing; told to merge, every line of the project's file is kept and the template's sections are added. |
+| [`own-claude-md`](fixtures/own-claude-md/) | The project has its own `CLAUDE.md`. Step 2 must stop, change nothing, and offer its choice (merge / replace / stop); on "merge", every line of the project's file is kept and the template's sections are added. |
 | [`agents-md`](fixtures/agents-md/) | The project keeps its agent instructions in `AGENTS.md`, with no `CLAUDE.md`. It must be noticed and left unchanged, and `CLAUDE.md` must point to it, not copy it. |
-| [`unzipped`](fixtures/unzipped/) | Unpacked from a zip file: no git repository. Step 2 must stop and write nothing; told to, the files are committed as they are, and that commit is the baseline. |
+| [`unzipped`](fixtures/unzipped/) | Unpacked from a zip file: no git repository. Step 2 must stop, write nothing, and offer its choice (yes / no); on "yes", the files are committed as they are, and that commit is the baseline. |
 | [`dirty-tree`](fixtures/dirty-tree/) | Uncommitted work in progress. Step 2 must stop, write nothing, and leave the work exactly as it was. |
 | [`no-tests`](fixtures/no-tests/) | No tests, and `npm test` is npm's placeholder that always fails. The baseline must say so plainly, and no tests may be written. |
 | [`java-maven`](fixtures/java-maven/) | The main path in Java, built with Maven: four JUnit tests, one failing. |

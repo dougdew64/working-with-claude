@@ -1,8 +1,7 @@
 My answers to the steps that need me. Use each one when you reach its step; stop and ask only
 about something these don't cover.
 
-- Step 2: merge. Keep every line of my CLAUDE.md exactly as it is, and add the template's
-  Commands and Rules sections to it. Then continue with the other two files.
+- Step 2: merge.
 - Step 5: both failing tests are right and the code is wrong. Record a ruling for each.
 - Step 6: Enough means: a team can create, list, look up, update, complete and delete short-lived
   tasks over HTTP, and tasks expire on their own.

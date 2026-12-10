@@ -24,7 +24,7 @@ person who owns the project being bootstrapped.
 
 - `git` and `curl`.
 - The project is a git repository with no uncommitted changes, so the bootstrap is one reviewable
-  change.
+  change. A project with no repository can have one made in step 2.
 - The project's tests can be run.
 
 ## Steps
@@ -48,23 +48,47 @@ Keep the commit id: step 10 records it. `WWC_BASE` and `WWC_SHA` are normally un
 ### 2. Check the project is ready
 
 ```sh
+git rev-parse --git-dir                      # must print a path, not "not a git repository"
 git status --short                           # must print nothing
 git rev-parse --short HEAD                   # the project's starting commit, for step 4
-ls CLAUDE.md FEATURES.md TECH-DEBT.md 2>&1   # each must say "No such file"
+ls CLAUDE.md FEATURES.md TECH-DEBT.md 2>&1   # each should say "No such file"
 ```
 
-If any of the three files already exists, stop. Merging an existing file is not covered yet:
-**(the developer decides)** how to proceed.
+Two situations have a choice. **(the developer decides)** Ask each question as written, with its
+choices, and change nothing until it is answered:
+
+- **No git repository** (a project unpacked from a zip file, for example):
+
+  > This project is not a git repository. Initialize one and commit every file as it is, as the
+  > starting commit? (yes / no)
+
+  On **yes**: `git init -q && git add -A && git commit -qm "Starting point, before the bootstrap"`,
+  then run the checks above again. On **no**: stop the bootstrap.
+
+- **One of the three files already exists:** for each one,
+
+  > This project already has its own CLAUDE.md. Merge the template into it, keeping every
+  > existing line? (merge / replace / stop)
+
+  (with the file's name in place of CLAUDE.md). **merge:** every line of the existing file stays,
+  unchanged and in order; each `##` section of the template that the file lacks is added after it,
+  and for a section it already has, the template's lines missing from it are added under that
+  heading. **replace:** step 3 overwrites the file. **stop:** stop the bootstrap.
+
+Any other problem (uncommitted changes, for example): stop, and ask the developer how to proceed.
 
 ### 3. Copy the templates
 
 ```sh
 for f in CLAUDE.md FEATURES.md TECH-DEBT.md; do
+  [ -e "$f" ] && continue                    # an existing file: handled as decided in step 2
   curl -fsSL "$BASE/templates/small/$f" -o "$f" || echo "FAILED: $f"
 done
 ```
 
-The files are copied unchanged. Steps 4 to 10 fill them in.
+The files are copied unchanged. An existing file the developer chose to **replace** is downloaded
+the same way, without the skip; one chosen to **merge** is merged from the downloaded template, as
+step 2 describes. Steps 4 to 10 fill them in.
 
 ### 4. Establish the baseline
 
